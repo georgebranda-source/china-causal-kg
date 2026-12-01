@@ -8,6 +8,43 @@ they matter only where they affected a methodological choice.
 
 Last updated: 2026-11-06.
 
+## Layout and path map (reorganised 2026-12-01)
+
+The sandbox is sorted by graph version. Sections below this one are the historical log and keep the **old** paths as
+written; translate them with this table. Files were moved only, so no code was edited: scripts still contain the old
+relative paths, imports and usage lines, and will not run from their new locations until those are fixed.
+
+| Version | Folder | What |
+|---|---|---|
+| shared | `agent-sandbox/` (root) | Front end used by every graph: scraper (`scrape_hkpl.py`, `hkpl_*.py`, `src/china_causal_kg/ingestion/`), fast OCR, strike screening, VL OCR (`ocr_vl_out/`), `build_articles.py` and `articles_md/`, `strike_pages_md/`, pipeline scripts and logs, `annotation_study.md` (causal-claim rulings used by v1 and v2) |
+| v0 | `v0/` | Demo graph: Claude-extracted relations, 8 pages (section 2) |
+| v1 | `v1/` | General event graph: Qwen extraction, normalisation, embedding, cosine agglomerative clustering (sections 4, 5d-5j) |
+| v2 | `v2/` | Perception graph: re-extraction with speaker pass, anchor-matched cause categories (sections 5k-5r) |
+| none | `old/` | Pre-v0 mock 3D graph and unused OCR layout experiments |
+
+| Old path | New path |
+|---|---|
+| `demo_kg/` | `v0/` |
+| `kg/*.py` | `v1/*.py` |
+| `kg/out/` (except `perception/`) | `v1/out/` |
+| `kg/analysis/{explanations,network,strike_causes,temporal}/` | `v1/analysis/...` |
+| `kg/viewer/`, `kg/viewer_combined/` | `v1/viewer/`, `v1/viewer_combined/` |
+| `extraction_probe/` | `v1/extraction_probe/` |
+| `KG_PLAN.md`, `EXTRACTION_PLAN.md`, `STAGE2_PLAN.md`, `extraction_prompts.md` | `v1/` |
+| `kg/perception/*` | `v2/*` |
+| `kg/out/perception/` | `v2/out/` |
+| `kg/analysis/perception/PLAN.md` | `v2/PLAN.md` |
+| `kg/analysis/perception/figures/` | `v2/analysis/figures/` |
+| `perception_screen.py`, `perception_screen.csv` | `v2/` |
+| `generate_3d_graph.py`, `artifacts/`, `src/china_causal_kg/graph/` | `old/`, `old/artifacts/`, `old/src/china_causal_kg/graph/` |
+| `as_layout.py`, `as_layout_out/`, `ocr_structure.py`, `ocr_structure_out/`, `ocr_vl_crops.py`, `ocr_vl_crops.log` | `old/` |
+
+**Copies in v2.** `v2/extract.py`, `v2/normalise.py`, `v2/normalise_prompt.py` and `v2/prompt_v1.py` are byte-identical
+copies of the v1 files that the v2 run imported (`v1/extract.py`, `v1/normalise.py`, `v1/normalise_prompt.py`,
+`v1/extraction_probe/prompt_v1.py`), so v2 holds its own extraction code. Nothing points at the copies yet. Other
+cross-version dependencies remain: `extract.py` builds its few-shot examples from v1's `out/articles_all.jsonl`, and
+`v2/v1_months.py` reads v1's `out/graph_v1/`.
+
 ---
 
 ## 0. Source data, OCR and page selection (done before the KG work)
