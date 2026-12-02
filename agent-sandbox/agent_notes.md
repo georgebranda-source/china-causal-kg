@@ -16,7 +16,8 @@ relative paths, imports and usage lines, and will not run from their new locatio
 
 | Version | Folder | What |
 |---|---|---|
-| shared | `agent-sandbox/` (root) | Front end used by every graph: scraper (`scrape_hkpl.py`, `hkpl_*.py`, `src/china_causal_kg/ingestion/`), fast OCR, strike screening, VL OCR (`ocr_vl_out/`), `build_articles.py` and `articles_md/`, `strike_pages_md/`, pipeline scripts and logs, `annotation_study.md` (causal-claim rulings used by v1 and v2) |
+| shared | `scrape/` | HKPL scraper: `scrape_hkpl.py`, `hkpl_queue.py`, `hkpl_verify.py`, `src/china_causal_kg/ingestion/` |
+| shared | `ocr/` | Fast OCR (`ocr_fast.py`, `ocr_fast_out/`), strike screening that picks pages for VL (`strike_screen*.py`/`.csv`, `strike_eval.py`), VL OCR (`ocr_vl.py`, `ocr_vl_out/`), the unattended OCR pipeline and full-VL queue, and the VL page lists. v1 and v2 read the screening CSVs to select pages |
 | v0 | `v0/` | Demo graph: Claude-extracted relations, 8 pages (section 2) |
 | v1 | `v1/` | General event graph: Qwen extraction, normalisation, embedding, cosine agglomerative clustering (sections 4, 5d-5j) |
 | v2 | `v2/` | Perception graph: re-extraction with speaker pass, anchor-matched cause categories (sections 5k-5r) |
@@ -38,10 +39,23 @@ relative paths, imports and usage lines, and will not run from their new locatio
 | `perception_screen.py`, `perception_screen.csv` | `v2/` |
 | `generate_3d_graph.py`, `artifacts/`, `src/china_causal_kg/graph/` | `old/`, `old/artifacts/`, `old/src/china_causal_kg/graph/` |
 | `as_layout.py`, `as_layout_out/`, `ocr_structure.py`, `ocr_structure_out/`, `ocr_vl_crops.py`, `ocr_vl_crops.log` | `old/` |
+| `ocr_fast.py`, `ocr_fast_out/`, `ocr_vl.py`, `ocr_vl_out/`, `pipeline_new_scrapes.py`, `vl_full_queue.py`, `vl_selected_pages.txt`, `vl_pages_score8.txt`, `vl_cutoff_table.txt` | `ocr/` |
+| `scrape_hkpl.py`, `hkpl_queue.py`, `hkpl_verify.py`, `src/` | `scrape/` |
+| `strike_pages_md/` (v0's 40-page corpus and its selection README) | `v0/strike_pages_md/` |
+| `strike_screen.py`, `strike_screen.csv`, `strike_screen_batch.py`, `strike_screen_batch.csv`, `strike_eval.py` | `ocr/` |
+| `build_articles.py`, `annotation_study.md` | `v1/` (moved, with history), copied byte-identical to `v2/` |
 
-**Copies in v2.** `v2/extract.py`, `v2/normalise.py`, `v2/normalise_prompt.py` and `v2/prompt_v1.py` are byte-identical
-copies of the v1 files that the v2 run imported (`v1/extract.py`, `v1/normalise.py`, `v1/normalise_prompt.py`,
-`v1/extraction_probe/prompt_v1.py`), so v2 holds its own extraction code. Nothing points at the copies yet. Other
+**Deleted 2026-12-01 as clutter** (recoverable from git history before that date): all run logs (`hkpl_*.log`,
+`ocr_fast*.log`, `ocr_vl_*.log`, `pipeline_new_scrapes.log`/`.out`, `strike_screen_batch.log`), `pipeline.stop`,
+`vl_pages_batch_current.txt`, the OCR test image output `ocr_vl_out/test*`, and early exploration scripts
+`strike_scan.py`/`.json`, `strike_validate.py`, `hkpl_dry_run.py`. Results from those runs are recorded in this file.
+Also deleted: `articles_md/`, the 40-page output of `build_articles.py` from section 5 (mostly per-page overlay PNGs).
+Nothing read it, and running `build_articles.py` regenerates it.
+
+**Copies in v2.** `v2/extract.py`, `v2/normalise.py`, `v2/normalise_prompt.py`, `v2/prompt_v1.py`,
+`v2/build_articles.py` and `v2/annotation_study.md` are byte-identical copies of the v1 files that the v2 run used
+(`v1/extract.py`, `v1/normalise.py`, `v1/normalise_prompt.py`, `v1/extraction_probe/prompt_v1.py`,
+`v1/build_articles.py`, `v1/annotation_study.md`), so v2 holds its own extraction code. Nothing points at the copies yet. Other
 cross-version dependencies remain: `extract.py` builds its few-shot examples from v1's `out/articles_all.jsonl`, and
 `v2/v1_months.py` reads v1's `out/graph_v1/`.
 
