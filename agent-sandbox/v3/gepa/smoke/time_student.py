@@ -12,7 +12,7 @@ for a in load_gold("train") + load_gold("val"):
         claims = json.loads(r["message"]["content"])["claims"]
     except Exception:
         claims = None
-    s = score_article(a["text"], a["claims"], claims or [])["score"]
+    s = score_article(a["text"], a["claims"], claims or [], a["no_claim_reasoning"])["score"]
     rows.append({"sheet": a["sheet"][:2], "split": a["split"], "words": len(a["text"].split()), "secs": t.s,
                  "prompt_tok": r.get("prompt_eval_count"), "out_tok": r.get("eval_count"),
                  "tok_per_s": round(r["eval_count"] / (r["eval_duration"] / 1e9), 1), "parsed": claims is not None,

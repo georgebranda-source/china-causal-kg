@@ -51,7 +51,7 @@ def main():
 
     with Timer() as t0:
         pred = run(prog, ex)
-    seed = score_article(a["text"], a["claims"], as_dicts(pred))
+    seed = score_article(a["text"], a["claims"], as_dicts(pred), a["no_claim_reasoning"])
     h = student.history[-1]
     dump(OUT / "seed_call.json", {"adapter": type(dspy.settings.adapter).__name__ if dspy.settings.adapter else "default",
                                   "messages": h.get("messages"), "request_kwargs": h.get("kwargs"),
@@ -63,7 +63,7 @@ def main():
     with Timer() as t:
         best = gepa.compile(prog, trainset=[ex], valset=[ex])
     pred = run(best, ex)
-    final = score_article(a["text"], a["claims"], as_dicts(pred))
+    final = score_article(a["text"], a["claims"], as_dicts(pred), a["no_claim_reasoning"])
     stats = best.detailed_results
     dump(OUT / "result.json", {
         "wall_secs": t.s, "seed_score": seed["score"], "final_score": final["score"],

@@ -8,13 +8,20 @@ scoring against the hand gold in `v3/gold/articles/`, and compare seed vs. optim
 - **GPU is an RTX 5080 (16 GB)**, not the RTX 5070 (12 GB) the shortlist was written for (`nvidia-smi`, 2026-12-03).
   Every shortlist model fits with room to spare, so quants can go up a tier (see §2).
 - Gold: 30 sheets, 10/10/10 train/val/test (from `sample.json`). 68 filled claims; **all 68 quote/cause/effect spans
-  are verbatim substrings of the article text** after whitespace collapse. Empty claim blocks = no claims.
+  are verbatim substrings of the article text** after whitespace collapse. Empty claim blocks = no claims;
+  `gold.py` keeps their `reasoning` as the article's `no_claim_reasoning` for the teacher feedback.
+  **To do (user):** that reasoning is still empty in the 5 no-claim sheets (02, 06, 08, 14, 18), so false positives on
+  them currently get no explanation.
 
   | split | articles | gold claims | no-claim articles |
   | :-- | --: | --: | --: |
-  | train | 10 | 17 | 2 |
-  | val | 10 | 21 | 2 |
-  | test | 10 | 29 | 1 |
+  | train | 10 | 23 | 2 |
+  | val | 10 | 22 | 2 |
+  | test | 10 | 23 | 1 |
+
+  Rebalanced by hand on 2026-12-03 (sheet 20, 7 claims, test→train; sheet 10, 1 claim, train→test): the drawn split
+  gave train 17 / test 29 claims and left train without a dense article, so GEPA would never see one in feedback.
+  Re-running `draw_sample.py` would undo this.
 
 - The gold also has `hk_canton` / `place_evidence`, and there is a 150-claim `place_only.md` sample. The seed prompt
   and this plan cover **extraction only**; place classification is out of scope for this run.
@@ -68,13 +75,20 @@ Score: 0.62 (soft P 0.71, soft R 0.55). Gold claims: 3, extracted: 2 (1 invalid)
 
 MISSED gold claims (false negatives):
   - quote: "..." | cause: "..." | effect: "..."
+      annotator's reasoning: ...
 EXTRA extracted claims (false positives):
   - [not verbatim: cause not found in article] quote: "..." | cause: "..." | effect: "..."
   - [no matching gold claim] quote: "..." | cause: "..." | effect: "..."
-MATCHED claims with span differences (pair score 0.74):
-  cause  added: "the"            dropped: —
-  effect added: "is causing"     dropped: "Japanese"
+  Annotator's note on what is not a claim here: ...   (only if the sheet has one)
+MATCHED claims with span differences:
+  - pair score 0.74; gold quote: "..." | cause: "..." | effect: "..."
+      annotator's reasoning: ...
+      cause  added: 'the'            dropped: -
+      effect added: 'is causing'     dropped: 'japanese'
 ```
+
+The gold `reasoning` gives the teacher the *why* (e.g. which implied link counts, why a sentence is not causal), which
+the span deltas alone cannot; it is the main route by which judgement rules (exclusions, chains) reach the prompt.
 
 Deltas use `difflib.SequenceMatcher` over the stripped token lists, so the teacher sees *which end* of a span was wrong
 (boundary errors), not just a bag of words. The article text and the model's own `reasoning` fields are included in the
@@ -97,8 +111,13 @@ DSPy would add its own signature/adapter formatting on top of the prompt being o
   ~45–90 min per model; check the per-article time in the baseline step and adjust.
 - **Teacher held constant across all 3 students** so differences are attributable to the student model.
   Default: a Claude model via the API (e.g. `claude-opus-5-5`), temperature default; ~30–60 reflection calls per run.
-  The reflection prompt adds one instruction: state general span rules, and never copy text from the training articles
-  into the prompt.
+- **Reflection prompt = `v3/teacher_prompt.txt`** (GEPA's `<curr_param>` / `<side_info>` template). It holds the full
+  task definition (implied-link cues, exclusions, chain rule, pronoun and causal-verb rules) and an explanation of the
+  score: only cause/effect scored, quote ungraded, any non-verbatim span zeroes the claim, FP costs as much as FN,
+  no-claim articles are all-or-nothing. The seed prompt carries the same task definition word for word (the rules are
+  the user's decisions, and 10 train articles are too few for GEPA to rediscover rare ones such as denials or chains);
+  the teacher must keep every rule and may only reword, clarify or add examples. It also says: fix general patterns,
+  never copy text from the articles, stay under 700 words (the seed is already ~330).
 - Leak check after each run: flag any 8-gram shared between the optimised prompt and train/val/test article text.
 
 ## 6. Run order
@@ -121,7 +140,7 @@ DSPy would add its own signature/adapter formatting on top of the prompt being o
 
 ## 8. Risks
 
-- **Tiny data**: 17 train / 21 val claims. Val scores will be noisy (one claim ≈ 5 pts of recall) and GEPA can
+- **Tiny data**: 23 train / 22 val claims. Val scores will be noisy (one claim ≈ 5 pts of recall) and GEPA can
   overfit the val Pareto set; the test split is the only honest number, and differences of a few points between
   models should not be read as real.
 - Prompt growth: evolved prompts can reach thousands of tokens; watch that `num_ctx` 12288 still covers
