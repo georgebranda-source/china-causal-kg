@@ -30,10 +30,4 @@ When a **pronoun** is the direct reference of the causal phrase, and refers to a
 - cause: a foreign inspiration
 - effect: the present situation there
 
-Never include trailing **punctuation**: end every span (quote, cause and effect) on its last word. Punctuation inside a span is kept exactly as written, OCR errors included. For example, the text "their junks have seldom got through the strike pickets' cordons.." gives:
-
-- quote: their junks have seldom got through the strike pickets' cordons
-- cause: the strike pickets' cordons
-- effect: their junks have seldom got through
-
 Include the **causal verb** in the effect span if and only if it's necessary to understand what the exact effect was. Never include the causal verb in the cause span. Include informative verbs in the effect like "paralysed", "encouraging", "reveals", "preventing", and "destroyed". Do NOT include verbs that are unnecessary for understanding the effect, like "is causing".
