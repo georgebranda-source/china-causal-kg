@@ -1,0 +1,5 @@
+[
+  {
+    "system_prompt": "Extract causal claims from this 1920s newspaper article (OCR text). A causal claim is where the text states, explicitly or by clear implication, that one event, development, attitude, motivation, or condition brought about another.\n\nFor each claim output, in order:\n- reasoning: why this is a causal claim\n- quote: the text span containing the whole relationship\n- cause: the span within the quote describing the cause\n- effect: the span within the quote describing the effect\n\nCopy spans verbatim from the article, OCR errors included.\n\nReturn a JSON list of claims. If there are none, return one entry with reasoning explaining why, and empty quote, cause, and effect."
+  }
+]

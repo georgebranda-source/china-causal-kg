@@ -1033,3 +1033,23 @@ Limits: claims come only from pages selected by strike score, so shares measure 
   - User: "most of the way there" is enough. The script reports leftover near-misses instead of failing.
   - Bug fixed: the screenshot was recomputing the layout at 3.125× scale, which landed on a different layout from the one checked. Now the layout is computed once, its positions are saved, and the same positions are re-checked and printed.
   - Final: 0 node/label overlaps, 0 off-page, 0 arrows through nodes. 9 voice-code tags touch neighbouring label boxes, and 25 arrows pass behind labels (allowed).
+
+## 5s. v3 GEPA: plan and one-article framework smoke test (2026-12-03)
+
+- Plan: `v3/GEPA_PLAN.md`. Metric and feedback: `v3/gepa/metric.py`; gold parser: `v3/gepa/gold.py`. Gold vs. itself scores 1.0 on all 30 sheets; all 68 gold spans are verbatim in their articles.
+- Machine check: the GPU is an **RTX 5080 16 GB**, not the RTX 5070 assumed by `v3/model_shortlist_rtx5070.md`.
+- Installed into `.venv-kg`: `dspy` 3.5.0, `gepa` 0.1.4. Ollama was started headless with `OLLAMA_CONTEXT_LENGTH=12288 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0`. The context length has to be set on the server because DSPy goes through Ollama's `/v1` endpoint, which can't set `num_ctx` per request.
+- Smoke test (`v3/gepa/smoke/`): gold #07 (German coal, 3 claims) used as both train and val. Student `qwen3.5:9b-q8_0` with thinking off, temperature 0. Teacher: the same model with thinking on, temperature 0.7, because there is no API key. Budget: 8 metric calls. Default teacher prompts on both sides.
+
+  | | standalone `gepa` | `dspy.GEPA` |
+  | :-- | --: | --: |
+  | seed-prompt score | 0.67 | 0.52 |
+  | best score (same article, so memorised) | 0.96 | 0.92 |
+  | candidates accepted | 3 of 3 | 2 of 3 |
+  | wall time | 196 s | 205 s |
+
+- DSPy 3.5's default adapter sends the student an XML-tag output format (`<claims><item><reasoning>…`) and does not use Ollama's JSON schema. The seed prompt's own "Return a JSON list" then conflicts with it, and the seed score is lower.
+- DSPy needs `reasoning_effort="none"` to stop Qwen thinking. Without it the reply is empty, because the thinking uses up `max_tokens`. DSPy 3.5 also removed `lm(messages=...)`.
+- The DSPy teacher prompt is itself wrapped by the DSPy adapter (`[[ ## field ## ]]` inputs, JSON output).
+- Harness bug, fixed: the teacher was first sent `seed: 1`, so all 4 of its proposals were identical and rejected. That first run is kept as `smoke/out/standalone_seeded_teacher/`.
+- **Leakage seen:** with the default teacher prompt ("include all niche and domain specific factual information"), the standalone run's best prompt copied two gold answers from the training article verbatim as few-shot examples. The DSPy prompt quoted phrases from that article ("This explains", "to save"). The real runs need a custom teacher prompt (general rules, no article text) and the 8-gram leak check.

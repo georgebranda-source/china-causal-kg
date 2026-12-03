@@ -1,0 +1,16 @@
+{
+ "wall_secs": 128.8,
+ "seed_score": 0.6666666666666666,
+ "final_score": 0.6666666666666666,
+ "val_scores": [
+  0.6666666666666666
+ ],
+ "n_candidates": 1,
+ "student_calls": 10,
+ "teacher_calls": 4,
+ "student_secs": 61.2,
+ "teacher_secs": 72.9,
+ "best_prompt": "Extract causal claims from this 1920s newspaper article (OCR text). A causal claim is where the text states, explicitly or by clear implication, that one event, development, attitude, motivation, or condition brought about another.\n\nFor each claim output, in order:\n- reasoning: why this is a causal claim\n- quote: the text span containing the whole relationship\n- cause: the span within the quote describing the cause\n- effect: the span within the quote describing the effect\n\nCopy spans verbatim from the article, OCR errors included.\n\nReturn a JSON list of claims. If there are none, return one entry with reasoning explaining why, and empty quote, cause, and effect.",
+ "final_feedback": "Score: 0.67 (soft precision 0.67, soft recall 0.67). Gold claims: 3, extracted: 3 (1 invalid).\n\nMISSED gold claims (false negatives):\n  - quote: \"Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin. The only method of disposing of it is by export. This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export\" | cause: \"Ten million tons lying in the Ruhr must be sold\" | effect: \"the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export\"\n\nEXTRA extracted claims (false positives):\n  - [not verbatim: cause not found in article] quote: \"Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.\" | cause: \"Ten million tons lying in the Ruhr [must be sold]\" | effect: \"save the industry from ruin\"",
+ "final_response": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text explicitly states that a specific condition ('glut in coal') is the direct reason for a specific outcome ('crisis in German industry').\",\n      \"quote\": \"The glut in coal is causing a crisis in German industry.\",\n      \"cause\": \"The glut in coal\",\n      \"effect\": \"a crisis in German industry\"\n    },\n    {\n      \"reasoning\": \"The text implies that the necessity of selling coal at any price is driven by the need to prevent a specific negative outcome ('ruin').\",\n      \"quote\": \"Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.\",\n      \"cause\": \"Ten million tons lying in the Ruhr [must be sold]\",\n      \"effect\": \"save the industry from ruin\"\n    },\n    {\n      \"reasoning\": \"The text explicitly links the 'coal situation' as the reason ('such that') for the owners taking a specific action ('resorting to wholesale dismissals').\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals.\",\n      \"cause\": \"The coal situation\",\n      \"effect\": \"Ruhr owners are resorting to wholesale dismissals\"\n    }\n  ]\n}"
+}

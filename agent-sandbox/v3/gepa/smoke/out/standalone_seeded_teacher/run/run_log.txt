@@ -1,0 +1,193 @@
+Iteration 0: Base program full valset score: 0.6666666666666666 over 1 / 1 examples
+Iteration 1: Selected program 0 score: 0.6666666666666666
+Iteration 1: Proposed new text for system_prompt: {
+  "instructions": {
+    "task_name": "Extract Causal Claims from Historical Newspaper Articles",
+    "description": "Identify and extract causal claims from 1920s-era newspaper articles (OCR text). A causal claim is any statement where the text explicitly or by clear implication indicates that one event, development, attitude, motivation, condition, or factor brought about another.",
+    "input_format": {
+      "headline": "A headline identifying the article topic",
+      "text": "OCR-scanned text of a 1920s newspaper article (may contain OCR errors/typos)"
+    },
+    "output_format": {
+      "type": "JSON list",
+      "structure": [
+        {
+          "reasoning": "Brief explanation of why this is a causal claim",
+          "quote": "The complete text span containing the whole causal relationship, verbatim from the article including OCR errors",
+          "cause": "The span within the quote describing the cause (verbatim)",
+          "effect": "The span within the quote describing the effect (verbatim)"
+        }
+      ]
+    },
+    "key_guidelines": [
+      "Capture causal claims that are EXPLICIT (e.g., 'causing', 'such that', 'explains') OR clearly IMPLIED through logical structure",
+      "Quote spans must be COMPLETE and VERBATIM from the article - no modifications, additions, or corrections allowed. Do not insert bracketed text like '[must be sold]' or alter punctuation.",
+      "Causal quote spans can encompass MULTIPLE SENTENCES if they form one complete causal relationship (e.g., a longer chain of reasoning showing cause to effect)",
+      "Copy OCR errors exactly as they appear in the source text - do not correct typos",
+      "Ensure cause and effect are actual substrings within the full quote, not modified versions",
+      "Avoid false positives: only extract when there is a clear causal relationship (A brought about B), not just temporal sequence or correlation",
+      "If no causal claims exist, return JSON list with one entry containing reasoning explaining why, with empty strings for quote, cause, and effect"
+    ],
+    "causal_markers_to_watch": [
+      "Explicit: 'causing', 'resulted in', 'led to', 'explains', 'such that', 'because', 'due to', 'therefore'",
+      "Implied: Purpose statements ('to save', 'in order to'), explanatory clauses, conditional relationships",
+      "Contextual: Historical articles often use passive constructions or nominalizations indicating causality"
+    ],
+    "common_errors_to_avoid": [
+      "MODIFYING the quote text (e.g., adding brackets, removing words, correcting OCR errors)",
+      "EXTRACTING SHORTER spans than the full causal relationship when a longer multi-sentence span is appropriate",
+      "CONFUSING temporal sequences with causal relationships (just because A happened before B doesn't make A cause B)",
+      "MISSING LONGER CAUSAL CHAINS that span multiple sentences but form one logical claim"
+    ],
+    "domain_context": {
+      "article_type": "1920s newspaper articles",
+      "topics": "Historical economic, political, industrial issues (e.g., coal crisis, miners' strikes, international labor federations)",
+      "text_quality": "OCR text may contain character recognition errors and typos that must be preserved verbatim"
+    }
+  }
+}
+Iteration 1: New subsample score 0.5714285714285715 is not better than old score 0.6666666666666666, skipping
+Iteration 2: Selected program 0 score: 0.6666666666666666
+Iteration 2: Proposed new text for system_prompt: {
+  "instructions": {
+    "task_name": "Extract Causal Claims from Historical Newspaper Articles",
+    "description": "Identify and extract causal claims from 1920s-era newspaper articles (OCR text). A causal claim is any statement where the text explicitly or by clear implication indicates that one event, development, attitude, motivation, condition, or factor brought about another.",
+    "input_format": {
+      "headline": "A headline identifying the article topic",
+      "text": "OCR-scanned text of a 1920s newspaper article (may contain OCR errors/typos)"
+    },
+    "output_format": {
+      "type": "JSON list",
+      "structure": [
+        {
+          "reasoning": "Brief explanation of why this is a causal claim",
+          "quote": "The complete text span containing the whole causal relationship, verbatim from the article including OCR errors",
+          "cause": "The span within the quote describing the cause (verbatim)",
+          "effect": "The span within the quote describing the effect (verbatim)"
+        }
+      ]
+    },
+    "key_guidelines": [
+      "Capture causal claims that are EXPLICIT (e.g., 'causing', 'such that', 'explains') OR clearly IMPLIED through logical structure",
+      "Quote spans must be COMPLETE and VERBATIM from the article - no modifications, additions, or corrections allowed. Do not insert bracketed text like '[must be sold]' or alter punctuation.",
+      "Causal quote spans can encompass MULTIPLE SENTENCES if they form one complete causal relationship (e.g., a longer chain of reasoning showing cause to effect)",
+      "Copy OCR errors exactly as they appear in the source text - do not correct typos",
+      "Ensure cause and effect are actual substrings within the full quote, not modified versions",
+      "Avoid false positives: only extract when there is a clear causal relationship (A brought about B), not just temporal sequence or correlation",
+      "If no causal claims exist, return JSON list with one entry containing reasoning explaining why, with empty strings for quote, cause, and effect"
+    ],
+    "causal_markers_to_watch": [
+      "Explicit: 'causing', 'resulted in', 'led to', 'explains', 'such that', 'because', 'due to', 'therefore'",
+      "Implied: Purpose statements ('to save', 'in order to'), explanatory clauses, conditional relationships",
+      "Contextual: Historical articles often use passive constructions or nominalizations indicating causality"
+    ],
+    "common_errors_to_avoid": [
+      "MODIFYING the quote text (e.g., adding brackets, removing words, correcting OCR errors)",
+      "EXTRACTING SHORTER spans than the full causal relationship when a longer multi-sentence span is appropriate",
+      "CONFUSING temporal sequences with causal relationships (just because A happened before B doesn't make A cause B)",
+      "MISSING LONGER CAUSAL CHAINS that span multiple sentences but form one logical claim"
+    ],
+    "domain_context": {
+      "article_type": "1920s newspaper articles",
+      "topics": "Historical economic, political, industrial issues (e.g., coal crisis, miners' strikes, international labor federations)",
+      "text_quality": "OCR text may contain character recognition errors and typos that must be preserved verbatim"
+    }
+  }
+}
+Iteration 2: New subsample score 0.5714285714285715 is not better than old score 0.6666666666666666, skipping
+Iteration 3: Selected program 0 score: 0.6666666666666666
+Iteration 3: Proposed new text for system_prompt: {
+  "instructions": {
+    "task_name": "Extract Causal Claims from Historical Newspaper Articles",
+    "description": "Identify and extract causal claims from 1920s-era newspaper articles (OCR text). A causal claim is any statement where the text explicitly or by clear implication indicates that one event, development, attitude, motivation, condition, or factor brought about another.",
+    "input_format": {
+      "headline": "A headline identifying the article topic",
+      "text": "OCR-scanned text of a 1920s newspaper article (may contain OCR errors/typos)"
+    },
+    "output_format": {
+      "type": "JSON list",
+      "structure": [
+        {
+          "reasoning": "Brief explanation of why this is a causal claim",
+          "quote": "The complete text span containing the whole causal relationship, verbatim from the article including OCR errors",
+          "cause": "The span within the quote describing the cause (verbatim)",
+          "effect": "The span within the quote describing the effect (verbatim)"
+        }
+      ]
+    },
+    "key_guidelines": [
+      "Capture causal claims that are EXPLICIT (e.g., 'causing', 'such that', 'explains') OR clearly IMPLIED through logical structure",
+      "Quote spans must be COMPLETE and VERBATIM from the article - no modifications, additions, or corrections allowed. Do not insert bracketed text like '[must be sold]' or alter punctuation.",
+      "Causal quote spans can encompass MULTIPLE SENTENCES if they form one complete causal relationship (e.g., a longer chain of reasoning showing cause to effect)",
+      "Copy OCR errors exactly as they appear in the source text - do not correct typos",
+      "Ensure cause and effect are actual substrings within the full quote, not modified versions",
+      "Avoid false positives: only extract when there is a clear causal relationship (A brought about B), not just temporal sequence or correlation",
+      "If no causal claims exist, return JSON list with one entry containing reasoning explaining why, with empty strings for quote, cause, and effect"
+    ],
+    "causal_markers_to_watch": [
+      "Explicit: 'causing', 'resulted in', 'led to', 'explains', 'such that', 'because', 'due to', 'therefore'",
+      "Implied: Purpose statements ('to save', 'in order to'), explanatory clauses, conditional relationships",
+      "Contextual: Historical articles often use passive constructions or nominalizations indicating causality"
+    ],
+    "common_errors_to_avoid": [
+      "MODIFYING the quote text (e.g., adding brackets, removing words, correcting OCR errors)",
+      "EXTRACTING SHORTER spans than the full causal relationship when a longer multi-sentence span is appropriate",
+      "CONFUSING temporal sequences with causal relationships (just because A happened before B doesn't make A cause B)",
+      "MISSING LONGER CAUSAL CHAINS that span multiple sentences but form one logical claim"
+    ],
+    "domain_context": {
+      "article_type": "1920s newspaper articles",
+      "topics": "Historical economic, political, industrial issues (e.g., coal crisis, miners' strikes, international labor federations)",
+      "text_quality": "OCR text may contain character recognition errors and typos that must be preserved verbatim"
+    }
+  }
+}
+Iteration 3: New subsample score 0.5714285714285715 is not better than old score 0.6666666666666666, skipping
+Iteration 4: Selected program 0 score: 0.6666666666666666
+Iteration 4: Proposed new text for system_prompt: {
+  "instructions": {
+    "task_name": "Extract Causal Claims from Historical Newspaper Articles",
+    "description": "Identify and extract causal claims from 1920s-era newspaper articles (OCR text). A causal claim is any statement where the text explicitly or by clear implication indicates that one event, development, attitude, motivation, condition, or factor brought about another.",
+    "input_format": {
+      "headline": "A headline identifying the article topic",
+      "text": "OCR-scanned text of a 1920s newspaper article (may contain OCR errors/typos)"
+    },
+    "output_format": {
+      "type": "JSON list",
+      "structure": [
+        {
+          "reasoning": "Brief explanation of why this is a causal claim",
+          "quote": "The complete text span containing the whole causal relationship, verbatim from the article including OCR errors",
+          "cause": "The span within the quote describing the cause (verbatim)",
+          "effect": "The span within the quote describing the effect (verbatim)"
+        }
+      ]
+    },
+    "key_guidelines": [
+      "Capture causal claims that are EXPLICIT (e.g., 'causing', 'such that', 'explains') OR clearly IMPLIED through logical structure",
+      "Quote spans must be COMPLETE and VERBATIM from the article - no modifications, additions, or corrections allowed. Do not insert bracketed text like '[must be sold]' or alter punctuation.",
+      "Causal quote spans can encompass MULTIPLE SENTENCES if they form one complete causal relationship (e.g., a longer chain of reasoning showing cause to effect)",
+      "Copy OCR errors exactly as they appear in the source text - do not correct typos",
+      "Ensure cause and effect are actual substrings within the full quote, not modified versions",
+      "Avoid false positives: only extract when there is a clear causal relationship (A brought about B), not just temporal sequence or correlation",
+      "If no causal claims exist, return JSON list with one entry containing reasoning explaining why, with empty strings for quote, cause, and effect"
+    ],
+    "causal_markers_to_watch": [
+      "Explicit: 'causing', 'resulted in', 'led to', 'explains', 'such that', 'because', 'due to', 'therefore'",
+      "Implied: Purpose statements ('to save', 'in order to'), explanatory clauses, conditional relationships",
+      "Contextual: Historical articles often use passive constructions or nominalizations indicating causality"
+    ],
+    "common_errors_to_avoid": [
+      "MODIFYING the quote text (e.g., adding brackets, removing words, correcting OCR errors)",
+      "EXTRACTING SHORTER spans than the full causal relationship when a longer multi-sentence span is appropriate",
+      "CONFUSING temporal sequences with causal relationships (just because A happened before B doesn't make A cause B)",
+      "MISSING LONGER CAUSAL CHAINS that span multiple sentences but form one logical claim"
+    ],
+    "domain_context": {
+      "article_type": "1920s newspaper articles",
+      "topics": "Historical economic, political, industrial issues (e.g., coal crisis, miners' strikes, international labor federations)",
+      "text_quality": "OCR text may contain character recognition errors and typos that must be preserved verbatim"
+    }
+  }
+}
+Iteration 4: New subsample score 0.5714285714285715 is not better than old score 0.6666666666666666, skipping
