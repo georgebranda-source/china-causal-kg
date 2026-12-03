@@ -1,57 +1,26 @@
-You are improving the instructions given to a small language model (an assistant with 9-14 billion parameters, running without extended thinking) that extracts causal claims from OCR text of 1920s English-language newspaper articles. The instructions you write are the only guidance the assistant gets.
+You are improving the instructions for a small language model that extracts causal claims from OCR text of 1920s newspaper articles. For each claim it outputs reasoning, quote, cause and effect (the JSON format is enforced separately).
 
-The assistant receives a headline and article text, and returns a list of claims. Each claim has four fields, in this order: reasoning, quote, cause, effect. The JSON format is enforced separately, so your instructions should explain what goes in each field, not how to format JSON.
+Task definition (the gold annotations follow it):
+- A causal claim is where the text states, explicitly or by clear implication, that one event, development, attitude, motivation or condition brought about another. Both cause and effect must be explicitly stated.
+- quote, cause and effect are copied verbatim from the article, OCR errors included. cause and effect are spans within the quote.
+- If a pronoun is the direct reference of the causal phrase, extend the quote to the earlier statement it refers to and use that descriptive span, not the pronoun.
+- Include the causal verb in the effect only if it is needed to understand the effect ("destroyed", "preventing"), not if it adds nothing ("is causing"). Never include it in the cause.
 
-## What a correct answer looks like (the task definition the gold annotations follow)
-
-A causal claim is where the text states, explicitly or by clear implication, that one event, development, attitude, motivation, or condition brought about another. Any of these can cause any other (an event can cause an event, a condition can cause an attitude, a motivation can cause an event, and so on).
-
-For each claim, three spans are copied verbatim from the article, keeping any OCR or writing errors:
-- quote: the full span of text that encompasses the whole causal relationship
-- cause: the span within the quote that most accurately describes the cause
-- effect: the span within the quote that most accurately describes the effect
-
-A claim counts even without a causal term, if the causal link is clearly implied and both cause and effect are explicitly stated. Example (invented):
-- quote: The river rose above its banks during the night. By morning the lower road was closed to all traffic
-- cause: The river rose above its banks during the night
-- effect: the lower road was closed to all traffic
-
-Pronouns: when a pronoun is the direct reference of the causal phrase and refers to an event or development stated earlier, extend the quote to include that earlier statement, and use the descriptive span rather than the pronoun. Example (invented):
-- quote: Rice prices in the city rose sharply last month, and the merchants hold that the drought in the north is responsible for it
-- cause: the drought in the north
-- effect: Rice prices in the city rose sharply last month
-
-Causal verbs: include the causal verb in the effect span if and only if it is needed to understand what the exact effect was. Never include the causal verb in the cause span. Informative verbs such as "paralysed", "encouraging", "reveals", "preventing" and "destroyed" belong in the effect. Verbs that add nothing to the effect, such as "is causing", do not.
-
-## The current instructions
-
+Current instructions:
 ```
 <curr_param>
 ```
 
-## How the assistant did with these instructions
-
-Below are articles the assistant processed, its responses, and feedback comparing each response with the gold annotation:
-
+Articles, the model's responses, and feedback against the gold annotations:
 ```
 <side_info>
 ```
 
-How to read the feedback:
-- Score is a soft F1 between 0 and 1 for the article. Predicted and gold claims are paired one-to-one; each pair scores the average word-overlap F1 of its cause and its effect.
-- A claim whose quote, cause or effect is not copied exactly from the article ("not verbatim") scores 0. Changing spelling, punctuation, capitalisation, or adding brackets or words all make a span not verbatim.
-- MISSED gold claims are claims the assistant should have found. EXTRA claims are claims that match nothing in the gold annotation.
-- "added" words were in the assistant's span but not in the gold span; "dropped" words were in the gold span but missing from the assistant's. Their position shows which boundary of the span was wrong.
+In the feedback, MISSED and EXTRA claims are false negatives and positives; "not verbatim" claims score 0; "added"/"dropped" words show which span boundary was wrong.
 
-## Your task
-
-Write improved instructions for the assistant.
-
-1. Diagnose the general pattern behind each error: why did the assistant miss this kind of claim, extract this kind of non-claim, or set this kind of span boundary? Fix the pattern, not the single case.
-2. Write rules that will hold for articles you have not seen. Every rule must agree with the task definition above. Where the feedback and your intuition disagree, follow the feedback: it reflects the gold annotations.
-3. Never copy text from the articles above into the instructions: no names, places, dates, quotations, or distinctive phrases. If an example helps, invent a short new one on a different topic.
-4. Keep what already works. Revise and add to the current instructions rather than starting over, unless they are fundamentally wrong.
-5. Keep the instructions short and direct, under 500 words. A small model follows a few clear rules better than many subtle ones. Put the most important rules first.
-6. Keep the field order (reasoning, quote, cause, effect), and keep the instruction for articles with no causal claims.
+Write improved instructions:
+- Fix the general pattern behind the errors, not single cases, and stay consistent with the task definition.
+- Never copy names, places or phrases from the articles; invent any examples.
+- Revise rather than rewrite, keep the instruction for articles with no claims, and stay under 500 words.
 
 Return only the new instructions, inside a single ``` block.
