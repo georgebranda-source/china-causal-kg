@@ -1,0 +1,1444 @@
+{
+ "seed": 20261202,
+ "drawn": "2026-12-02",
+ "source": "v2/out/articles_selected.jsonl, v2/out/normalised.jsonl",
+ "population": {
+  "articles_with_strike_term": 1403,
+  "by_stratum": {
+   "1": 673,
+   "2-3": 477,
+   "4-7": 203,
+   "8+": 50
+  }
+ },
+ "excluded": {
+  "extraction few-shot example": [
+   "page_001_NPCM19250613_01_0001#12",
+   "page_001_NPCM19250730_01_0001#17",
+   "page_002_NPCM19250627_01_0002#24",
+   "page_006_NPCM19250728_01_0006#5"
+  ],
+  "normalisation few-shot example": [
+   "page_001_NPCM19250609_01_0001#10",
+   "page_001_NPCM19250616_01_0001#5",
+   "page_001_NPCM19250620_01_0001#9",
+   "page_001_NPCM19250623_01_0001#19",
+   "page_001_NPCM19250720_01_0001#20"
+  ],
+  "rulings test article": [
+   "page_001_NPCM19250602_01_0001#5",
+   "page_001_NPCM19250612_01_0001#15",
+   "page_001_NPCM19250612_01_0001#6",
+   "page_001_NPCM19250616_01_0001#6",
+   "page_001_NPCM19250620_01_0001#21",
+   "page_001_NPCM19250623_01_0001#7",
+   "page_001_NPCM19250703_01_0001#18",
+   "page_001_NPCM19250706_01_0001#13",
+   "page_001_NPCM19250709_01_0001#8",
+   "page_001_NPCM19250710_01_0001#18",
+   "page_001_NPCM19250710_01_0001#23",
+   "page_002_NPCM19250627_01_0002#17",
+   "page_002_NPCM19250627_01_0002#20",
+   "page_002_NPCM19250630_01_0002#22",
+   "page_010_NPCM19250612_01_0010#12"
+  ],
+  "fails extraction every time": [
+   "page_009_NPCM19250608_01_0009#7"
+  ],
+  "fainter copy of a re-filmed page": [
+   "page_001_NPCM19250904_01_0001#14",
+   "page_001_NPCM19250904_01_0001#15",
+   "page_001_NPCM19250904_01_0001#16",
+   "page_001_NPCM19250904_01_0001#2",
+   "page_001_NPCM19250904_01_0001#3",
+   "page_001_NPCM19250904_01_0001#5",
+   "page_001_NPCM19250904_01_0001#6",
+   "page_001_NPCM19250904_01_0001#7",
+   "page_002_NPCM19251019_01_0002#12",
+   "page_002_NPCM19251019_01_0002#13",
+   "page_002_NPCM19251019_01_0002#14",
+   "page_002_NPCM19251019_01_0002#16",
+   "page_002_NPCM19251019_01_0002#17",
+   "page_002_NPCM19251019_01_0002#5",
+   "page_002_NPCM19251019_01_0002#7",
+   "page_005_NPCM19250727_01_0005#1",
+   "page_005_NPCM19250727_01_0005#16",
+   "page_005_NPCM19250727_01_0005#2",
+   "page_005_NPCM19250727_01_0005#28",
+   "page_007_NPCM19251015_01_0007#14",
+   "page_007_NPCM19251015_01_0007#22",
+   "page_007_NPCM19251015_01_0007#23",
+   "page_009_NPCM19260209_01_0009#4"
+  ],
+  "over 1000 words": [
+   "page_001_NPCM19250526_01_0001#2",
+   "page_001_NPCM19260323_01_0001#2",
+   "page_001_NPCM19260325_01_0001#4",
+   "page_004_NPCM19250812_01_0004#15",
+   "page_005_NPCM19250709_01_0005#5",
+   "page_005_NPCM19250803_01_0005#3",
+   "page_006_NPCM19250808_01_0006#17",
+   "page_006_NPCM19251031_01_0006#14",
+   "page_006_NPCM19260130_01_0006#10",
+   "page_006_NPCM19260315_01_0006#12",
+   "page_006_NPCM19260323_01_0006#10",
+   "page_007_NPCM19250509_01_0007#7",
+   "page_007_NPCM19250616_01_0007#1",
+   "page_007_NPCM19250727_01_0007#14",
+   "page_007_NPCM19251031_01_0007#1",
+   "page_008_NPCM19251008_01_0008#8",
+   "page_009_NPCM19250525_01_0009#1",
+   "page_009_NPCM19250605_01_0009#1",
+   "page_011_NPCM19250509_01_0011#4"
+  ]
+ },
+ "eligible_by_stratum": {
+  "1": 646,
+  "2-3": 457,
+  "4-7": 190,
+  "8+": 48
+ },
+ "allocation": {
+  "1": 15,
+  "2-3": 10,
+  "4-7": 4,
+  "8+": 1
+ },
+ "articles": [
+  {
+   "sheet": "01_page_007_NPCM19250509_01_0007_a10.md",
+   "article_id": "page_007_NPCM19250509_01_0007#10",
+   "date": "1925-05-09",
+   "terms": 1,
+   "words": 122,
+   "stratum": "1",
+   "split": "test"
+  },
+  {
+   "sheet": "02_page_001_NPCM19250605_01_0001_a17.md",
+   "article_id": "page_001_NPCM19250605_01_0001#17",
+   "date": "1925-06-05",
+   "terms": 1,
+   "words": 35,
+   "stratum": "1",
+   "split": "val"
+  },
+  {
+   "sheet": "03_page_001_NPCM19250617_01_0001_a6.md",
+   "article_id": "page_001_NPCM19250617_01_0001#6",
+   "date": "1925-06-17",
+   "terms": 1,
+   "words": 389,
+   "stratum": "1",
+   "split": "train"
+  },
+  {
+   "sheet": "04_page_003_NPCM19250629_01_0003_a3.md",
+   "article_id": "page_003_NPCM19250629_01_0003#3",
+   "date": "1925-06-29",
+   "terms": 1,
+   "words": 73,
+   "stratum": "1",
+   "split": "test"
+  },
+  {
+   "sheet": "05_page_005_NPCM19250710_01_0005_a18.md",
+   "article_id": "page_005_NPCM19250710_01_0005#18",
+   "date": "1925-07-10",
+   "terms": 1,
+   "words": 117,
+   "stratum": "1",
+   "split": "test"
+  },
+  {
+   "sheet": "06_page_004_NPCM19250722_01_0004_a25.md",
+   "article_id": "page_004_NPCM19250722_01_0004#25",
+   "date": "1925-07-22",
+   "terms": 1,
+   "words": 131,
+   "stratum": "1",
+   "split": "val"
+  },
+  {
+   "sheet": "07_page_004_NPCM19250731_01_0004_a23.md",
+   "article_id": "page_004_NPCM19250731_01_0004#23",
+   "date": "1925-07-31",
+   "terms": 1,
+   "words": 101,
+   "stratum": "1",
+   "split": "train"
+  },
+  {
+   "sheet": "08_page_001_NPCM19250815_01_0001_a16.md",
+   "article_id": "page_001_NPCM19250815_01_0001#16",
+   "date": "1925-08-15",
+   "terms": 1,
+   "words": 109,
+   "stratum": "1",
+   "split": "test"
+  },
+  {
+   "sheet": "09_page_010_NPCM19250825_01_0010_a19.md",
+   "article_id": "page_010_NPCM19250825_01_0010#19",
+   "date": "1925-08-25",
+   "terms": 1,
+   "words": 55,
+   "stratum": "1",
+   "split": "test"
+  },
+  {
+   "sheet": "10_page_001_NPCM19250914_01_0001_a12.md",
+   "article_id": "page_001_NPCM19250914_01_0001#12",
+   "date": "1925-09-14",
+   "terms": 1,
+   "words": 138,
+   "stratum": "1",
+   "split": "train"
+  },
+  {
+   "sheet": "11_page_007_NPCM19250929_01_0007_a14.md",
+   "article_id": "page_007_NPCM19250929_01_0007#14",
+   "date": "1925-09-29",
+   "terms": 1,
+   "words": 31,
+   "stratum": "1",
+   "split": "val"
+  },
+  {
+   "sheet": "12_page_001_NPCM19251026_01_0001_a13.md",
+   "article_id": "page_001_NPCM19251026_01_0001#13",
+   "date": "1925-10-26",
+   "terms": 1,
+   "words": 53,
+   "stratum": "1",
+   "split": "train"
+  },
+  {
+   "sheet": "13_page_006_NPCM19251211_01_0006_a9.md",
+   "article_id": "page_006_NPCM19251211_01_0006#9",
+   "date": "1925-12-11",
+   "terms": 1,
+   "words": 942,
+   "stratum": "1",
+   "split": "val"
+  },
+  {
+   "sheet": "14_page_007_NPCM19260215_01_0007_a5.md",
+   "article_id": "page_007_NPCM19260215_01_0007#5",
+   "date": "1926-02-15",
+   "terms": 1,
+   "words": 62,
+   "stratum": "1",
+   "split": "train"
+  },
+  {
+   "sheet": "15_page_001_NPCM19260329_01_0001_a11.md",
+   "article_id": "page_001_NPCM19260329_01_0001#11",
+   "date": "1926-03-29",
+   "terms": 1,
+   "words": 491,
+   "stratum": "1",
+   "split": "val"
+  },
+  {
+   "sheet": "16_page_007_NPCM19250603_01_0007_a18.md",
+   "article_id": "page_007_NPCM19250603_01_0007#18",
+   "date": "1925-06-03",
+   "terms": 2,
+   "words": 139,
+   "stratum": "2-3",
+   "split": "train"
+  },
+  {
+   "sheet": "17_page_009_NPCM19250619_01_0009_a1.md",
+   "article_id": "page_009_NPCM19250619_01_0009#1",
+   "date": "1925-06-19",
+   "terms": 2,
+   "words": 394,
+   "stratum": "2-3",
+   "split": "val"
+  },
+  {
+   "sheet": "18_page_004_NPCM19250707_01_0004_a8.md",
+   "article_id": "page_004_NPCM19250707_01_0004#8",
+   "date": "1925-07-07",
+   "terms": 2,
+   "words": 237,
+   "stratum": "2-3",
+   "split": "train"
+  },
+  {
+   "sheet": "19_page_004_NPCM19250725_01_0004_a2.md",
+   "article_id": "page_004_NPCM19250725_01_0004#2",
+   "date": "1925-07-25",
+   "terms": 3,
+   "words": 331,
+   "stratum": "2-3",
+   "split": "test"
+  },
+  {
+   "sheet": "20_page_005_NPCM19250810_01_0005_a7.md",
+   "article_id": "page_005_NPCM19250810_01_0005#7",
+   "date": "1925-08-10",
+   "terms": 2,
+   "words": 748,
+   "stratum": "2-3",
+   "split": "test"
+  },
+  {
+   "sheet": "21_page_005_NPCM19250831_01_0005_a2.md",
+   "article_id": "page_005_NPCM19250831_01_0005#2",
+   "date": "1925-08-31",
+   "terms": 2,
+   "words": 28,
+   "stratum": "2-3",
+   "split": "val"
+  },
+  {
+   "sheet": "22_page_001_NPCM19250923_01_0001_a22.md",
+   "article_id": "page_001_NPCM19250923_01_0001#22",
+   "date": "1925-09-23",
+   "terms": 3,
+   "words": 41,
+   "stratum": "2-3",
+   "split": "val"
+  },
+  {
+   "sheet": "23_page_001_NPCM19251110_01_0001_a29.md",
+   "article_id": "page_001_NPCM19251110_01_0001#29",
+   "date": "1925-11-10",
+   "terms": 3,
+   "words": 59,
+   "stratum": "2-3",
+   "split": "val"
+  },
+  {
+   "sheet": "24_page_008_NPCM19260122_01_0008_a6.md",
+   "article_id": "page_008_NPCM19260122_01_0008#6",
+   "date": "1926-01-22",
+   "terms": 2,
+   "words": 301,
+   "stratum": "2-3",
+   "split": "train"
+  },
+  {
+   "sheet": "25_page_007_NPCM19260322_01_0007_a19.md",
+   "article_id": "page_007_NPCM19260322_01_0007#19",
+   "date": "1926-03-22",
+   "terms": 2,
+   "words": 166,
+   "stratum": "2-3",
+   "split": "test"
+  },
+  {
+   "sheet": "26_page_004_NPCM19250721_01_0004_a20.md",
+   "article_id": "page_004_NPCM19250721_01_0004#20",
+   "date": "1925-07-21",
+   "terms": 4,
+   "words": 627,
+   "stratum": "4-7",
+   "split": "test"
+  },
+  {
+   "sheet": "27_page_010_NPCM19250827_01_0010_a42.md",
+   "article_id": "page_010_NPCM19250827_01_0010#42",
+   "date": "1925-08-27",
+   "terms": 4,
+   "words": 394,
+   "stratum": "4-7",
+   "split": "val"
+  },
+  {
+   "sheet": "28_page_001_NPCM19251019_01_0001_a13.md",
+   "article_id": "page_001_NPCM19251019_01_0001#13",
+   "date": "1925-10-19",
+   "terms": 5,
+   "words": 138,
+   "stratum": "4-7",
+   "split": "train"
+  },
+  {
+   "sheet": "29_page_006_NPCM19260327_01_0006_a10.md",
+   "article_id": "page_006_NPCM19260327_01_0006#10",
+   "date": "1926-03-27",
+   "terms": 4,
+   "words": 168,
+   "stratum": "4-7",
+   "split": "train"
+  },
+  {
+   "sheet": "30_page_001_NPCM19250730_01_0001_a9.md",
+   "article_id": "page_001_NPCM19250730_01_0001#9",
+   "date": "1925-07-30",
+   "terms": 14,
+   "words": 474,
+   "stratum": "8+",
+   "split": "test"
+  }
+ ],
+ "place_only": {
+  "allocation": {
+   "2-3": 52,
+   "1": 59,
+   "4-7": 28,
+   "8+": 11
+  },
+  "split_sizes": {
+   "train": 50,
+   "val": 50,
+   "test": 50
+  },
+  "claims": [
+   {
+    "n": 1,
+    "key": "85139c56612cb0a5",
+    "article_id": "page_001_NPCM19250526_01_0001#5",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 2,
+    "key": "30d4840e98396757",
+    "article_id": "page_007_NPCM19250601_01_0007#13",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 3,
+    "key": "011e880f9f4ed6c8",
+    "article_id": "page_010_NPCM19250601_01_0010#8",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 4,
+    "key": "d6224c01838fca22",
+    "article_id": "page_011_NPCM19250602_01_0011#6",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 5,
+    "key": "400e2aac35563a87",
+    "article_id": "page_007_NPCM19250603_01_0007#26",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 6,
+    "key": "fec46d58539967fd",
+    "article_id": "page_007_NPCM19250604_01_0007#12",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 7,
+    "key": "813c98f10ea518b0",
+    "article_id": "page_014_NPCM19250606_01_0014#2",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 8,
+    "key": "53a7a91724b426c1",
+    "article_id": "page_001_NPCM19250608_01_0001#11",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 9,
+    "key": "e35c4b5551a02212",
+    "article_id": "page_009_NPCM19250608_01_0009#12",
+    "stratum": "4-7",
+    "split": "test"
+   },
+   {
+    "n": 10,
+    "key": "4c1ca5ed776b7a75",
+    "article_id": "page_009_NPCM19250608_01_0009#14",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 11,
+    "key": "71e7decb485063a9",
+    "article_id": "page_001_NPCM19250609_01_0001#13",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 12,
+    "key": "298067250891708b",
+    "article_id": "page_012_NPCM19250609_01_0012#11",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 13,
+    "key": "2052201913742587",
+    "article_id": "page_008_NPCM19250611_01_0008#9",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 14,
+    "key": "ac91f87c8c0b2f2a",
+    "article_id": "page_008_NPCM19250611_01_0008#9",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 15,
+    "key": "edd5520daf659e26",
+    "article_id": "page_008_NPCM19250611_01_0008#9",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 16,
+    "key": "2e6d83c8f25433e0",
+    "article_id": "page_008_NPCM19250612_01_0008#15",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 17,
+    "key": "8518a2fb60d4e0f8",
+    "article_id": "page_008_NPCM19250613_01_0008#15",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 18,
+    "key": "78a8aa3dba193b77",
+    "article_id": "page_006_NPCM19250617_01_0006#19",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 19,
+    "key": "39e641cf9bacebe7",
+    "article_id": "page_009_NPCM19250617_01_0009#3",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 20,
+    "key": "fc45b37c3245ce34",
+    "article_id": "page_003_NPCM19250619_01_0003#21",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 21,
+    "key": "c2600be3d9251538",
+    "article_id": "page_008_NPCM19250619_01_0008#15",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 22,
+    "key": "1cc501b2556128a3",
+    "article_id": "page_001_NPCM19250620_01_0001#23",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 23,
+    "key": "79069e623688a837",
+    "article_id": "page_001_NPCM19250622_01_0001#5",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 24,
+    "key": "a4b43e48e2c32be0",
+    "article_id": "page_007_NPCM19250622_01_0007#2",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 25,
+    "key": "a2f1919442f4803e",
+    "article_id": "page_009_NPCM19250622_01_0009#6",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 26,
+    "key": "2c4de098fe62f64b",
+    "article_id": "page_001_NPCM19250623_01_0001#11",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 27,
+    "key": "65e4935ec464f708",
+    "article_id": "page_003_NPCM19250627_01_0003#24",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 28,
+    "key": "5e96a8748930c78d",
+    "article_id": "page_001_NPCM19250703_01_0001#19",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 29,
+    "key": "142c1d2f207cddce",
+    "article_id": "page_001_NPCM19250706_01_0001#8",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 30,
+    "key": "452ccf24d0704304",
+    "article_id": "page_004_NPCM19250708_01_0004#10",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 31,
+    "key": "022b930e86a524d8",
+    "article_id": "page_005_NPCM19250709_01_0005#1",
+    "stratum": "4-7",
+    "split": "test"
+   },
+   {
+    "n": 32,
+    "key": "a69bb8d4e4b809ee",
+    "article_id": "page_001_NPCM19250711_01_0001#11",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 33,
+    "key": "2434623082151763",
+    "article_id": "page_004_NPCM19250711_01_0004#14",
+    "stratum": "4-7",
+    "split": "train"
+   },
+   {
+    "n": 34,
+    "key": "c89120ae868f1321",
+    "article_id": "page_007_NPCM19250711_01_0007#9",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 35,
+    "key": "126c6f74f1efbe5e",
+    "article_id": "page_001_NPCM19250713_01_0001#13",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 36,
+    "key": "7cbb41efdbec2e87",
+    "article_id": "page_001_NPCM19250714_01_0001#15",
+    "stratum": "4-7",
+    "split": "test"
+   },
+   {
+    "n": 37,
+    "key": "bfa7d5f9447e6e78",
+    "article_id": "page_001_NPCM19250716_01_0001#4",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 38,
+    "key": "ad93839468072a0e",
+    "article_id": "page_003_NPCM19250717_01_0003#16",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 39,
+    "key": "12aa9e3529f0b160",
+    "article_id": "page_005_NPCM19250718_01_0005#7",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 40,
+    "key": "214bbf132e70eb28",
+    "article_id": "page_005_NPCM19250718_01_0005#7",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 41,
+    "key": "a8c5a75035de0d77",
+    "article_id": "page_005_NPCM19250721_01_0005#20",
+    "stratum": "4-7",
+    "split": "val"
+   },
+   {
+    "n": 42,
+    "key": "0fe0be9902be4398",
+    "article_id": "page_001_NPCM19250722_01_0001#18",
+    "stratum": "4-7",
+    "split": "train"
+   },
+   {
+    "n": 43,
+    "key": "ae80f34947703874",
+    "article_id": "page_001_NPCM19250722_01_0001#31",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 44,
+    "key": "bee944b9690fbe44",
+    "article_id": "page_001_NPCM19250722_01_0001#8",
+    "stratum": "4-7",
+    "split": "test"
+   },
+   {
+    "n": 45,
+    "key": "a9f0e31e7040d54d",
+    "article_id": "page_006_NPCM19250727_01_0006#1",
+    "stratum": "4-7",
+    "split": "test"
+   },
+   {
+    "n": 46,
+    "key": "21a91b922f644e40",
+    "article_id": "page_007_NPCM19250727_01_0007#7",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 47,
+    "key": "c3b9145d54923f5e",
+    "article_id": "page_002_NPCM19250728_01_0002#24",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 48,
+    "key": "9489139ae730fde4",
+    "article_id": "page_005_NPCM19250728_01_0005#6",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 49,
+    "key": "47d98130f4710ef4",
+    "article_id": "page_005_NPCM19250729_01_0005#17",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 50,
+    "key": "c9a962f8f7f04718",
+    "article_id": "page_005_NPCM19250729_01_0005#9",
+    "stratum": "4-7",
+    "split": "train"
+   },
+   {
+    "n": 51,
+    "key": "b0e2568462f619b0",
+    "article_id": "page_005_NPCM19250730_01_0005#34",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 52,
+    "key": "9a747ce5b40aa5ed",
+    "article_id": "page_007_NPCM19250730_01_0007#14",
+    "stratum": "8+",
+    "split": "val"
+   },
+   {
+    "n": 53,
+    "key": "cac5997b5a7e033e",
+    "article_id": "page_001_NPCM19250731_01_0001#21",
+    "stratum": "4-7",
+    "split": "train"
+   },
+   {
+    "n": 54,
+    "key": "43c1a7bbc7bb0349",
+    "article_id": "page_001_NPCM19250804_01_0001#21",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 55,
+    "key": "29d686aaf7eafd8f",
+    "article_id": "page_001_NPCM19250805_01_0001#23",
+    "stratum": "4-7",
+    "split": "test"
+   },
+   {
+    "n": 56,
+    "key": "eff4a5fea0033b85",
+    "article_id": "page_004_NPCM19250805_01_0004#19",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 57,
+    "key": "5664285ca61d6f15",
+    "article_id": "page_003_NPCM19250806_01_0003#11",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 58,
+    "key": "b121356e12054f4e",
+    "article_id": "page_003_NPCM19250807_01_0003#9",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 59,
+    "key": "6f35af5ecfc98828",
+    "article_id": "page_005_NPCM19250811_01_0005#5",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 60,
+    "key": "9cba7077171d9f1d",
+    "article_id": "page_001_NPCM19250813_01_0001#14",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 61,
+    "key": "5221041d1a394133",
+    "article_id": "page_001_NPCM19250813_01_0001#15",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 62,
+    "key": "3e6a2017a6b75cd5",
+    "article_id": "page_001_NPCM19250813_01_0001#17",
+    "stratum": "4-7",
+    "split": "train"
+   },
+   {
+    "n": 63,
+    "key": "6b787043f36ae012",
+    "article_id": "page_003_NPCM19250813_01_0003#21",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 64,
+    "key": "91aec86ac3443f91",
+    "article_id": "page_003_NPCM19250813_01_0003#21",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 65,
+    "key": "e5c463a213f3b4d7",
+    "article_id": "page_003_NPCM19250813_01_0003#23",
+    "stratum": "4-7",
+    "split": "train"
+   },
+   {
+    "n": 66,
+    "key": "73a87827a86902d4",
+    "article_id": "page_002_NPCM19250817_01_0002#10",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 67,
+    "key": "194aa53fedc585b4",
+    "article_id": "page_002_NPCM19250817_01_0002#8",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 68,
+    "key": "6e85864ea23fd50f",
+    "article_id": "page_005_NPCM19250818_01_0005#7",
+    "stratum": "8+",
+    "split": "val"
+   },
+   {
+    "n": 69,
+    "key": "c957c804da5b1308",
+    "article_id": "page_005_NPCM19250818_01_0005#8",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 70,
+    "key": "ae925c672a6f3acb",
+    "article_id": "page_001_NPCM19250819_01_0001#16",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 71,
+    "key": "9315dfe313ab7994",
+    "article_id": "page_003_NPCM19250819_01_0003#20",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 72,
+    "key": "868363c17c519e50",
+    "article_id": "page_004_NPCM19250821_01_0004#16",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 73,
+    "key": "b220414bd0260edb",
+    "article_id": "page_004_NPCM19250821_01_0004#16",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 74,
+    "key": "84168e10f9f04177",
+    "article_id": "page_007_NPCM19250822_01_0007#11",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 75,
+    "key": "7eaecfa6d4a329ec",
+    "article_id": "page_001_NPCM19250824_01_0001#15",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 76,
+    "key": "b11cbeded73581c4",
+    "article_id": "page_005_NPCM19250824_01_0005#10",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 77,
+    "key": "ac8eefe8340c039a",
+    "article_id": "page_005_NPCM19250824_01_0005#13",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 78,
+    "key": "91624a05bde33eb5",
+    "article_id": "page_001_NPCM19250825_01_0001#8",
+    "stratum": "4-7",
+    "split": "test"
+   },
+   {
+    "n": 79,
+    "key": "1f3a0ae6b388b4c6",
+    "article_id": "page_001_NPCM19250825_01_0001#9",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 80,
+    "key": "7a8c048d1b629159",
+    "article_id": "page_010_NPCM19250825_01_0010#15",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 81,
+    "key": "6a4c2f2412d1baaf",
+    "article_id": "page_003_NPCM19250826_01_0003#21",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 82,
+    "key": "f782ae90afc33f09",
+    "article_id": "page_010_NPCM19250827_01_0010#34",
+    "stratum": "4-7",
+    "split": "test"
+   },
+   {
+    "n": 83,
+    "key": "c42b98553499c3b4",
+    "article_id": "page_005_NPCM19250902_01_0005#1",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 84,
+    "key": "91a2a694c535552d",
+    "article_id": "page_005_NPCM19250904_01_0005#2",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 85,
+    "key": "0f4cb2c8785d3705",
+    "article_id": "page_001_NPCM19250905_01_0001#6",
+    "stratum": "4-7",
+    "split": "val"
+   },
+   {
+    "n": 86,
+    "key": "ee0ada197506ec20",
+    "article_id": "page_004_NPCM19250907_01_0004#14",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 87,
+    "key": "a97e2b71f7f2f92a",
+    "article_id": "page_005_NPCM19250907_01_0005#9",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 88,
+    "key": "f5987214ab488656",
+    "article_id": "page_001_NPCM19250909_01_0001#17",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 89,
+    "key": "50e23cec018688f4",
+    "article_id": "page_004_NPCM19250909_01_0004#14",
+    "stratum": "4-7",
+    "split": "val"
+   },
+   {
+    "n": 90,
+    "key": "ac0cfb7ec2a72f56",
+    "article_id": "page_005_NPCM19250909_01_0005#6",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 91,
+    "key": "fa36ec4de1e08414",
+    "article_id": "page_001_NPCM19250911_01_0001#10",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 92,
+    "key": "f7831810e6c55617",
+    "article_id": "page_001_NPCM19250911_01_0001#26",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 93,
+    "key": "caba395c0c96a0ae",
+    "article_id": "page_006_NPCM19250914_01_0006#16",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 94,
+    "key": "3128c7f24151ec3d",
+    "article_id": "page_001_NPCM19250916_01_0001#19",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 95,
+    "key": "d508653c3fc22bea",
+    "article_id": "page_001_NPCM19250918_01_0001#21",
+    "stratum": "4-7",
+    "split": "val"
+   },
+   {
+    "n": 96,
+    "key": "372d683d97ec20bf",
+    "article_id": "page_003_NPCM19250921_01_0003#4",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 97,
+    "key": "ccb8bd6432e5320a",
+    "article_id": "page_001_NPCM19250922_01_0001#13",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 98,
+    "key": "32f6f8e9dada303a",
+    "article_id": "page_001_NPCM19250922_01_0001#22",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 99,
+    "key": "922d540f7c7a3bea",
+    "article_id": "page_001_NPCM19250922_01_0001#8",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 100,
+    "key": "adf7ce74aa0af1ea",
+    "article_id": "page_001_NPCM19250924_01_0001#8",
+    "stratum": "4-7",
+    "split": "test"
+   },
+   {
+    "n": 101,
+    "key": "f118be4068b86fcc",
+    "article_id": "page_006_NPCM19250924_01_0006#11",
+    "stratum": "8+",
+    "split": "train"
+   },
+   {
+    "n": 102,
+    "key": "ba1338b2269280e0",
+    "article_id": "page_001_NPCM19250925_01_0001#15",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 103,
+    "key": "5250996b405b9e7b",
+    "article_id": "page_001_NPCM19250930_01_0001#14",
+    "stratum": "4-7",
+    "split": "train"
+   },
+   {
+    "n": 104,
+    "key": "54582ce936e57d2d",
+    "article_id": "page_001_NPCM19250930_01_0001#17",
+    "stratum": "8+",
+    "split": "val"
+   },
+   {
+    "n": 105,
+    "key": "056d39435c47c1ab",
+    "article_id": "page_001_NPCM19250930_01_0001#8",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 106,
+    "key": "fc5fa837d2a65670",
+    "article_id": "page_008_NPCM19250930_01_0008#1",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 107,
+    "key": "57561421e5474e7b",
+    "article_id": "page_008_NPCM19250930_01_0008#8",
+    "stratum": "4-7",
+    "split": "train"
+   },
+   {
+    "n": 108,
+    "key": "606a7122c3830f29",
+    "article_id": "page_001_NPCM19251003_01_0001#28",
+    "stratum": "8+",
+    "split": "test"
+   },
+   {
+    "n": 109,
+    "key": "557d1e30c3013750",
+    "article_id": "page_007_NPCM19251005_01_0007#1",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 110,
+    "key": "fe217bd018162f47",
+    "article_id": "page_006_NPCM19251015_01_0006#11",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 111,
+    "key": "a46ad835d52cbf88",
+    "article_id": "page_001_NPCM19251019_01_0001#17",
+    "stratum": "4-7",
+    "split": "val"
+   },
+   {
+    "n": 112,
+    "key": "18fb10d7c8c55195",
+    "article_id": "page_001_NPCM19251022_01_0001#2",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 113,
+    "key": "5f48f5658aa2eb7c",
+    "article_id": "page_001_NPCM19251024_01_0001#14",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 114,
+    "key": "ed4da344669c03c9",
+    "article_id": "page_001_NPCM19251024_01_0001#14",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 115,
+    "key": "2b14f4acca818a2b",
+    "article_id": "page_001_NPCM19251026_01_0001#15",
+    "stratum": "4-7",
+    "split": "test"
+   },
+   {
+    "n": 116,
+    "key": "e6fb030c8b0fe8d3",
+    "article_id": "page_003_NPCM19251027_01_0003#1",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 117,
+    "key": "d912466ec5a5a3bd",
+    "article_id": "page_006_NPCM19251027_01_0006#12",
+    "stratum": "8+",
+    "split": "test"
+   },
+   {
+    "n": 118,
+    "key": "a39d5f51806ce182",
+    "article_id": "page_001_NPCM19251028_01_0001#9",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 119,
+    "key": "48c44046fd5c00d0",
+    "article_id": "page_001_NPCM19251112_01_0001#17",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 120,
+    "key": "4b1451ffd0d6eb6f",
+    "article_id": "page_001_NPCM19251112_01_0001#17",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 121,
+    "key": "971d25cb061d661e",
+    "article_id": "page_001_NPCM19251120_01_0001#7",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 122,
+    "key": "f7e59e9472aed0b8",
+    "article_id": "page_001_NPCM19251126_01_0001#15",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 123,
+    "key": "e8f462a68181f627",
+    "article_id": "page_001_NPCM19251128_01_0001#31",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 124,
+    "key": "b0c56ff41835903c",
+    "article_id": "page_001_NPCM19251208_01_0001#28",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 125,
+    "key": "e05835d82f901d7f",
+    "article_id": "page_001_NPCM19251216_01_0001#10",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 126,
+    "key": "9e1b2def5392cb9c",
+    "article_id": "page_001_NPCM19251228_01_0001#10",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 127,
+    "key": "b3d757c3d9e7bda3",
+    "article_id": "page_007_NPCM19260106_01_0007#11",
+    "stratum": "2-3",
+    "split": "val"
+   },
+   {
+    "n": 128,
+    "key": "69a6f3a44b55460f",
+    "article_id": "page_001_NPCM19260126_01_0001#18",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 129,
+    "key": "48a0f841bc47b724",
+    "article_id": "page_001_NPCM19260129_01_0001#18",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 130,
+    "key": "6a8b34b88c909dcc",
+    "article_id": "page_006_NPCM19260129_01_0006#16",
+    "stratum": "4-7",
+    "split": "train"
+   },
+   {
+    "n": 131,
+    "key": "245cca00b3f7e6fe",
+    "article_id": "page_001_NPCM19260204_01_0001#7",
+    "stratum": "8+",
+    "split": "test"
+   },
+   {
+    "n": 132,
+    "key": "3bf8d38aa3ee594f",
+    "article_id": "page_006_NPCM19260205_01_0006#8",
+    "stratum": "4-7",
+    "split": "train"
+   },
+   {
+    "n": 133,
+    "key": "f01961184872f843",
+    "article_id": "page_007_NPCM19260205_01_0007#14",
+    "stratum": "4-7",
+    "split": "val"
+   },
+   {
+    "n": 134,
+    "key": "c61e94ffd75f5872",
+    "article_id": "page_011_NPCM19260215_01_0011#15",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 135,
+    "key": "592121d74bffdb76",
+    "article_id": "page_001_NPCM19260222_01_0001#10",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 136,
+    "key": "938f2a11b034f494",
+    "article_id": "page_006_NPCM19260223_01_0006#11",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 137,
+    "key": "d5a1bc5668755906",
+    "article_id": "page_001_NPCM19260224_01_0001#15",
+    "stratum": "2-3",
+    "split": "train"
+   },
+   {
+    "n": 138,
+    "key": "4e580ea2ea692a73",
+    "article_id": "page_006_NPCM19260227_01_0006#15",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 139,
+    "key": "c870c362dc206d41",
+    "article_id": "page_001_NPCM19260322_01_0001#12",
+    "stratum": "4-7",
+    "split": "val"
+   },
+   {
+    "n": 140,
+    "key": "22a9337b6cbd3a93",
+    "article_id": "page_001_NPCM19260322_01_0001#15",
+    "stratum": "2-3",
+    "split": "test"
+   },
+   {
+    "n": 141,
+    "key": "a9ca643924777ae1",
+    "article_id": "page_001_NPCM19260323_01_0001#10",
+    "stratum": "8+",
+    "split": "test"
+   },
+   {
+    "n": 142,
+    "key": "41f2bafcbcd85746",
+    "article_id": "page_003_NPCM19260323_01_0003#5",
+    "stratum": "4-7",
+    "split": "val"
+   },
+   {
+    "n": 143,
+    "key": "13a202a910b41581",
+    "article_id": "page_001_NPCM19260324_01_0001#18",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 144,
+    "key": "ffdc0ffa3e234d25",
+    "article_id": "page_001_NPCM19260324_01_0001#18",
+    "stratum": "1",
+    "split": "train"
+   },
+   {
+    "n": 145,
+    "key": "96ca28ac48fba797",
+    "article_id": "page_001_NPCM19260325_01_0001#7",
+    "stratum": "8+",
+    "split": "test"
+   },
+   {
+    "n": 146,
+    "key": "dd210808d41d9770",
+    "article_id": "page_003_NPCM19260331_01_0003#1",
+    "stratum": "1",
+    "split": "val"
+   },
+   {
+    "n": 147,
+    "key": "373eee652dfefdc8",
+    "article_id": "page_001_NPCM19260405_01_0001#7",
+    "stratum": "8+",
+    "split": "train"
+   },
+   {
+    "n": 148,
+    "key": "3793f5950986846c",
+    "article_id": "page_001_NPCM19260405_01_0001#7",
+    "stratum": "8+",
+    "split": "train"
+   },
+   {
+    "n": 149,
+    "key": "6adce50e00432246",
+    "article_id": "page_001_NPCM19260408_01_0001#15",
+    "stratum": "1",
+    "split": "test"
+   },
+   {
+    "n": 150,
+    "key": "1b0065280d3e0731",
+    "article_id": "page_008_NPCM19260423_01_0008#4",
+    "stratum": "2-3",
+    "split": "val"
+   }
+  ]
+ }
+}
