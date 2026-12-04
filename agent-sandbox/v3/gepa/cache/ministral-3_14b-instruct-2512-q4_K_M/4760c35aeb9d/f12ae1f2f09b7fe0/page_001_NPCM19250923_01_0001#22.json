@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19250923_01_0001#22",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal implication using 'which' to link the strike (cause) to the Government's intolerance (effect). The effect is the Government's decision to dismiss strike leaders, framed as a response to the strike's revolutionary nature.\",\n      \"quote\": \"which was a revolutionary attack on the State which no Government could tolerate.\",\n      \"cause\": \"a revolutionary attack on the State\",\n      \"effect\": \"no Government could tolerate\"\n    },\n    {\n      \"reasoning\": \"Implied causal link between the strike (cause) and the Government's decision to dismiss strike leaders (effect). The dismissal is explicitly tied to the strike's occurrence and its characterization as an attack on the State.\",\n      \"quote\": \"After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike\",\n      \"cause\": \"the postal strike\",\n      \"effect\": \"he would summarily dismiss those responsible for the strike\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal implication using 'which' to link the strike (cause) to the Government's intolerance (effect). The effect is the Government's decision to dismiss strike leaders, framed as a response to the strike's revolutionary nature.",
+   "quote": "which was a revolutionary attack on the State which no Government could tolerate.",
+   "cause": "a revolutionary attack on the State",
+   "effect": "no Government could tolerate"
+  },
+  {
+   "reasoning": "Implied causal link between the strike (cause) and the Government's decision to dismiss strike leaders (effect). The dismissal is explicitly tied to the strike's occurrence and its characterization as an attack on the State.",
+   "quote": "After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike",
+   "cause": "the postal strike",
+   "effect": "he would summarily dismiss those responsible for the strike"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 4.59,
+ "prompt_tokens": 1602,
+ "eval_tokens": 221
+}

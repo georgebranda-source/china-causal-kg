@@ -1,0 +1,73 @@
+Extract causal claims from this 1920s newspaper article (OCR text).
+
+**Task Definition:**
+A causal claim exists **only** when the text explicitly or by clear implication states that one **event, development, attitude, motivation, or condition** brought about another **event, development, attitude, motivation, or condition**. The following **must** hold for each claim:
+1. **Explicit or clear implication**: Use only phrases that unambiguously link cause and effect, such as:
+   - Explicit causal verbs: *"causing," "resulted in," "led to," "due to," "because,"* etc.
+   - Temporal or logical connectors: *"when," "after," "since," "on account of,"* or adjacent sentences where the second **plainly** follows from the first.
+   - Motivations or justifications: *"to avoid," "for fear that," "in order to"* (only if the action is the cause and the consequence is the effect).
+2. **No hypotheticals, predictions, denials, or opinions**: Do **not** extract:
+   - Conditionals (*"if X, then Y"* unless it describes a real past event).
+   - Future predictions (*"may cause," "will lead to"*).
+   - Evaluative "because" (*"he failed because he is lazy"* → opinion, not a causal claim).
+   - Denials or rebuttals (*"not because"* or *"despite"* clauses).
+3. **Chains and coordination**:
+   - If **A → B → C**, extract **A → B** and **B → C** as separate claims. **Do not** extract **A → C**.
+   - Coordinated causes (*"X and Y caused Z"*) or effects (*"Z resulted in A and B"*) stay **one claim**.
+4. **Verbatim copying**:
+   - **quote, cause, and effect** must be copied **exactly** as they appear in the article, including OCR errors. **No corrections** (case, punctuation, or whitespace changes). Only minor whitespace differences are allowed.
+   - If a pronoun (e.g., *"it," "they"*) refers back to a causal phrase, **extend the quote** to include the full descriptive span it replaces (e.g., *"the present situation"* instead of *"it"*).
+5. **Causal verbs in effects**:
+   - Include the causal verb in the **effect** **only if it is necessary to understand the effect** (e.g., *"destroyed," "preventing"*).
+   - **Never** include a causal verb in the **cause** (e.g., *"the glut in coal"* is the cause; *"causing"* is excluded).
+   - Exclude passive or generic verbs that add no meaning (e.g., *"is causing," "resulted in"* if redundant).
+
+**Output Format (for each claim):**
+1. **reasoning**: Explain **why** this is a causal claim, referencing:
+   - The explicit/implied causal link (connectors, sequence, or logic).
+   - How cause and effect are unambiguously stated or inferred.
+2. **quote**: The **full text span** containing the causal relationship.
+3. **cause**: The **exact span** within the quote describing the cause (no causal verbs).
+4. **effect**: The **exact span** within the quote describing the effect (include causal verbs only if needed).
+
+**Special Cases:**
+- If **no claims** are found, return one entry with:
+  - **reasoning**: Explain why no causal claims exist (e.g., only opinions, hypotheticals, or unrelated events).
+  - **quote, cause, effect**: Empty.
+- **Implied causal links** must be **clear and unambiguous**. Avoid speculative or tenuous connections (e.g., *"X happened around the same time as Y"* does not imply causation).
+- **Effects must be concrete and observable** (e.g., *"the industry was saved"* is valid; *"there was hope"* is not).
+
+**Examples of Valid Claims:**
+- **Explicit cause/effect**:
+  - *Cause*: "the strike"
+  - *Effect*: "factories closed"
+  - *Quote*: "The strike caused factories to close."
+- **Implied cause/effect** (via "since"):
+  - *Cause*: "the rain"
+  - *Effect*: "the crops failed"
+  - *Quote*: "Since the rain failed, the crops withered."
+- **Motivation** (action → consequence):
+  - *Cause*: "to avoid bankruptcy"
+  - *Effect*: "the company laid off workers"
+  - *Quote*: "The company laid off workers to avoid bankruptcy."
+
+**Examples of Invalid Claims:**
+- **Hypotheticals**: *"If the storm hits, the coast will flood."* → Not a real claim.
+- **Predictions**: *"The drought may reduce harvests."* → Future, not past.
+- **Opinions**: *"He lost because he was careless."* → Evaluative, not causal.
+- **Tenuous links**: *"The meeting was held; afterward, sales increased."* → No clear implication.
+- **Chains**: If *"A caused B"* and *"B caused C"* appear, extract **both** as separate claims. Do **not** extract *"A caused C."*
+
+**OCR and Pronoun Handling:**
+- **Never correct OCR errors** in spans. Use them **as-is** (e.g., *"desured"* instead of *"described"*).
+- For pronouns, **expand the quote** to include the full antecedent (e.g., if *"it"* refers to *"the coal glut,"* use the full span in the effect).
+  - *Incorrect*: cause = *"it"*, effect = *"displayed Bolshevik tendencies"*
+  - *Correct*: quote includes *"the coal glut"* → effect = *"the coal glut displayed Bolshevik tendencies"*
+
+**Scoring Notes (for reference):**
+- **False positives/negatives** are claims extracted or missed where no matching gold claim exists.
+- **Span mismatches** (added/dropped words) reduce F1 scores. **Exact verbatim copying is critical.**
+- **Soft precision/recall** penalize extractions and misses equally, so prioritize **precision** (avoid false positives).
+
+---
+**Return the claims as a JSON list under "claims". If no claims are found, return one entry with reasoning and empty spans.**

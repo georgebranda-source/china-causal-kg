@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19251019_01_0001#13",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text explicitly states that the strikers' cordons **blocked** smugglers' junks ('seldom got through'), and the **direct consequence** ('All seized cargoes are confiscated') is stated in the same sentence with no ambiguity. The causal link is established by the adjacent clauses.\",\n      \"quote\": \"Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons. All seized cargoes are confiscated.\",\n      \"cause\": \"their junks have seldom got through the strike pickets' cordons\",\n      \"effect\": \"All seized cargoes are confiscated\"\n    },\n    {\n      \"reasoning\": \"The text explicitly states the **motivation** ('for fear of being \",\"quote\":\"requisitioned\",\"cause\": \"fear of being \",\"effect\": \"the s.s. 'Kung On' was removed from Pakkai to Kong Mei\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text explicitly states that the strikers' cordons **blocked** smugglers' junks ('seldom got through'), and the **direct consequence** ('All seized cargoes are confiscated') is stated in the same sentence with no ambiguity. The causal link is established by the adjacent clauses.",
+   "quote": "Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons. All seized cargoes are confiscated.",
+   "cause": "their junks have seldom got through the strike pickets' cordons",
+   "effect": "All seized cargoes are confiscated"
+  },
+  {
+   "reasoning": "The text explicitly states the **motivation** ('for fear of being ",
+   "quote": "requisitioned",
+   "cause": "fear of being ",
+   "effect": "the s.s. 'Kung On' was removed from Pakkai to Kong Mei"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 4.61,
+ "prompt_tokens": 1657,
+ "eval_tokens": 223
+}

@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19260329_01_0001#11",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal relationship implied by 'owing to' (causal indicator). The cause ('the large loss of $408,259.00') directly leads to the effect ('they are unable to recommend the payment of any dividend'). Both spans are contiguous and verbatim.\",\n      \"quote\": \"Your Directors regret that owing to the large loss of $408,259.00 they are unable to recommend the payment of any dividend.\",\n      \"cause\": \"owing to the large loss of $408,259.00\",\n      \"effect\": \"they are unable to recommend the payment of any dividend\"\n    },\n    {\n      \"reasoning\": \"Explicit causal relationship implied by 'being made up of' (causal indicator). The cause ('the difference between that and $468,259.00') directly leads to the effect ('Interest, Rates, Insurance, etc.'). Both spans are contiguous and verbatim.\",\n      \"quote\": \"the difference between that and $468,259.00 being made up of Interest, Rates, Insurance, etc.\",\n      \"cause\": \"the difference between that and $468,259.00\",\n      \"effect\": \"Interest, Rates, Insurance, etc.\"\n    },\n    {\n      \"reasoning\": \"Explicit causal relationship implied by 'were felt during' (temporal and causal implication). The cause ('the full effect of the labour troubles and boycott') directly leads to the effect ('Business was improving towards the end of that period'). The effect is inferred from the context of the cause's impact on business conditions. Both spans are contiguous and verbatim.\",\n      \"quote\": \"the full effect of the labour troubles and boycott were felt during the months July November. Business was improving towards the end of that period\",\n      \"cause\": \"the full effect of the labour troubles and boycott\",\n      \"effect\": \"Business was improving towards the end of that period\"\n    },\n    {\n      \"reasoning\": \"Implied causal relationship inferred from the context of the sentence. The cause ('the shipbuilding industry has been having a bad time for some years') logically leads to the effect ('there will be a turn of the tide'). The relationship is not hypothetical but a reasonable anticipation based on past trends. Both spans are contiguous and verbatim.\",\n      \"quote\": \"it is only reasonable to anticipate that before long there will be a turn of the tide, and even when we have little new construction in hand we are usually kept fairly busy in repair work.\",\n      \"cause\": \"the shipbuilding industry has been having a bad time for some years\",\n      \"effect\": \"there will be a turn of the tide\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal relationship implied by 'owing to' (causal indicator). The cause ('the large loss of $408,259.00') directly leads to the effect ('they are unable to recommend the payment of any dividend'). Both spans are contiguous and verbatim.",
+   "quote": "Your Directors regret that owing to the large loss of $408,259.00 they are unable to recommend the payment of any dividend.",
+   "cause": "owing to the large loss of $408,259.00",
+   "effect": "they are unable to recommend the payment of any dividend"
+  },
+  {
+   "reasoning": "Explicit causal relationship implied by 'being made up of' (causal indicator). The cause ('the difference between that and $468,259.00') directly leads to the effect ('Interest, Rates, Insurance, etc.'). Both spans are contiguous and verbatim.",
+   "quote": "the difference between that and $468,259.00 being made up of Interest, Rates, Insurance, etc.",
+   "cause": "the difference between that and $468,259.00",
+   "effect": "Interest, Rates, Insurance, etc."
+  },
+  {
+   "reasoning": "Explicit causal relationship implied by 'were felt during' (temporal and causal implication). The cause ('the full effect of the labour troubles and boycott') directly leads to the effect ('Business was improving towards the end of that period'). The effect is inferred from the context of the cause's impact on business conditions. Both spans are contiguous and verbatim.",
+   "quote": "the full effect of the labour troubles and boycott were felt during the months July November. Business was improving towards the end of that period",
+   "cause": "the full effect of the labour troubles and boycott",
+   "effect": "Business was improving towards the end of that period"
+  },
+  {
+   "reasoning": "Implied causal relationship inferred from the context of the sentence. The cause ('the shipbuilding industry has been having a bad time for some years') logically leads to the effect ('there will be a turn of the tide'). The relationship is not hypothetical but a reasonable anticipation based on past trends. Both spans are contiguous and verbatim.",
+   "quote": "it is only reasonable to anticipate that before long there will be a turn of the tide, and even when we have little new construction in hand we are usually kept fairly busy in repair work.",
+   "cause": "the shipbuilding industry has been having a bad time for some years",
+   "effect": "there will be a turn of the tide"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 8.96,
+ "prompt_tokens": 2260,
+ "eval_tokens": 592
+}

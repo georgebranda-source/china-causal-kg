@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19250923_01_0001#22",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The causal link is explicit via the phrase 'which was a revolutionary attack on the State,' where the **cause** ('a revolutionary attack on the State') directly leads to the **effect** ('no Government could tolerate'). The cause and effect are contiguous and unambiguous, with no hypotheticals or opinions involved. The OCR text is used verbatim, including punctuation and case.\",\n      \"quote\": \"which was a revolutionary attack on the State which no Government could tolerate\",\n      \"cause\": \"a revolutionary attack on the State\",\n      \"effect\": \"no Government could tolerate\"\n    },\n    {\n      \"reasoning\": \"The causal link is implied through the context of the sentence. The **cause** ('the postal strike') is explicitly stated earlier in the sentence, and the **effect** ('M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike') follows directly. The relationship is not hypothetical or evaluative; it is a direct consequence of the strike's nature as described. The spans are contiguous and verbatim.\",\n      \"quote\": \"After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike which was a revolutionary attack on the State which no Government could tolerate.\",\n      \"cause\": \"the postal strike\",\n      \"effect\": \"M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The causal link is explicit via the phrase 'which was a revolutionary attack on the State,' where the **cause** ('a revolutionary attack on the State') directly leads to the **effect** ('no Government could tolerate'). The cause and effect are contiguous and unambiguous, with no hypotheticals or opinions involved. The OCR text is used verbatim, including punctuation and case.",
+   "quote": "which was a revolutionary attack on the State which no Government could tolerate",
+   "cause": "a revolutionary attack on the State",
+   "effect": "no Government could tolerate"
+  },
+  {
+   "reasoning": "The causal link is implied through the context of the sentence. The **cause** ('the postal strike') is explicitly stated earlier in the sentence, and the **effect** ('M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike') follows directly. The relationship is not hypothetical or evaluative; it is a direct consequence of the strike's nature as described. The spans are contiguous and verbatim.",
+   "quote": "After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike which was a revolutionary attack on the State which no Government could tolerate.",
+   "cause": "the postal strike",
+   "effect": "M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.7,
+ "prompt_tokens": 1705,
+ "eval_tokens": 324
+}

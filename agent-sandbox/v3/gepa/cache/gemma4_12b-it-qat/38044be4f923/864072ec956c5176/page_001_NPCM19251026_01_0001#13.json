@@ -1,0 +1,31 @@
+{
+ "model": "gemma4:12b-it-qat",
+ "digest": "38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3",
+ "article_id": "page_001_NPCM19251026_01_0001#13",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"A weather event led to a maritime accident.\",\n      \"quote\": \"ran into a squall and came into collision with a tanker\",\n      \"cause\": \"ran into a squall\",\n      \"effect\": \"came into collision with a tanker\"\n    },\n    {\n      \"reasoning\": \"The collision resulted in physical damage to the vessel.\",\n      \"quote\": \"came into collision with a tanker. The “Marella” was damaged amidships\",\n      \"cause\": \"came into collision with a tanker\",\n      \"effect\": \"The “Marella” was damaged amidships\"\n    },\n    {\n      \"reasoning\": \"The damage to the ship's structure led to the flooding of a specific compartment.\",\n      \"quote\": \"The “Marella” was damaged amidships and the engine room became flooded\",\n      \"cause\": \"The “Marella” was damaged amidships\",\n      \"effect\": \"the engine room became flooded\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "A weather event led to a maritime accident.",
+   "quote": "ran into a squall and came into collision with a tanker",
+   "cause": "ran into a squall",
+   "effect": "came into collision with a tanker"
+  },
+  {
+   "reasoning": "The collision resulted in physical damage to the vessel.",
+   "quote": "came into collision with a tanker. The “Marella” was damaged amidships",
+   "cause": "came into collision with a tanker",
+   "effect": "The “Marella” was damaged amidships"
+  },
+  {
+   "reasoning": "The damage to the ship's structure led to the flooding of a specific compartment.",
+   "quote": "The “Marella” was damaged amidships and the engine room became flooded",
+   "cause": "The “Marella” was damaged amidships",
+   "effect": "the engine room became flooded"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 4.91,
+ "prompt_tokens": 870,
+ "eval_tokens": 234
+}

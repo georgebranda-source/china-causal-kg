@@ -1,0 +1,31 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19250815_01_0001#16",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link where the police's demand for guarantees ('provided they obtain shop guarantees') directly causes the release of workers ('release all the workers arrested'). The cause ('guarantees') logically precedes the effect ('release').\",\n      \"quote\": \"The Chinese police have decided to release all the workers arrested recently provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances.\",\n      \"cause\": \"provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances\",\n      \"effect\": \"release all the workers arrested\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link where the police's demand for students to return to their homes ('demanding that those who have gone out of town return to their homes') directly causes their release ('All the students have not yet been released'). The cause ('return to their homes') logically precedes the effect ('release').\",\n      \"quote\": \"All the students have not yet been released, the police demanding that those who have gone out of town return to their homes.\",\n      \"cause\": \"the police demanding that those who have gone out of town return to their homes\",\n      \"effect\": \"All the students have not yet been released\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link where the students' agreement to resign from the Students' Union ('must agree to resign from the Students' Union') and remain in their homes ('will remain in their homes') directly causes their release ('Those having homes here are being held'). The cause ('agreement and remaining in homes') logically precedes the effect ('release').\",\n      \"quote\": \"Those having homes here are being held until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend. Also they must agree to resign from the Students' Union.\",\n      \"cause\": \"obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend. Also they must agree to resign from the Students' Union\",\n      \"effect\": \"being held\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link where the police's demand for guarantees ('provided they obtain shop guarantees') directly causes the release of workers ('release all the workers arrested'). The cause ('guarantees') logically precedes the effect ('release').",
+   "quote": "The Chinese police have decided to release all the workers arrested recently provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances.",
+   "cause": "provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances",
+   "effect": "release all the workers arrested"
+  },
+  {
+   "reasoning": "Explicit causal link where the police's demand for students to return to their homes ('demanding that those who have gone out of town return to their homes') directly causes their release ('All the students have not yet been released'). The cause ('return to their homes') logically precedes the effect ('release').",
+   "quote": "All the students have not yet been released, the police demanding that those who have gone out of town return to their homes.",
+   "cause": "the police demanding that those who have gone out of town return to their homes",
+   "effect": "All the students have not yet been released"
+  },
+  {
+   "reasoning": "Explicit causal link where the students' agreement to resign from the Students' Union ('must agree to resign from the Students' Union') and remain in their homes ('will remain in their homes') directly causes their release ('Those having homes here are being held'). The cause ('agreement and remaining in homes') logically precedes the effect ('release').",
+   "quote": "Those having homes here are being held until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend. Also they must agree to resign from the Students' Union.",
+   "cause": "obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend. Also they must agree to resign from the Students' Union",
+   "effect": "being held"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 7.24,
+ "prompt_tokens": 2050,
+ "eval_tokens": 460
+}

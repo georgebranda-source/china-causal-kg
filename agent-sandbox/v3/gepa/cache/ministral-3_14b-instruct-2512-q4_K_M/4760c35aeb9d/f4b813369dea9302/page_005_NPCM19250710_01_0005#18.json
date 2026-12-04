@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_005_NPCM19250710_01_0005#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text states that the 'existing strike conditions' led to the cargo being discharged at Sandakan and/or Manila. The phrase 'owing to' explicitly links the cause (strike conditions) to the effect (discharging cargo at alternate ports).\",\n      \"quote\": \"Consignees of cargo from Australia, New Zealand and South Sea Island Ports are hereby informed that owing to the existing strike conditions cargo for Hongkong by the s.s. \\\"St. Albans\\\" has been discharged at Sandakan and/or Manila\",\n      \"cause\": \"the existing strike conditions\",\n      \"effect\": \"cargo for Hongkong by the s.s. \\\"St. Albans\\\" has been discharged at Sandakan and/or Manila\"\n    },\n    {\n      \"reasoning\": \"The cargo landed at Sandakan was explicitly transhipped 'per s.s. \\\"Hinsang\\\"' due to the earlier discharge at Sandakan, which was itself caused by the strike conditions. The cause-effect link here is the discharge at Sandakan leading to transhipment via the 'Hinsang'.\",\n      \"quote\": \"The cargo landed at Sandakan has been transhipped per s.s. \\\"Hinsang\\\" due here on or about the 13th instant\",\n      \"cause\": \"The cargo landed at Sandakan\",\n      \"effect\": \"has been transhipped per s.s. \\\"Hinsang\\\"\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text states that the 'existing strike conditions' led to the cargo being discharged at Sandakan and/or Manila. The phrase 'owing to' explicitly links the cause (strike conditions) to the effect (discharging cargo at alternate ports).",
+   "quote": "Consignees of cargo from Australia, New Zealand and South Sea Island Ports are hereby informed that owing to the existing strike conditions cargo for Hongkong by the s.s. \"St. Albans\" has been discharged at Sandakan and/or Manila",
+   "cause": "the existing strike conditions",
+   "effect": "cargo for Hongkong by the s.s. \"St. Albans\" has been discharged at Sandakan and/or Manila"
+  },
+  {
+   "reasoning": "The cargo landed at Sandakan was explicitly transhipped 'per s.s. \"Hinsang\"' due to the earlier discharge at Sandakan, which was itself caused by the strike conditions. The cause-effect link here is the discharge at Sandakan leading to transhipment via the 'Hinsang'.",
+   "quote": "The cargo landed at Sandakan has been transhipped per s.s. \"Hinsang\" due here on or about the 13th instant",
+   "cause": "The cargo landed at Sandakan",
+   "effect": "has been transhipped per s.s. \"Hinsang\""
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.55,
+ "prompt_tokens": 858,
+ "eval_tokens": 310
+}

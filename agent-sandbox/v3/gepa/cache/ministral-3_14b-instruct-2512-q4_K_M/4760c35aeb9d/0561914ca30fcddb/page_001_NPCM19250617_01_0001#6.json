@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19250617_01_0001#6",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal linking phrase 'was really at the bottom of it' connects the cause ('a foreign inspiration') to the effect ('the present situation'). Pronouns resolved to antecedents ('it' → 'the present situation').\",\n      \"quote\": \"Captain Dollar was interviewed whilst in Shanghai last week on the present situation there and stated that he was firmly of the belief that a foreign inspiration was really at the bottom of it.\",\n      \"cause\": \"a foreign inspiration\",\n      \"effect\": \"the present situation\"\n    },\n    {\n      \"reasoning\": \"Adjacent sentences where the second ('it displayed Bolshevik tendencies') is a direct consequence of the first ('from its outward manifestations'). No pronouns or causal verbs in spans.\",\n      \"quote\": \"He had not had the opportunity to investigate the causes behind the present situation but from its outward manifestations it displayed Bolshevik tendencies which had been present in strikes in almost every country under the sun in recent years since leaders of the Soviet got control of Russia and started out to overturn the whole world to their way of thinking.\",\n      \"cause\": \"from its outward manifestations\",\n      \"effect\": \"it displayed Bolshevik tendencies\"\n    },\n    {\n      \"reasoning\": \"Explicit causal linking phrase 'which he desurbed as proof' connects the cause ('shipping figures at the ports and also to the growing tonnage of ships cleared at the Panama Canal') to the effect ('the era of the Pacific Ocean was now at hand'). OCR error 'desurbed' preserved verbatim.\",\n      \"quote\": \"As proof of this he pointed to shipping figures at the ports and also to the growing tonnage of ships cleared at the Panama Canal, which he desurbed as proof of his contention that the era of the Pacific Ocean was now at hand.\",\n      \"cause\": \"shipping figures at the ports and also to the growing tonnage of ships cleared at the Panama Canal\",\n      \"effect\": \"the era of the Pacific Ocean was now at hand\"\n    },\n    {\n      \"reasoning\": \"Adjacent sentences where the second ('fears... had no foundation in fact') is a direct consequence of the first ('the prosperity of his Company was so inextricably bound up with that of the various countries'). No pronouns or causal verbs in spans.\",\n      \"quote\": \"Captain Dollar said that the prosperity of his Company was so inextricably bound up with that of the various countries about the Pacific Ocean that fears which had been expressed of an American shipping monopoly had no foundation in fact.\",\n      \"cause\": \"the prosperity of his Company was so inextricably bound up with that of the various countries about the Pacific Ocean\",\n      \"effect\": \"fears which had been expressed of an American shipping monopoly had no foundation in fact\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal linking phrase 'was really at the bottom of it' connects the cause ('a foreign inspiration') to the effect ('the present situation'). Pronouns resolved to antecedents ('it' → 'the present situation').",
+   "quote": "Captain Dollar was interviewed whilst in Shanghai last week on the present situation there and stated that he was firmly of the belief that a foreign inspiration was really at the bottom of it.",
+   "cause": "a foreign inspiration",
+   "effect": "the present situation"
+  },
+  {
+   "reasoning": "Adjacent sentences where the second ('it displayed Bolshevik tendencies') is a direct consequence of the first ('from its outward manifestations'). No pronouns or causal verbs in spans.",
+   "quote": "He had not had the opportunity to investigate the causes behind the present situation but from its outward manifestations it displayed Bolshevik tendencies which had been present in strikes in almost every country under the sun in recent years since leaders of the Soviet got control of Russia and started out to overturn the whole world to their way of thinking.",
+   "cause": "from its outward manifestations",
+   "effect": "it displayed Bolshevik tendencies"
+  },
+  {
+   "reasoning": "Explicit causal linking phrase 'which he desurbed as proof' connects the cause ('shipping figures at the ports and also to the growing tonnage of ships cleared at the Panama Canal') to the effect ('the era of the Pacific Ocean was now at hand'). OCR error 'desurbed' preserved verbatim.",
+   "quote": "As proof of this he pointed to shipping figures at the ports and also to the growing tonnage of ships cleared at the Panama Canal, which he desurbed as proof of his contention that the era of the Pacific Ocean was now at hand.",
+   "cause": "shipping figures at the ports and also to the growing tonnage of ships cleared at the Panama Canal",
+   "effect": "the era of the Pacific Ocean was now at hand"
+  },
+  {
+   "reasoning": "Adjacent sentences where the second ('fears... had no foundation in fact') is a direct consequence of the first ('the prosperity of his Company was so inextricably bound up with that of the various countries'). No pronouns or causal verbs in spans.",
+   "quote": "Captain Dollar said that the prosperity of his Company was so inextricably bound up with that of the various countries about the Pacific Ocean that fears which had been expressed of an American shipping monopoly had no foundation in fact.",
+   "cause": "the prosperity of his Company was so inextricably bound up with that of the various countries about the Pacific Ocean",
+   "effect": "fears which had been expressed of an American shipping monopoly had no foundation in fact"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 9.15,
+ "prompt_tokens": 1839,
+ "eval_tokens": 588
+}

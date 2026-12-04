@@ -1,0 +1,25 @@
+{
+ "model": "gemma4:12b-it-qat",
+ "digest": "38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3",
+ "article_id": "page_008_NPCM19260122_01_0008#6",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text describes a fire as the cause for the destruction of houses.\",\n      \"quote\": \"A big fire in the heart of Bangkok destroyed about fifty houses\",\n      \"cause\": \"A big fire in the heart of Bangkok\",\n      \"effect\": \"destroyed about fifty houses\"\n    },\n    {\n      \"reasoning\": \"The text describes the American occupation as the condition/period during which progress was made.\",\n      \"quote\": \"progress made by the Philippines Islands since American occupation\",\n      \"cause\": \"American occupation\",\n      \"effect\": \"progress made by the Philippines Islands\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text describes a fire as the cause for the destruction of houses.",
+   "quote": "A big fire in the heart of Bangkok destroyed about fifty houses",
+   "cause": "A big fire in the heart of Bangkok",
+   "effect": "destroyed about fifty houses"
+  },
+  {
+   "reasoning": "The text describes the American occupation as the condition/period during which progress was made.",
+   "quote": "progress made by the Philippines Islands since American occupation",
+   "cause": "American occupation",
+   "effect": "progress made by the Philippines Islands"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 3.99,
+ "prompt_tokens": 1201,
+ "eval_tokens": 153
+}

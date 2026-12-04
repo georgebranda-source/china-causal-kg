@@ -1,0 +1,43 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250731_01_0004#23",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal indicator ('is causing') with unambiguous inference. The cause ('The glut in coal') directly leads to the effect ('a crisis in German industry').\",\n      \"quote\": \"The glut in coal is causing a crisis in German industry.\",\n      \"cause\": \"The glut in coal\",\n      \"effect\": \"a crisis in German industry\"\n    },\n    {\n      \"reasoning\": \"Explicit causal indicator ('must be sold... to save') with unambiguous inference. The cause ('Ten million tons lying in the Ruhr') is a condition that necessitates the effect ('save the industry from ruin').\",\n      \"quote\": \"Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.\",\n      \"cause\": \"Ten million tons lying in the Ruhr\",\n      \"effect\": \"save the industry from ruin\"\n    },\n    {\n      \"reasoning\": \"Explicit causal indicator ('This explains') with unambiguous inference. The cause ('The coal situation') directly explains the effect ('the refusal of the German delegates...').\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals. This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.\",\n      \"cause\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals\",\n      \"effect\": \"the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export\"\n    },\n    {\n      \"reasoning\": \"Implied causal relationship via adjacent sentences. The cause ('The coal situation is such that Ruhr owners are resorting to wholesale dismissals') leads to the effect ('the refusal...'). The 'who are preventing export' clause is a description of the transporters' role, not a cause, so it is excluded from the effect span.\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals. The only method of disposing of it is by export.\",\n      \"cause\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals\",\n      \"effect\": \"The only method of disposing of it is by export\"\n    },\n    {\n      \"reasoning\": \"Explicit causal indicator ('are resorting...') with unambiguous inference. The cause ('The coal situation') leads to the effect ('wholesale dismissals').\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals.\",\n      \"cause\": \"The coal situation\",\n      \"effect\": \"Ruhr owners are resorting to wholesale dismissals\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal indicator ('is causing') with unambiguous inference. The cause ('The glut in coal') directly leads to the effect ('a crisis in German industry').",
+   "quote": "The glut in coal is causing a crisis in German industry.",
+   "cause": "The glut in coal",
+   "effect": "a crisis in German industry"
+  },
+  {
+   "reasoning": "Explicit causal indicator ('must be sold... to save') with unambiguous inference. The cause ('Ten million tons lying in the Ruhr') is a condition that necessitates the effect ('save the industry from ruin').",
+   "quote": "Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.",
+   "cause": "Ten million tons lying in the Ruhr",
+   "effect": "save the industry from ruin"
+  },
+  {
+   "reasoning": "Explicit causal indicator ('This explains') with unambiguous inference. The cause ('The coal situation') directly explains the effect ('the refusal of the German delegates...').",
+   "quote": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals. This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.",
+   "cause": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals",
+   "effect": "the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export"
+  },
+  {
+   "reasoning": "Implied causal relationship via adjacent sentences. The cause ('The coal situation is such that Ruhr owners are resorting to wholesale dismissals') leads to the effect ('the refusal...'). The 'who are preventing export' clause is a description of the transporters' role, not a cause, so it is excluded from the effect span.",
+   "quote": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals. The only method of disposing of it is by export.",
+   "cause": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals",
+   "effect": "The only method of disposing of it is by export"
+  },
+  {
+   "reasoning": "Explicit causal indicator ('are resorting...') with unambiguous inference. The cause ('The coal situation') leads to the effect ('wholesale dismissals').",
+   "quote": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals.",
+   "cause": "The coal situation",
+   "effect": "Ruhr owners are resorting to wholesale dismissals"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 8.93,
+ "prompt_tokens": 985,
+ "eval_tokens": 592
+}

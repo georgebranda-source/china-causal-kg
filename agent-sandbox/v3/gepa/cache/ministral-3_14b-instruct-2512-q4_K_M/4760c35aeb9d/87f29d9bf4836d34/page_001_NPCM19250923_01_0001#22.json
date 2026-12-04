@@ -1,0 +1,19 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19250923_01_0001#22",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link where the 'postal strike' (cause) is stated to be the direct reason for the government's decision to 'dismiss strike leaders' (effect). The directionality is clear: the strike (cause) logically precedes the dismissal (effect). The causal verb 'which' is stripped as per instructions, and the spans are verbatim from the OCR text.\",\n      \"quote\": \"After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike which was a revolutionary attack on the State which no Government could tolerate.\",\n      \"cause\": \"the postal strike\",\n      \"effect\": \"dismiss those responsible for the strike\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link where the 'postal strike' (cause) is stated to be the direct reason for the government's decision to 'dismiss strike leaders' (effect). The directionality is clear: the strike (cause) logically precedes the dismissal (effect). The causal verb 'which' is stripped as per instructions, and the spans are verbatim from the OCR text.",
+   "quote": "After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike which was a revolutionary attack on the State which no Government could tolerate.",
+   "cause": "the postal strike",
+   "effect": "dismiss those responsible for the strike"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 4.03,
+ "prompt_tokens": 1981,
+ "eval_tokens": 171
+}

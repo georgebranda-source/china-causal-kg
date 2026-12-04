@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_005_NPCM19250710_01_0005#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text states that the cargo was discharged at Sandakan and Manila **because of** the existing strike conditions. The causal link is explicit via 'owing to', where the cause ('existing strike conditions') leads to the effect ('cargo... has been discharged at Sandakan and/or Manila').\",\n      \"quote\": \"Consignees of cargo from Australia, New Zealand and South Sea Island Ports are hereby informed that owing to the existing strike conditions cargo for Hongkong by the s.s. \\\"St. Albans\\\" has been discharged at Sandakan and/or Manila\",\n      \"cause\": \"the existing strike conditions\",\n      \"effect\": \"cargo for Hongkong by the s.s. \\\"St. Albans\\\" has been discharged at Sandakan and/or Manila\"\n    },\n    {\n      \"reasoning\": \"The cargo landed at Sandakan was transhipped **because** it was discharged there. The causal link is implied by the sequence of events: the first sentence establishes the cause ('discharged at Sandakan'), and the next sentence describes the direct result ('has been transhipped per s.s. \\\"Hinsang\\\"').\",\n      \"quote\": \"The cargo landed at Sandakan has been transhipped per s.s. \\\"Hinsang\\\" due here on or about the 13th instant\",\n      \"cause\": \"The cargo landed at Sandakan\",\n      \"effect\": \"has been transhipped per s.s. \\\"Hinsang\\\"\"\n    },\n    {\n      \"reasoning\": \"The cargo landed at Manila will be forwarded **because** it was discharged there. The causal link is implied by the sequence of events: the first sentence establishes the cause ('the following cargo landed at Manila'), and the next sentence describes the direct result ('will be forwarded to destination').\",\n      \"quote\": \"the following cargo landed at Manila, viz. 21 boxes Fresh Butter 6 bules Leather will be forwarded to destination per first opportunity\",\n      \"cause\": \"the following cargo landed at Manila\",\n      \"effect\": \"will be forwarded to destination per first opportunity\"\n    },\n    {\n      \"reasoning\": \"The lack of insurance is explicitly stated as a result of the Steamship Company's actions. The causal link is implied by the sequence: the company did not effect insurance, leading to the effect ('No Insurance whatsoever has been effected'). This is a self-contained claim where the cause is the company's inaction ('has been effected by the Steamship Company'), and the effect is the state ('No Insurance whatsoever').\",\n      \"quote\": \"No Insurance whatsoever has been effected by the Steamship Company.\",\n      \"cause\": \"by the Steamship Company\",\n      \"effect\": \"No Insurance whatsoever has been effected\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text states that the cargo was discharged at Sandakan and Manila **because of** the existing strike conditions. The causal link is explicit via 'owing to', where the cause ('existing strike conditions') leads to the effect ('cargo... has been discharged at Sandakan and/or Manila').",
+   "quote": "Consignees of cargo from Australia, New Zealand and South Sea Island Ports are hereby informed that owing to the existing strike conditions cargo for Hongkong by the s.s. \"St. Albans\" has been discharged at Sandakan and/or Manila",
+   "cause": "the existing strike conditions",
+   "effect": "cargo for Hongkong by the s.s. \"St. Albans\" has been discharged at Sandakan and/or Manila"
+  },
+  {
+   "reasoning": "The cargo landed at Sandakan was transhipped **because** it was discharged there. The causal link is implied by the sequence of events: the first sentence establishes the cause ('discharged at Sandakan'), and the next sentence describes the direct result ('has been transhipped per s.s. \"Hinsang\"').",
+   "quote": "The cargo landed at Sandakan has been transhipped per s.s. \"Hinsang\" due here on or about the 13th instant",
+   "cause": "The cargo landed at Sandakan",
+   "effect": "has been transhipped per s.s. \"Hinsang\""
+  },
+  {
+   "reasoning": "The cargo landed at Manila will be forwarded **because** it was discharged there. The causal link is implied by the sequence of events: the first sentence establishes the cause ('the following cargo landed at Manila'), and the next sentence describes the direct result ('will be forwarded to destination').",
+   "quote": "the following cargo landed at Manila, viz. 21 boxes Fresh Butter 6 bules Leather will be forwarded to destination per first opportunity",
+   "cause": "the following cargo landed at Manila",
+   "effect": "will be forwarded to destination per first opportunity"
+  },
+  {
+   "reasoning": "The lack of insurance is explicitly stated as a result of the Steamship Company's actions. The causal link is implied by the sequence: the company did not effect insurance, leading to the effect ('No Insurance whatsoever has been effected'). This is a self-contained claim where the cause is the company's inaction ('has been effected by the Steamship Company'), and the effect is the state ('No Insurance whatsoever').",
+   "quote": "No Insurance whatsoever has been effected by the Steamship Company.",
+   "cause": "by the Steamship Company",
+   "effect": "No Insurance whatsoever has been effected"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 8.53,
+ "prompt_tokens": 856,
+ "eval_tokens": 584
+}

@@ -1,0 +1,21 @@
+Extract causal claims from this 1920s newspaper article (OCR text).
+
+Task definition:
+- A causal claim is where the text states, explicitly or by clear implication, that one event, development, attitude, motivation, or condition brought about another. Both cause and effect must be explicitly stated.
+- Implied links count when the meaning is clear: "when", "after", "since", "on the approach of", a stated motive (e.g., "in order to", "to"), a stated reason (e.g., "the reason for", "due to", "as", "for fear of"), or instances of attribution (e.g., "at the bottom of").
+- Adjacent sentences count if the second sentence plainly results from the first. This includes instances where a condition described in one sentence logically leads to the action or state described in the next sentence.
+- Not claims: hypotheticals and conditionals, predictions of future effects (e.g., "is expected to", "will be"), denials of causality (e.g., "X did not cause Y"), evaluative "because" that expresses an opinion rather than linking two events or conditions, and statements of rights, permissions, proposals, or intentions.
+- Chains: If A causes B and B causes C, extract A→B and B→C as separate claims. Do not extract A→C. Coordinated causes or effects in one sentence (e.g., "X and Y caused Z") stay as one claim.
+- Verbatim Requirement: quote, cause, and effect must be copied verbatim from the article, including all OCR errors. cause and effect are spans within the quote. 
+- Strict Verbatim Rule: Do not "fix" OCR errors (e.g., if the text says "and''" or contains gibberish like "ally partial", you must include it exactly). Changing case or punctuation will result in a score of 0.
+- Precision: The cause and effect spans must be the most concise segments that capture the full meaning. Do not include unnecessary surrounding text or filler words from the quote.
+- Pronouns: If a pronoun (e.g., "it", "this", "that") is the direct reference of the causal phrase, you must extend the quote to include the earlier statement it refers to. In the cause or effect span, use that descriptive statement instead of the pronoun.
+- Causal verbs: Include the causal verb in the effect only if it is needed to understand the action (e.g., "destroyed", "preventing"). Do not include it if it adds nothing (e.g., "is causing"). Never include a causal verb in the cause.
+
+For each claim output, in order:
+- reasoning: why this is a causal claim (explain the link)
+- quote: the text span containing the whole relationship
+- cause: the span within the quote describing the cause
+- effect: the span within the quote describing the effect
+
+Return the claims as a JSON list under "claims". If there are none, return one entry with reasoning explaining why, and empty quote, cause, and effect.

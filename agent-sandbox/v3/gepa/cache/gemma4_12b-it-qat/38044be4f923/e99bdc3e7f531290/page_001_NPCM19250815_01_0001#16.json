@@ -1,0 +1,25 @@
+{
+ "model": "gemma4:12b-it-qat",
+ "digest": "38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3",
+ "article_id": "page_001_NPCM19250815_01_0001#16",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text states that the police's decision to release workers is contingent upon (caused by) the workers obtaining specific guarantees.\",\n      \"quote\": \"The Chinese police have decided to release all the workers arrested recently provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances.\",\n      \"cause\": \"they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances\",\n      \"effect\": \"The Chinese police have decided to release all the workers arrested recently\"\n    },\n    {\n      \"reasoning\": \"The text implies that the students are being held as a result of the police demanding they return home and provide guarantees.\",\n      \"quote\": \"Those having homes here are being held until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend.\",\n      \"cause\": \"until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend\",\n      \"effect\": \"Those having homes here are being held\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text states that the police's decision to release workers is contingent upon (caused by) the workers obtaining specific guarantees.",
+   "quote": "The Chinese police have decided to release all the workers arrested recently provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances.",
+   "cause": "they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances",
+   "effect": "The Chinese police have decided to release all the workers arrested recently"
+  },
+  {
+   "reasoning": "The text implies that the students are being held as a result of the police demanding they return home and provide guarantees.",
+   "quote": "Those having homes here are being held until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend.",
+   "cause": "until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend",
+   "effect": "Those having homes here are being held"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 4.91,
+ "prompt_tokens": 532,
+ "eval_tokens": 254
+}

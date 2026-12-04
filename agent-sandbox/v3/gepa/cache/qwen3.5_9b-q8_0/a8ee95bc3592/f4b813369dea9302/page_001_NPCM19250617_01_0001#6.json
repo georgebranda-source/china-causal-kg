@@ -1,0 +1,25 @@
+{
+ "model": "qwen3.5:9b-q8_0",
+ "digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+ "article_id": "page_001_NPCM19250617_01_0001#6",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text explicitly states a temporal sequence ('since') linking the Soviet leaders' actions to their goal, implying causation between the control of Russia and the attempt to overturn the world.\",\n      \"quote\": \"since leaders of the Soviet got control of Russia and started out to overturn the whole world to their way of thinking\",\n      \"cause\": \"leaders of the Soviet got control of Russia\",\n      \"effect\": \"started out to overturn the whole world to their way of thinking\"\n    },\n    {\n      \"reasoning\": \"The text presents a rhetorical question where the condition (China, Japan, etc. not being prosperous) is presented as the reason why the company could not be prosperous, implying that the prosperity of these nations causes the prosperity of the company.\",\n      \"quote\": \"If China, Japan, the Hawaii Islands and the Philippines were not prosperous how could his company be prosperous?\",\n      \"cause\": \"China, Japan, the Hawaii Islands and the Philippines [were] not prosperous\",\n      \"effect\": \"his company [would not] be prosperous\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text explicitly states a temporal sequence ('since') linking the Soviet leaders' actions to their goal, implying causation between the control of Russia and the attempt to overturn the world.",
+   "quote": "since leaders of the Soviet got control of Russia and started out to overturn the whole world to their way of thinking",
+   "cause": "leaders of the Soviet got control of Russia",
+   "effect": "started out to overturn the whole world to their way of thinking"
+  },
+  {
+   "reasoning": "The text presents a rhetorical question where the condition (China, Japan, etc. not being prosperous) is presented as the reason why the company could not be prosperous, implying that the prosperity of these nations causes the prosperity of the company.",
+   "quote": "If China, Japan, the Hawaii Islands and the Philippines were not prosperous how could his company be prosperous?",
+   "cause": "China, Japan, the Hawaii Islands and the Philippines [were] not prosperous",
+   "effect": "his company [would not] be prosperous"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.18,
+ "prompt_tokens": 1124,
+ "eval_tokens": 249
+}

@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_005_NPCM19250831_01_0005#2",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link via 'is having' (stated effect) following the cause ('the strike of 18,000 railwaymen'). The effect ('very bad effects on the sugar industry') is directly tied to the cause.\",\n      \"quote\": \"the strike of 18,000 railwaymen is having very bad effects on the sugar industry.\",\n      \"cause\": \"the strike of 18,000 railwaymen\",\n      \"effect\": \"is having very bad effects on the sugar industry\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'are deteriorating' (stated effect) following the cause ('Thousands of tons of cane'). The effect is directly tied to the cause through the implied consequence of the strike (adjacent sentence).\",\n      \"quote\": \"Apart from serious inconvenience throughout the State, the strike of 18,000 railwaymen is having very bad effects on the sugar industry. Thousands of tons of cane are deteriorating.\",\n      \"cause\": \"the strike of 18,000 railwaymen is having very bad effects on the sugar industry\",\n      \"effect\": \"Thousands of tons of cane are deteriorating\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link via 'is having' (stated effect) following the cause ('the strike of 18,000 railwaymen'). The effect ('very bad effects on the sugar industry') is directly tied to the cause.",
+   "quote": "the strike of 18,000 railwaymen is having very bad effects on the sugar industry.",
+   "cause": "the strike of 18,000 railwaymen",
+   "effect": "is having very bad effects on the sugar industry"
+  },
+  {
+   "reasoning": "Explicit causal link via 'are deteriorating' (stated effect) following the cause ('Thousands of tons of cane'). The effect is directly tied to the cause through the implied consequence of the strike (adjacent sentence).",
+   "quote": "Apart from serious inconvenience throughout the State, the strike of 18,000 railwaymen is having very bad effects on the sugar industry. Thousands of tons of cane are deteriorating.",
+   "cause": "the strike of 18,000 railwaymen is having very bad effects on the sugar industry",
+   "effect": "Thousands of tons of cane are deteriorating"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.16,
+ "prompt_tokens": 1579,
+ "eval_tokens": 273
+}

@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19250923_01_0001#22",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text explicitly states that the Cabinet discussion of the postal strike led to a decision (announcement) by M. Chaumet to dismiss those responsible. The cause is the 'Cabinet discussion of the postal strike,' and the effect is 'announced he would summarily dismiss those responsible for the strike.' The causal link is implied by the sequence of events ('After a Cabinet discussion... announced he would...').\",\n      \"quote\": \"After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike\",\n      \"cause\": \"a Cabinet discussion of the postal strike\",\n      \"effect\": \"announced he would summarily dismiss those responsible for the strike\"\n    },\n    {\n      \"reasoning\": \"The text states that the strike was a 'revolutionary attack on the State,' which is the cause for the effect that 'no Government could tolerate' it. The causal link is implied by the phrase 'which was a revolutionary attack on the State,' where the nature of the strike (cause) leads to the intolerance of governments (effect).\",\n      \"quote\": \"which was a revolutionary attack on the State which no Government could tolerate\",\n      \"cause\": \"a revolutionary attack on the State\",\n      \"effect\": \"no Government could tolerate\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text explicitly states that the Cabinet discussion of the postal strike led to a decision (announcement) by M. Chaumet to dismiss those responsible. The cause is the 'Cabinet discussion of the postal strike,' and the effect is 'announced he would summarily dismiss those responsible for the strike.' The causal link is implied by the sequence of events ('After a Cabinet discussion... announced he would...').",
+   "quote": "After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike",
+   "cause": "a Cabinet discussion of the postal strike",
+   "effect": "announced he would summarily dismiss those responsible for the strike"
+  },
+  {
+   "reasoning": "The text states that the strike was a 'revolutionary attack on the State,' which is the cause for the effect that 'no Government could tolerate' it. The causal link is implied by the phrase 'which was a revolutionary attack on the State,' where the nature of the strike (cause) leads to the intolerance of governments (effect).",
+   "quote": "which was a revolutionary attack on the State which no Government could tolerate",
+   "cause": "a revolutionary attack on the State",
+   "effect": "no Government could tolerate"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.32,
+ "prompt_tokens": 450,
+ "eval_tokens": 293
+}

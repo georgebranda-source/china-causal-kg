@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250731_01_0004#23",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal verb ('is causing') directly links the cause ('The glut in coal') to the effect ('a crisis in German industry'). The span is verbatim and self-contained.\",\n      \"quote\": \"The glut in coal is causing a crisis in German industry.\",\n      \"cause\": \"The glut in coal\",\n      \"effect\": \"a crisis in German industry\"\n    },\n    {\n      \"reasoning\": \"Implied adjacency: The sentence 'Ten million tons lying in the Ruhr must be sold at any price' directly follows from the coal glut crisis, inferring that the **glut** (cause) **requires** the **sale of coal** (effect) to prevent ruin. The causal verb ('must') is implicit in the necessity of the action.\",\n      \"quote\": \"Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.\",\n      \"cause\": \"The glut in coal\",\n      \"effect\": \"Ten million tons lying in the Ruhr must be sold at any price\"\n    },\n    {\n      \"reasoning\": \"Explicit causal verb ('explains') links the **coal situation** (cause) to the **German delegates' refusal** (effect). The pronoun 'it' resolves to 'the coal situation,' which is included in the cause span.\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals. This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.\",\n      \"cause\": \"The coal situation\",\n      \"effect\": \"the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export\"\n    },\n    {\n      \"reasoning\": \"Implied adjacency: The **coal situation** (cause) directly leads to **Ruhr owners resorting to wholesale dismissals** (effect). The causal verb ('is such that') implies a direct consequence.\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals.\",\n      \"cause\": \"The coal situation\",\n      \"effect\": \"Ruhr owners are resorting to wholesale dismissals\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal verb ('is causing') directly links the cause ('The glut in coal') to the effect ('a crisis in German industry'). The span is verbatim and self-contained.",
+   "quote": "The glut in coal is causing a crisis in German industry.",
+   "cause": "The glut in coal",
+   "effect": "a crisis in German industry"
+  },
+  {
+   "reasoning": "Implied adjacency: The sentence 'Ten million tons lying in the Ruhr must be sold at any price' directly follows from the coal glut crisis, inferring that the **glut** (cause) **requires** the **sale of coal** (effect) to prevent ruin. The causal verb ('must') is implicit in the necessity of the action.",
+   "quote": "Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.",
+   "cause": "The glut in coal",
+   "effect": "Ten million tons lying in the Ruhr must be sold at any price"
+  },
+  {
+   "reasoning": "Explicit causal verb ('explains') links the **coal situation** (cause) to the **German delegates' refusal** (effect). The pronoun 'it' resolves to 'the coal situation,' which is included in the cause span.",
+   "quote": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals. This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.",
+   "cause": "The coal situation",
+   "effect": "the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export"
+  },
+  {
+   "reasoning": "Implied adjacency: The **coal situation** (cause) directly leads to **Ruhr owners resorting to wholesale dismissals** (effect). The causal verb ('is such that') implies a direct consequence.",
+   "quote": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals.",
+   "cause": "The coal situation",
+   "effect": "Ruhr owners are resorting to wholesale dismissals"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 7.72,
+ "prompt_tokens": 1598,
+ "eval_tokens": 494
+}

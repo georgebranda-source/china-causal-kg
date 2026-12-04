@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19251019_01_0001#13",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The sentence states that the merchants' attempts to smuggle kerosine were prevented by the strikers' pickets, implying a direct causal relationship where the pickets' actions (blocking) caused the failure of the smuggling attempts.\",\n      \"quote\": \"Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons.\",\n      \"cause\": \"the strike pickets' cordons\",\n      \"effect\": \"their junks have seldom got through\"\n    },\n    {\n      \"reasoning\": \"The sentence explicitly states that the owners moved the s.s. 'Kung On' to Kong Mei 'for fear of being requisitioned,' indicating that the fear (cause) led to the action (effect).\",\n      \"quote\": \"The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village, for fear of being 'requisitioned' by strikers or the military.\",\n      \"cause\": \"fear of being 'requisitioned' by strikers or the military\",\n      \"effect\": \"The s.s. 'Kung On' was removed from Pakkai to Kong Mei\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The sentence states that the merchants' attempts to smuggle kerosine were prevented by the strikers' pickets, implying a direct causal relationship where the pickets' actions (blocking) caused the failure of the smuggling attempts.",
+   "quote": "Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons.",
+   "cause": "the strike pickets' cordons",
+   "effect": "their junks have seldom got through"
+  },
+  {
+   "reasoning": "The sentence explicitly states that the owners moved the s.s. 'Kung On' to Kong Mei 'for fear of being requisitioned,' indicating that the fear (cause) led to the action (effect).",
+   "quote": "The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village, for fear of being 'requisitioned' by strikers or the military.",
+   "cause": "fear of being 'requisitioned' by strikers or the military",
+   "effect": "The s.s. 'Kung On' was removed from Pakkai to Kong Mei"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.18,
+ "prompt_tokens": 629,
+ "eval_tokens": 270
+}

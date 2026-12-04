@@ -1,0 +1,506 @@
+2026-12-03 20:03:35 supervisor start (pid 11852)
+2026-12-03 20:03:35 OLLAMA restart (startup: server not started by the supervisor)
+2026-12-03 20:03:40 OLLAMA up (pid 9220, env {'OLLAMA_FLASH_ATTENTION': '1', 'OLLAMA_KV_CACHE_TYPE': 'q8_0', 'OLLAMA_CONTEXT_LENGTH': '32768', 'OLLAMA_MAX_LOADED_MODELS': '1', 'OLLAMA_NUM_PARALLEL': '1', 'OLLAMA_KEEP_ALIVE': '2h'})
+2026-12-03 20:03:40 baseline_seed2: start (attempt 1)
+2026-12-03 20:04:46 OLLAMA health check failed (1)
+2026-12-03 20:05:50 OLLAMA health check failed (2)
+2026-12-03 20:05:50 OLLAMA restart (unreachable for 2 checks)
+2026-12-03 20:05:57 OLLAMA up (pid 11064, env {'OLLAMA_FLASH_ATTENTION': '1', 'OLLAMA_KV_CACHE_TYPE': 'q8_0', 'OLLAMA_CONTEXT_LENGTH': '32768', 'OLLAMA_MAX_LOADED_MODELS': '1', 'OLLAMA_NUM_PARALLEL': '1', 'OLLAMA_KEEP_ALIVE': '2h'})
+2026-12-03 20:06:59 supervisor start (pid 10556)
+2026-12-03 20:06:59 OLLAMA restart (startup: server not started by the supervisor)
+2026-12-03 20:07:06 OLLAMA up (pid 636, env {'OLLAMA_FLASH_ATTENTION': '1', 'OLLAMA_KV_CACHE_TYPE': 'q8_0', 'OLLAMA_CONTEXT_LENGTH': '32768', 'OLLAMA_MAX_LOADED_MODELS': '1', 'OLLAMA_NUM_PARALLEL': '1', 'OLLAMA_KEEP_ALIVE': '2h'})
+2026-12-03 20:07:06 baseline_seed2: start (attempt 1)
+2026-12-03 20:07:08 SUPERVISOR CRASH: Traceback (most recent call last): |   File "C:\Users\georg\Documents\projects\china-causal-kg\agent-sandbox\v3\gepa\supervisor.py", line 319, in <module> |     sys.exit(main()) |              ~~~~^^ |   File "C:\Users\georg\Documents\projects\china-causal-kg\agent-sandbox\v3\gepa\supervisor.py", line 264, in main |     if not acquire_lock(): |            ~~~~~~~~~~~~^^ |   File "C:\Users\georg\Documents\projects\china-causal-kg\agent-sandbox\v3\gepa\supervisor.py", line 83, in acquire_lock |     if pid != os.getpid() and pid_alive(pid): |                               ~~~~~~~~~^^^^^ |   File "C:\Users\georg\Documents\projects\china-causal-kg\agent-sandbox\v3\gepa\supervisor.py", line 75, in pid_alive |     return str(pid) in out |            ^^^^^^^^^^^^^^^ | TypeError: argument of type 'NoneType' is not iterable | 
+2026-12-03 20:07:28 baseline_seed2: exited with 1; consecutive failures without progress: 1
+2026-12-03 20:07:31 supervisor start (pid 13780)
+2026-12-03 20:07:33 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-03 20:07:33 baseline_seed2: start (attempt 1)
+2026-12-03 20:15:18 baseline_seed2: done
+2026-12-03 20:15:18 gepa_qwen: start (attempt 1)
+2026-12-03 21:33:45 gepa_qwen: done
+2026-12-03 21:33:45 gepa_gemma: start (attempt 1)
+2026-12-03 22:37:16 gepa_gemma: done
+2026-12-03 22:37:16 gepa_ministral: start (attempt 1)
+2026-12-03 23:39:52 gepa_ministral: done
+2026-12-03 23:39:52 final: start (attempt 1)
+2026-12-03 23:49:50 final: done
+2026-12-03 23:49:50 queue finished; given up: none
+2026-12-03 23:49:50 scheduled task removed
+2026-12-04 00:03:40 supervisor start (pid 11596)
+2026-12-04 00:03:42 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 00:03:42 baseline_seed2: done
+2026-12-04 00:03:42 gepa_qwen: done
+2026-12-04 00:03:42 gepa_gemma: done
+2026-12-04 00:03:42 gepa_ministral: done
+2026-12-04 00:03:42 final: done
+2026-12-04 00:03:43 queue finished; given up: none
+2026-12-04 00:03:43 scheduled task removed
+2026-12-04 00:18:40 supervisor start (pid 7936)
+2026-12-04 00:18:42 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 00:18:42 baseline_seed2: done
+2026-12-04 00:18:43 gepa_qwen: done
+2026-12-04 00:18:43 gepa_gemma: done
+2026-12-04 00:18:43 gepa_ministral: done
+2026-12-04 00:18:43 final: done
+2026-12-04 00:18:43 queue finished; given up: none
+2026-12-04 00:18:43 scheduled task removed
+2026-12-04 00:33:40 supervisor start (pid 13368)
+2026-12-04 00:33:42 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 00:33:42 baseline_seed2: done
+2026-12-04 00:33:42 gepa_qwen: done
+2026-12-04 00:33:42 gepa_gemma: done
+2026-12-04 00:33:42 gepa_ministral: done
+2026-12-04 00:33:43 final: done
+2026-12-04 00:33:43 queue finished; given up: none
+2026-12-04 00:33:43 scheduled task removed
+2026-12-04 00:48:40 supervisor start (pid 16252)
+2026-12-04 00:48:42 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 00:48:42 baseline_seed2: done
+2026-12-04 00:48:42 gepa_qwen: done
+2026-12-04 00:48:42 gepa_gemma: done
+2026-12-04 00:48:42 gepa_ministral: done
+2026-12-04 00:48:42 final: done
+2026-12-04 00:48:42 queue finished; given up: none
+2026-12-04 00:48:43 scheduled task removed
+2026-12-04 01:03:40 supervisor start (pid 15284)
+2026-12-04 01:03:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 01:03:43 baseline_seed2: done
+2026-12-04 01:03:43 gepa_qwen: done
+2026-12-04 01:03:43 gepa_gemma: done
+2026-12-04 01:03:43 gepa_ministral: done
+2026-12-04 01:03:43 final: done
+2026-12-04 01:03:43 queue finished; given up: none
+2026-12-04 01:03:43 scheduled task removed
+2026-12-04 01:18:40 supervisor start (pid 21920)
+2026-12-04 01:18:42 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 01:18:42 baseline_seed2: done
+2026-12-04 01:18:42 gepa_qwen: done
+2026-12-04 01:18:42 gepa_gemma: done
+2026-12-04 01:18:42 gepa_ministral: done
+2026-12-04 01:18:42 final: done
+2026-12-04 01:18:43 queue finished; given up: none
+2026-12-04 01:18:43 scheduled task removed
+2026-12-04 01:33:40 supervisor start (pid 20772)
+2026-12-04 01:33:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 01:33:43 baseline_seed2: done
+2026-12-04 01:33:43 gepa_qwen: done
+2026-12-04 01:33:43 gepa_gemma: done
+2026-12-04 01:33:43 gepa_ministral: done
+2026-12-04 01:33:43 final: done
+2026-12-04 01:33:43 queue finished; given up: none
+2026-12-04 01:33:43 scheduled task removed
+2026-12-04 01:48:40 supervisor start (pid 13092)
+2026-12-04 01:48:42 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 01:48:42 baseline_seed2: done
+2026-12-04 01:48:42 gepa_qwen: done
+2026-12-04 01:48:42 gepa_gemma: done
+2026-12-04 01:48:43 gepa_ministral: done
+2026-12-04 01:48:43 final: done
+2026-12-04 01:48:43 queue finished; given up: none
+2026-12-04 01:48:43 scheduled task removed
+2026-12-04 02:03:40 supervisor start (pid 12692)
+2026-12-04 02:03:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 02:03:43 baseline_seed2: done
+2026-12-04 02:03:43 gepa_qwen: done
+2026-12-04 02:03:43 gepa_gemma: done
+2026-12-04 02:03:43 gepa_ministral: done
+2026-12-04 02:03:43 final: done
+2026-12-04 02:03:43 queue finished; given up: none
+2026-12-04 02:03:43 scheduled task removed
+2026-12-04 02:18:40 supervisor start (pid 23968)
+2026-12-04 02:18:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 02:18:43 baseline_seed2: done
+2026-12-04 02:18:43 gepa_qwen: done
+2026-12-04 02:18:43 gepa_gemma: done
+2026-12-04 02:18:43 gepa_ministral: done
+2026-12-04 02:18:43 final: done
+2026-12-04 02:18:43 queue finished; given up: none
+2026-12-04 02:18:43 scheduled task removed
+2026-12-04 02:33:40 supervisor start (pid 6564)
+2026-12-04 02:33:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 02:33:43 baseline_seed2: done
+2026-12-04 02:33:43 gepa_qwen: done
+2026-12-04 02:33:43 gepa_gemma: done
+2026-12-04 02:33:43 gepa_ministral: done
+2026-12-04 02:33:43 final: done
+2026-12-04 02:33:43 queue finished; given up: none
+2026-12-04 02:33:43 scheduled task removed
+2026-12-04 02:48:40 supervisor start (pid 18944)
+2026-12-04 02:48:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 02:48:43 baseline_seed2: done
+2026-12-04 02:48:43 gepa_qwen: done
+2026-12-04 02:48:43 gepa_gemma: done
+2026-12-04 02:48:43 gepa_ministral: done
+2026-12-04 02:48:43 final: done
+2026-12-04 02:48:43 queue finished; given up: none
+2026-12-04 02:48:43 scheduled task removed
+2026-12-04 03:03:40 supervisor start (pid 8096)
+2026-12-04 03:03:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 03:03:43 baseline_seed2: done
+2026-12-04 03:03:43 gepa_qwen: done
+2026-12-04 03:03:43 gepa_gemma: done
+2026-12-04 03:03:43 gepa_ministral: done
+2026-12-04 03:03:43 final: done
+2026-12-04 03:03:43 queue finished; given up: none
+2026-12-04 03:03:43 scheduled task removed
+2026-12-04 03:18:40 supervisor start (pid 20636)
+2026-12-04 03:18:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 03:18:43 baseline_seed2: done
+2026-12-04 03:18:43 gepa_qwen: done
+2026-12-04 03:18:43 gepa_gemma: done
+2026-12-04 03:18:43 gepa_ministral: done
+2026-12-04 03:18:43 final: done
+2026-12-04 03:18:43 queue finished; given up: none
+2026-12-04 03:18:43 scheduled task removed
+2026-12-04 03:33:40 supervisor start (pid 14444)
+2026-12-04 03:33:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 03:33:43 baseline_seed2: done
+2026-12-04 03:33:43 gepa_qwen: done
+2026-12-04 03:33:43 gepa_gemma: done
+2026-12-04 03:33:43 gepa_ministral: done
+2026-12-04 03:33:43 final: done
+2026-12-04 03:33:43 queue finished; given up: none
+2026-12-04 03:33:43 scheduled task removed
+2026-12-04 03:48:40 supervisor start (pid 6616)
+2026-12-04 03:48:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 03:48:43 baseline_seed2: done
+2026-12-04 03:48:43 gepa_qwen: done
+2026-12-04 03:48:43 gepa_gemma: done
+2026-12-04 03:48:43 gepa_ministral: done
+2026-12-04 03:48:43 final: done
+2026-12-04 03:48:43 queue finished; given up: none
+2026-12-04 03:48:43 scheduled task removed
+2026-12-04 04:03:40 supervisor start (pid 13100)
+2026-12-04 04:03:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 04:03:43 baseline_seed2: done
+2026-12-04 04:03:43 gepa_qwen: done
+2026-12-04 04:03:43 gepa_gemma: done
+2026-12-04 04:03:43 gepa_ministral: done
+2026-12-04 04:03:43 final: done
+2026-12-04 04:03:43 queue finished; given up: none
+2026-12-04 04:03:43 scheduled task removed
+2026-12-04 04:18:40 supervisor start (pid 17160)
+2026-12-04 04:18:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 04:18:43 baseline_seed2: done
+2026-12-04 04:18:43 gepa_qwen: done
+2026-12-04 04:18:43 gepa_gemma: done
+2026-12-04 04:18:43 gepa_ministral: done
+2026-12-04 04:18:43 final: done
+2026-12-04 04:18:43 queue finished; given up: none
+2026-12-04 04:18:43 scheduled task removed
+2026-12-04 04:33:41 supervisor start (pid 22588)
+2026-12-04 04:33:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 04:33:43 baseline_seed2: done
+2026-12-04 04:33:43 gepa_qwen: done
+2026-12-04 04:33:43 gepa_gemma: done
+2026-12-04 04:33:43 gepa_ministral: done
+2026-12-04 04:33:43 final: done
+2026-12-04 04:33:43 queue finished; given up: none
+2026-12-04 04:33:43 scheduled task removed
+2026-12-04 04:48:41 supervisor start (pid 10740)
+2026-12-04 04:48:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 04:48:43 baseline_seed2: done
+2026-12-04 04:48:43 gepa_qwen: done
+2026-12-04 04:48:43 gepa_gemma: done
+2026-12-04 04:48:43 gepa_ministral: done
+2026-12-04 04:48:43 final: done
+2026-12-04 04:48:43 queue finished; given up: none
+2026-12-04 04:48:43 scheduled task removed
+2026-12-04 05:03:41 supervisor start (pid 19504)
+2026-12-04 05:03:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 05:03:43 baseline_seed2: done
+2026-12-04 05:03:43 gepa_qwen: done
+2026-12-04 05:03:43 gepa_gemma: done
+2026-12-04 05:03:43 gepa_ministral: done
+2026-12-04 05:03:43 final: done
+2026-12-04 05:03:43 queue finished; given up: none
+2026-12-04 05:03:43 scheduled task removed
+2026-12-04 05:18:41 supervisor start (pid 20872)
+2026-12-04 05:18:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 05:18:43 baseline_seed2: done
+2026-12-04 05:18:43 gepa_qwen: done
+2026-12-04 05:18:43 gepa_gemma: done
+2026-12-04 05:18:43 gepa_ministral: done
+2026-12-04 05:18:43 final: done
+2026-12-04 05:18:43 queue finished; given up: none
+2026-12-04 05:18:43 scheduled task removed
+2026-12-04 05:33:41 supervisor start (pid 22300)
+2026-12-04 05:33:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 05:33:43 baseline_seed2: done
+2026-12-04 05:33:43 gepa_qwen: done
+2026-12-04 05:33:43 gepa_gemma: done
+2026-12-04 05:33:43 gepa_ministral: done
+2026-12-04 05:33:43 final: done
+2026-12-04 05:33:43 queue finished; given up: none
+2026-12-04 05:33:43 scheduled task removed
+2026-12-04 05:48:41 supervisor start (pid 18508)
+2026-12-04 05:48:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 05:48:43 baseline_seed2: done
+2026-12-04 05:48:43 gepa_qwen: done
+2026-12-04 05:48:43 gepa_gemma: done
+2026-12-04 05:48:43 gepa_ministral: done
+2026-12-04 05:48:43 final: done
+2026-12-04 05:48:43 queue finished; given up: none
+2026-12-04 05:48:43 scheduled task removed
+2026-12-04 06:03:41 supervisor start (pid 8600)
+2026-12-04 06:03:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 06:03:43 baseline_seed2: done
+2026-12-04 06:03:43 gepa_qwen: done
+2026-12-04 06:03:43 gepa_gemma: done
+2026-12-04 06:03:43 gepa_ministral: done
+2026-12-04 06:03:43 final: done
+2026-12-04 06:03:43 queue finished; given up: none
+2026-12-04 06:03:43 scheduled task removed
+2026-12-04 06:18:41 supervisor start (pid 20320)
+2026-12-04 06:18:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 06:18:43 baseline_seed2: done
+2026-12-04 06:18:43 gepa_qwen: done
+2026-12-04 06:18:43 gepa_gemma: done
+2026-12-04 06:18:43 gepa_ministral: done
+2026-12-04 06:18:43 final: done
+2026-12-04 06:18:43 queue finished; given up: none
+2026-12-04 06:18:43 scheduled task removed
+2026-12-04 06:33:41 supervisor start (pid 21416)
+2026-12-04 06:33:43 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 06:33:43 baseline_seed2: done
+2026-12-04 06:33:43 gepa_qwen: done
+2026-12-04 06:33:43 gepa_gemma: done
+2026-12-04 06:33:43 gepa_ministral: done
+2026-12-04 06:33:43 final: done
+2026-12-04 06:33:43 queue finished; given up: none
+2026-12-04 06:33:43 scheduled task removed
+2026-12-04 06:48:40 supervisor start (pid 23872)
+2026-12-04 06:48:42 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 06:48:42 baseline_seed2: done
+2026-12-04 06:48:42 gepa_qwen: done
+2026-12-04 06:48:42 gepa_gemma: done
+2026-12-04 06:48:42 gepa_ministral: done
+2026-12-04 06:48:42 final: done
+2026-12-04 06:48:42 queue finished; given up: none
+2026-12-04 06:48:42 scheduled task removed
+2026-12-04 07:03:40 supervisor start (pid 22840)
+2026-12-04 07:03:42 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 07:03:42 baseline_seed2: done
+2026-12-04 07:03:42 gepa_qwen: done
+2026-12-04 07:03:42 gepa_gemma: done
+2026-12-04 07:03:42 gepa_ministral: done
+2026-12-04 07:03:42 final: done
+2026-12-04 07:03:42 queue finished; given up: none
+2026-12-04 07:03:42 scheduled task removed
+2026-12-04 07:18:40 supervisor start (pid 13736)
+2026-12-04 07:18:42 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 07:18:42 baseline_seed2: done
+2026-12-04 07:18:42 gepa_qwen: done
+2026-12-04 07:18:42 gepa_gemma: done
+2026-12-04 07:18:42 gepa_ministral: done
+2026-12-04 07:18:42 final: done
+2026-12-04 07:18:42 queue finished; given up: none
+2026-12-04 07:18:42 scheduled task removed
+2026-12-04 07:33:40 supervisor start (pid 21488)
+2026-12-04 07:33:42 OLLAMA reusing supervisor-started server (pid 636)
+2026-12-04 07:33:42 baseline_seed2: done
+2026-12-04 07:33:42 gepa_qwen: done
+2026-12-04 07:33:42 gepa_gemma: done
+2026-12-04 07:33:42 gepa_ministral: done
+2026-12-04 07:33:42 final: done
+2026-12-04 07:33:42 queue finished; given up: none
+2026-12-04 07:33:42 scheduled task removed
+2026-12-04 07:49:23 supervisor start (pid 11892)
+2026-12-04 07:49:23 OLLAMA restart (startup: server not started by the supervisor)
+2026-12-04 07:49:38 OLLAMA up (pid 17992, env {'OLLAMA_FLASH_ATTENTION': '1', 'OLLAMA_KV_CACHE_TYPE': 'q8_0', 'OLLAMA_CONTEXT_LENGTH': '32768', 'OLLAMA_MAX_LOADED_MODELS': '1', 'OLLAMA_NUM_PARALLEL': '1', 'OLLAMA_KEEP_ALIVE': '2h'})
+2026-12-04 07:49:38 baseline_seed2: done
+2026-12-04 07:49:38 gepa_qwen: done
+2026-12-04 07:49:38 gepa_gemma: done
+2026-12-04 07:49:38 gepa_ministral: done
+2026-12-04 07:49:38 final: done
+2026-12-04 07:49:38 queue finished; given up: none
+2026-12-04 07:49:38 scheduled task removed
+2026-12-04 07:56:41 supervisor start (pid 13968)
+2026-12-04 07:56:44 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 07:56:44 baseline_seed2: done
+2026-12-04 07:56:44 gepa_qwen: done
+2026-12-04 07:56:44 gepa_gemma: done
+2026-12-04 07:56:44 gepa_ministral: done
+2026-12-04 07:56:44 final: done
+2026-12-04 07:56:44 queue finished; given up: none
+2026-12-04 07:56:44 scheduled task removed
+2026-12-04 08:03:41 supervisor start (pid 11776)
+2026-12-04 08:03:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 08:03:43 baseline_seed2: done
+2026-12-04 08:03:43 gepa_qwen: done
+2026-12-04 08:03:43 gepa_gemma: done
+2026-12-04 08:03:43 gepa_ministral: done
+2026-12-04 08:03:43 final: done
+2026-12-04 08:03:43 queue finished; given up: none
+2026-12-04 08:03:43 scheduled task removed
+2026-12-04 08:18:40 supervisor start (pid 15112)
+2026-12-04 08:18:42 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 08:18:42 baseline_seed2: done
+2026-12-04 08:18:42 gepa_qwen: done
+2026-12-04 08:18:42 gepa_gemma: done
+2026-12-04 08:18:42 gepa_ministral: done
+2026-12-04 08:18:42 final: done
+2026-12-04 08:18:42 queue finished; given up: none
+2026-12-04 08:18:43 scheduled task removed
+2026-12-04 08:33:40 supervisor start (pid 16736)
+2026-12-04 08:33:42 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 08:33:42 baseline_seed2: done
+2026-12-04 08:33:42 gepa_qwen: done
+2026-12-04 08:33:42 gepa_gemma: done
+2026-12-04 08:33:42 gepa_ministral: done
+2026-12-04 08:33:42 final: done
+2026-12-04 08:33:42 queue finished; given up: none
+2026-12-04 08:33:43 scheduled task removed
+2026-12-04 08:48:40 supervisor start (pid 5628)
+2026-12-04 08:48:42 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 08:48:42 baseline_seed2: done
+2026-12-04 08:48:42 gepa_qwen: done
+2026-12-04 08:48:42 gepa_gemma: done
+2026-12-04 08:48:42 gepa_ministral: done
+2026-12-04 08:48:42 final: done
+2026-12-04 08:48:42 queue finished; given up: none
+2026-12-04 08:48:43 scheduled task removed
+2026-12-04 09:03:40 supervisor start (pid 3568)
+2026-12-04 09:03:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 09:03:43 baseline_seed2: done
+2026-12-04 09:03:43 gepa_qwen: done
+2026-12-04 09:03:43 gepa_gemma: done
+2026-12-04 09:03:43 gepa_ministral: done
+2026-12-04 09:03:43 final: done
+2026-12-04 09:03:43 queue finished; given up: none
+2026-12-04 09:03:43 scheduled task removed
+2026-12-04 09:18:40 supervisor start (pid 7720)
+2026-12-04 09:18:42 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 09:18:42 baseline_seed2: done
+2026-12-04 09:18:42 gepa_qwen: done
+2026-12-04 09:18:42 gepa_gemma: done
+2026-12-04 09:18:42 gepa_ministral: done
+2026-12-04 09:18:42 final: done
+2026-12-04 09:18:42 queue finished; given up: none
+2026-12-04 09:18:43 scheduled task removed
+2026-12-04 09:33:40 supervisor start (pid 11320)
+2026-12-04 09:33:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 09:33:43 baseline_seed2: done
+2026-12-04 09:33:43 gepa_qwen: done
+2026-12-04 09:33:43 gepa_gemma: done
+2026-12-04 09:33:43 gepa_ministral: done
+2026-12-04 09:33:43 final: done
+2026-12-04 09:33:43 queue finished; given up: none
+2026-12-04 09:33:43 scheduled task removed
+2026-12-04 09:48:40 supervisor start (pid 23700)
+2026-12-04 09:48:42 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 09:48:42 baseline_seed2: done
+2026-12-04 09:48:42 gepa_qwen: done
+2026-12-04 09:48:42 gepa_gemma: done
+2026-12-04 09:48:42 gepa_ministral: done
+2026-12-04 09:48:42 final: done
+2026-12-04 09:48:42 queue finished; given up: none
+2026-12-04 09:48:43 scheduled task removed
+2026-12-04 10:03:40 supervisor start (pid 19500)
+2026-12-04 10:03:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 10:03:43 baseline_seed2: done
+2026-12-04 10:03:43 gepa_qwen: done
+2026-12-04 10:03:43 gepa_gemma: done
+2026-12-04 10:03:43 gepa_ministral: done
+2026-12-04 10:03:43 final: done
+2026-12-04 10:03:43 queue finished; given up: none
+2026-12-04 10:03:43 scheduled task removed
+2026-12-04 10:18:40 supervisor start (pid 11136)
+2026-12-04 10:18:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 10:18:43 baseline_seed2: done
+2026-12-04 10:18:43 gepa_qwen: done
+2026-12-04 10:18:43 gepa_gemma: done
+2026-12-04 10:18:43 gepa_ministral: done
+2026-12-04 10:18:43 final: done
+2026-12-04 10:18:43 queue finished; given up: none
+2026-12-04 10:18:43 scheduled task removed
+2026-12-04 10:33:40 supervisor start (pid 13864)
+2026-12-04 10:33:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 10:33:43 baseline_seed2: done
+2026-12-04 10:33:43 gepa_qwen: done
+2026-12-04 10:33:43 gepa_gemma: done
+2026-12-04 10:33:43 gepa_ministral: done
+2026-12-04 10:33:43 final: done
+2026-12-04 10:33:43 queue finished; given up: none
+2026-12-04 10:33:43 scheduled task removed
+2026-12-04 10:48:40 supervisor start (pid 18636)
+2026-12-04 10:48:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 10:48:43 baseline_seed2: done
+2026-12-04 10:48:43 gepa_qwen: done
+2026-12-04 10:48:43 gepa_gemma: done
+2026-12-04 10:48:43 gepa_ministral: done
+2026-12-04 10:48:43 final: done
+2026-12-04 10:48:43 queue finished; given up: none
+2026-12-04 10:48:43 scheduled task removed
+2026-12-04 11:03:40 supervisor start (pid 14520)
+2026-12-04 11:03:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 11:03:43 baseline_seed2: done
+2026-12-04 11:03:43 gepa_qwen: done
+2026-12-04 11:03:43 gepa_gemma: done
+2026-12-04 11:03:43 gepa_ministral: done
+2026-12-04 11:03:43 final: done
+2026-12-04 11:03:43 queue finished; given up: none
+2026-12-04 11:03:43 scheduled task removed
+2026-12-04 11:18:40 supervisor start (pid 14812)
+2026-12-04 11:18:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 11:18:43 baseline_seed2: done
+2026-12-04 11:18:43 gepa_qwen: done
+2026-12-04 11:18:43 gepa_gemma: done
+2026-12-04 11:18:43 gepa_ministral: done
+2026-12-04 11:18:43 final: done
+2026-12-04 11:18:43 queue finished; given up: none
+2026-12-04 11:18:43 scheduled task removed
+2026-12-04 11:33:40 supervisor start (pid 13256)
+2026-12-04 11:33:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 11:33:43 baseline_seed2: done
+2026-12-04 11:33:43 gepa_qwen: done
+2026-12-04 11:33:43 gepa_gemma: done
+2026-12-04 11:33:43 gepa_ministral: done
+2026-12-04 11:33:43 final: done
+2026-12-04 11:33:43 queue finished; given up: none
+2026-12-04 11:33:43 scheduled task removed
+2026-12-04 11:48:40 supervisor start (pid 6704)
+2026-12-04 11:48:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 11:48:43 baseline_seed2: done
+2026-12-04 11:48:43 gepa_qwen: done
+2026-12-04 11:48:43 gepa_gemma: done
+2026-12-04 11:48:43 gepa_ministral: done
+2026-12-04 11:48:43 final: done
+2026-12-04 11:48:43 queue finished; given up: none
+2026-12-04 11:48:43 scheduled task removed
+2026-12-04 12:03:41 supervisor start (pid 7504)
+2026-12-04 12:03:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 12:03:43 baseline_seed2: done
+2026-12-04 12:03:43 gepa_qwen: done
+2026-12-04 12:03:43 gepa_gemma: done
+2026-12-04 12:03:43 gepa_ministral: done
+2026-12-04 12:03:43 final: done
+2026-12-04 12:03:43 queue finished; given up: none
+2026-12-04 12:03:43 scheduled task removed
+2026-12-04 12:18:41 supervisor start (pid 13016)
+2026-12-04 12:18:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 12:18:43 baseline_seed2: done
+2026-12-04 12:18:43 gepa_qwen: done
+2026-12-04 12:18:43 gepa_gemma: done
+2026-12-04 12:18:43 gepa_ministral: done
+2026-12-04 12:18:43 final: done
+2026-12-04 12:18:43 queue finished; given up: none
+2026-12-04 12:18:43 scheduled task removed
+2026-12-04 12:33:41 supervisor start (pid 9580)
+2026-12-04 12:33:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 12:33:43 baseline_seed2: done
+2026-12-04 12:33:43 gepa_qwen: done
+2026-12-04 12:33:43 gepa_gemma: done
+2026-12-04 12:33:43 gepa_ministral: done
+2026-12-04 12:33:43 final: done
+2026-12-04 12:33:43 queue finished; given up: none
+2026-12-04 12:33:43 scheduled task removed
+2026-12-04 12:48:41 supervisor start (pid 10748)
+2026-12-04 12:48:43 OLLAMA reusing supervisor-started server (pid 17992)
+2026-12-04 12:48:43 baseline_seed2: done
+2026-12-04 12:48:43 gepa_qwen: done
+2026-12-04 12:48:43 gepa_gemma: done
+2026-12-04 12:48:43 gepa_ministral: done
+2026-12-04 12:48:43 final: done
+2026-12-04 12:48:43 queue finished; given up: none
+2026-12-04 12:48:43 scheduled task removed

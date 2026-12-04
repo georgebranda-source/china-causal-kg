@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250722_01_0004#25",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text states that the remuneration for Scout Service is contingent on the Scouts being sent out in applications made to the Commissioner or their Scoutmasters. This implies that the **applications made to the Commissioner or Scoutmasters** (cause) **result in Scouts being sent out for service** (effect). The causal link is explicit through the phrase 'working as such and sent out in applications made to me or to their respective Scoutmasters'.\",\n      \"quote\": \"This naturally applies to service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters, and not to the services of those boys; who though perhaps Scouts secured employment independently of the Organisation.\",\n      \"cause\": \"sent out in applications made to me or to their respective Scoutmasters\",\n      \"effect\": \"service given by Scouts working as such\"\n    },\n    {\n      \"reasoning\": \"The text implies that Scouts who secured employment **independently of the Organisation** (cause) **do not qualify for remuneration through the Association's system** (effect). The causal link is inferred from the contrast ('and not to the services of those boys') and the condition ('independently of the Organisation').\",\n      \"quote\": \"and not to the services of those boys; who though perhaps Scouts secured employment independently of the Organisation.\",\n      \"cause\": \"secured employment independently of the Organisation\",\n      \"effect\": \"the services of those boys\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text states that the remuneration for Scout Service is contingent on the Scouts being sent out in applications made to the Commissioner or their Scoutmasters. This implies that the **applications made to the Commissioner or Scoutmasters** (cause) **result in Scouts being sent out for service** (effect). The causal link is explicit through the phrase 'working as such and sent out in applications made to me or to their respective Scoutmasters'.",
+   "quote": "This naturally applies to service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters, and not to the services of those boys; who though perhaps Scouts secured employment independently of the Organisation.",
+   "cause": "sent out in applications made to me or to their respective Scoutmasters",
+   "effect": "service given by Scouts working as such"
+  },
+  {
+   "reasoning": "The text implies that Scouts who secured employment **independently of the Organisation** (cause) **do not qualify for remuneration through the Association's system** (effect). The causal link is inferred from the contrast ('and not to the services of those boys') and the condition ('independently of the Organisation').",
+   "quote": "and not to the services of those boys; who though perhaps Scouts secured employment independently of the Organisation.",
+   "cause": "secured employment independently of the Organisation",
+   "effect": "the services of those boys"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.74,
+ "prompt_tokens": 577,
+ "eval_tokens": 323
+}

@@ -1,0 +1,65 @@
+{
+ "model": "gemma4:12b-it-qat",
+ "digest": "38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3",
+ "capabilities": [
+  "completion",
+  "vision",
+  "audio",
+  "tools",
+  "thinking"
+ ],
+ "teacher": "same model",
+ "teacher_think": true,
+ "teacher_opts": {
+  "temperature": 0.7,
+  "num_ctx": 32768,
+  "num_predict": 16000
+ },
+ "student_opts": {
+  "temperature": 0.0,
+  "seed": 1,
+  "num_ctx": 32768,
+  "num_predict": 4000
+ },
+ "budget": 500,
+ "minibatch": 3,
+ "gepa_seed": 0,
+ "gepa_version": "0.1.4",
+ "train": [
+  "03_page_001_NPCM19250617_01_0001_a6.md",
+  "07_page_004_NPCM19250731_01_0004_a23.md",
+  "12_page_001_NPCM19251026_01_0001_a13.md",
+  "14_page_007_NPCM19260215_01_0007_a5.md",
+  "16_page_007_NPCM19250603_01_0007_a18.md",
+  "18_page_004_NPCM19250707_01_0004_a8.md",
+  "20_page_005_NPCM19250810_01_0005_a7.md",
+  "24_page_008_NPCM19260122_01_0008_a6.md",
+  "28_page_001_NPCM19251019_01_0001_a13.md",
+  "29_page_006_NPCM19260327_01_0006_a10.md"
+ ],
+ "val": [
+  "02_page_001_NPCM19250605_01_0001_a17.md",
+  "06_page_004_NPCM19250722_01_0004_a25.md",
+  "11_page_007_NPCM19250929_01_0007_a14.md",
+  "13_page_006_NPCM19251211_01_0006_a9.md",
+  "15_page_001_NPCM19260329_01_0001_a11.md",
+  "17_page_009_NPCM19250619_01_0009_a1.md",
+  "21_page_005_NPCM19250831_01_0005_a2.md",
+  "22_page_001_NPCM19250923_01_0001_a22.md",
+  "23_page_001_NPCM19251110_01_0001_a29.md",
+  "27_page_010_NPCM19250827_01_0010_a42.md"
+ ],
+ "seed_prompt_hash": "e99bdc3e7f531290",
+ "started": [
+  "2026-12-03 21:33:50"
+ ],
+ "finished": "2026-12-03 22:37:16",
+ "last_session_secs": 3806,
+ "total_metric_calls": 502,
+ "n_candidates": 22,
+ "seed_val_score": 0.34661723801293587,
+ "best_idx": 19,
+ "best_val_score": 0.5283474574836131,
+ "best_prompt_words": 460,
+ "best_prompt_leaks": 0
+}

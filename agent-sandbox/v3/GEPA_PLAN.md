@@ -158,7 +158,9 @@ All written 2026-12-03:
 - `adapter.py`: the GEPA adapter.
 - `leak_check.py`: the 8-gram leak check.
 - `run_gepa.py --model qwen [--budget 500 --minibatch 3]`: writes `out/<model>/` (`run/`, `best_prompt.txt`,
-  `candidates.json`, `evals.jsonl`, `teacher_calls.jsonl`, `leaks.json`, `manifest.json`). Re-running the same command
+  `candidates.json`, `evals.jsonl`, `teacher_calls.jsonl`, `progress.jsonl`, `leaks.json`, `manifest.json`).
+- `plot_progress.py [--runs ...] [--watch 60]`: line chart of best val score vs. student calls, one line per model,
+  from each run's `progress.jsonl` -> `out/progress.html` (hover readout + table). Re-running the same command
   resumes the run.
 - `evaluate.py --name ... --prompts seed,qwen,... --models ... --splits ...`: writes `out/eval/<name>/` (`rows.jsonl`,
   `summary.json`, `summary.md`).

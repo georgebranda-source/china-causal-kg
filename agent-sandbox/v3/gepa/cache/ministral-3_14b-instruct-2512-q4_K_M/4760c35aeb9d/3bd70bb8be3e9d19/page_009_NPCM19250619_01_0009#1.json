@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_009_NPCM19250619_01_0009#1",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link via 'which is being used as a base by the Merchants Protection Corps' (adjacent sentences where the effect 'the bottles were taken' follows directly from the cause 'the Fire Station being used as a base').\",\n      \"quote\": \"Village on Saturday. The thieves took the bottles to the Fire Station in Jessfield Village which is being used as a base by the Merchants Protection Corps.\",\n      \"cause\": \"the Fire Station in Jessfield Village which is being used as a base by the Merchants Protection Corps\",\n      \"effect\": \"The thieves took the bottles\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'and relieved of 12 loaves of bread' (adjacent sentences where the effect 'the breadman was stopped' follows directly from the cause 'the Fire Station being used as a base').\",\n      \"quote\": \"A few hours later, a breadman employed by Hall and Holtz was stopped at the same place, and relieved of 12 loaves of bread.\",\n      \"cause\": \"the same place\",\n      \"effect\": \"a breadman employed by Hall and Holtz was stopped, and relieved of 12 loaves of bread\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'but desisted on the approach of a party of naval men' (adjacent sentences where the effect 'the students tried to seize cattle' is directly prevented by the cause 'the approach of naval men').\",\n      \"quote\": \"A number of students tried to seize 20 cattle which were on their way to the French Slaughter House, but desisted on the approach of a party of naval men who escorted the cattle to the settlement.\",\n      \"cause\": \"the approach of a party of naval men\",\n      \"effect\": \"the students desisted\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'which had a big Navy but only a small Army' (stated effect of 'China need not fear England' following the cause 'England's military disadvantage').\",\n      \"quote\": \"General Feng Yu-hsiang, interviewed by the 'Ching Pao,' declared that in case of hostilities against Britain he would be the first in the field. He said that China need not fear England, which had a big Navy but only a small Army.\",\n      \"cause\": \"England, which had a big Navy but only a small Army\",\n      \"effect\": \"China need not fear England\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link via 'which is being used as a base by the Merchants Protection Corps' (adjacent sentences where the effect 'the bottles were taken' follows directly from the cause 'the Fire Station being used as a base').",
+   "quote": "Village on Saturday. The thieves took the bottles to the Fire Station in Jessfield Village which is being used as a base by the Merchants Protection Corps.",
+   "cause": "the Fire Station in Jessfield Village which is being used as a base by the Merchants Protection Corps",
+   "effect": "The thieves took the bottles"
+  },
+  {
+   "reasoning": "Explicit causal link via 'and relieved of 12 loaves of bread' (adjacent sentences where the effect 'the breadman was stopped' follows directly from the cause 'the Fire Station being used as a base').",
+   "quote": "A few hours later, a breadman employed by Hall and Holtz was stopped at the same place, and relieved of 12 loaves of bread.",
+   "cause": "the same place",
+   "effect": "a breadman employed by Hall and Holtz was stopped, and relieved of 12 loaves of bread"
+  },
+  {
+   "reasoning": "Explicit causal link via 'but desisted on the approach of a party of naval men' (adjacent sentences where the effect 'the students tried to seize cattle' is directly prevented by the cause 'the approach of naval men').",
+   "quote": "A number of students tried to seize 20 cattle which were on their way to the French Slaughter House, but desisted on the approach of a party of naval men who escorted the cattle to the settlement.",
+   "cause": "the approach of a party of naval men",
+   "effect": "the students desisted"
+  },
+  {
+   "reasoning": "Explicit causal link via 'which had a big Navy but only a small Army' (stated effect of 'China need not fear England' following the cause 'England's military disadvantage').",
+   "quote": "General Feng Yu-hsiang, interviewed by the 'Ching Pao,' declared that in case of hostilities against Britain he would be the first in the field. He said that China need not fear England, which had a big Navy but only a small Army.",
+   "cause": "England, which had a big Navy but only a small Army",
+   "effect": "China need not fear England"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 8.31,
+ "prompt_tokens": 2025,
+ "eval_tokens": 546
+}

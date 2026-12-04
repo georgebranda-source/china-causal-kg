@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19251026_01_0001#13",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal relationship with the verb 'came into' (collision) and temporal adjacency where the second sentence ('The “Marella” was damaged...') is a direct consequence of the first ('ran into a squall and came into collision'). The cause ('ran into a squall and came into collision') is self-contained, and the effect ('The “Marella” was damaged...') includes the defining outcome ('damaged'). Pronouns are resolved to antecedents (e.g., 'The “Marella”' is included in both cause and effect).\",\n      \"quote\": \"The “Marella” from Australia, approaching Singapore yesterday afternoon, ran into a squall and came into collision with a tanker. The “Marella” was damaged amidships and the engine room became flooded; the holds remained intact.\",\n      \"cause\": \"ran into a squall and came into collision with a tanker\",\n      \"effect\": \"The “Marella” was damaged amidships and the engine room became flooded\"\n    },\n    {\n      \"reasoning\": \"Explicit causal relationship with the verb 'was beached' and temporal adjacency where the second sentence ('eventually docked') is a direct consequence of the first ('The \\\"Marella\\\" was beached'). The cause ('was beached') is self-contained, and the effect ('eventually docked') is a direct outcome. Pronouns are resolved to antecedents ('The \\\"Marella\\\"').\",\n      \"quote\": \"The \\\"Marella\\\" was beached but eventually docked.\",\n      \"cause\": \"was beached\",\n      \"effect\": \"eventually docked\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal relationship with the verb 'came into' (collision) and temporal adjacency where the second sentence ('The “Marella” was damaged...') is a direct consequence of the first ('ran into a squall and came into collision'). The cause ('ran into a squall and came into collision') is self-contained, and the effect ('The “Marella” was damaged...') includes the defining outcome ('damaged'). Pronouns are resolved to antecedents (e.g., 'The “Marella”' is included in both cause and effect).",
+   "quote": "The “Marella” from Australia, approaching Singapore yesterday afternoon, ran into a squall and came into collision with a tanker. The “Marella” was damaged amidships and the engine room became flooded; the holds remained intact.",
+   "cause": "ran into a squall and came into collision with a tanker",
+   "effect": "The “Marella” was damaged amidships and the engine room became flooded"
+  },
+  {
+   "reasoning": "Explicit causal relationship with the verb 'was beached' and temporal adjacency where the second sentence ('eventually docked') is a direct consequence of the first ('The \"Marella\" was beached'). The cause ('was beached') is self-contained, and the effect ('eventually docked') is a direct outcome. Pronouns are resolved to antecedents ('The \"Marella\"').",
+   "quote": "The \"Marella\" was beached but eventually docked.",
+   "cause": "was beached",
+   "effect": "eventually docked"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 6.75,
+ "prompt_tokens": 1678,
+ "eval_tokens": 373
+}

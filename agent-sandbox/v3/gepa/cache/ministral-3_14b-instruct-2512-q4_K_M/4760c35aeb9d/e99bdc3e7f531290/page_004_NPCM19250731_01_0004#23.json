@@ -1,0 +1,43 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250731_01_0004#23",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The sentence states that the 'glut in coal' (excess supply) is explicitly causing a crisis in German industry, with 'causing' as the causal verb.\",\n      \"quote\": \"The glut in coal is causing a crisis in German industry.\",\n      \"cause\": \"The glut in coal\",\n      \"effect\": \"a crisis in German industry\"\n    },\n    {\n      \"reasoning\": \"The sentence implies that the 'glut in coal' (excess supply) requires the coal to be sold at any price, which is a direct result of the glut, to prevent the industry from ruin. The causal link is implied by the necessity ('must') and the stated purpose ('to save the industry from ruin').\",\n      \"quote\": \"Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.\",\n      \"cause\": \"Ten million tons lying in the Ruhr\",\n      \"effect\": \"be sold at any price to save the industry from ruin\"\n    },\n    {\n      \"reasoning\": \"The sentence states that the only method of disposing of the coal is by export, implying that the glut in coal (excess supply) necessitates export as the sole solution. The causal link is implied by 'only method' and the context of the glut.\",\n      \"quote\": \"The only method of disposing of it is by export.\",\n      \"cause\": \"The glut in coal\",\n      \"effect\": \"by export\"\n    },\n    {\n      \"reasoning\": \"The refusal of the German delegates to join the British miners' strike or support the transporters is explicitly explained by the coal situation, which is a causal explanation ('This explains').\",\n      \"quote\": \"This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.\",\n      \"cause\": \"The coal situation\",\n      \"effect\": \"the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export\"\n    },\n    {\n      \"reasoning\": \"The coal situation (glut) is stated to be such that Ruhr owners are resorting to wholesale dismissals, implying that the glut in coal is causing the owners to take drastic measures. The causal link is implied by 'is such that'.\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals.\",\n      \"cause\": \"The coal situation\",\n      \"effect\": \"Ruhr owners are resorting to wholesale dismissals\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The sentence states that the 'glut in coal' (excess supply) is explicitly causing a crisis in German industry, with 'causing' as the causal verb.",
+   "quote": "The glut in coal is causing a crisis in German industry.",
+   "cause": "The glut in coal",
+   "effect": "a crisis in German industry"
+  },
+  {
+   "reasoning": "The sentence implies that the 'glut in coal' (excess supply) requires the coal to be sold at any price, which is a direct result of the glut, to prevent the industry from ruin. The causal link is implied by the necessity ('must') and the stated purpose ('to save the industry from ruin').",
+   "quote": "Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.",
+   "cause": "Ten million tons lying in the Ruhr",
+   "effect": "be sold at any price to save the industry from ruin"
+  },
+  {
+   "reasoning": "The sentence states that the only method of disposing of the coal is by export, implying that the glut in coal (excess supply) necessitates export as the sole solution. The causal link is implied by 'only method' and the context of the glut.",
+   "quote": "The only method of disposing of it is by export.",
+   "cause": "The glut in coal",
+   "effect": "by export"
+  },
+  {
+   "reasoning": "The refusal of the German delegates to join the British miners' strike or support the transporters is explicitly explained by the coal situation, which is a causal explanation ('This explains').",
+   "quote": "This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.",
+   "cause": "The coal situation",
+   "effect": "the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export"
+  },
+  {
+   "reasoning": "The coal situation (glut) is stated to be such that Ruhr owners are resorting to wholesale dismissals, implying that the glut in coal is causing the owners to take drastic measures. The causal link is implied by 'is such that'.",
+   "quote": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals.",
+   "cause": "The coal situation",
+   "effect": "Ruhr owners are resorting to wholesale dismissals"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 8.36,
+ "prompt_tokens": 504,
+ "eval_tokens": 559
+}

@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_007_NPCM19250603_01_0007#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link via 'since' where the release of arrested individuals (effect) follows directly from the police action (cause).\",\n      \"quote\": \"The police have **since** released the 900 arrested.\",\n      \"cause\": \"The police have\",\n      \"effect\": \"released the 900 arrested\"\n    },\n    {\n      \"reasoning\": \"Adjacent sentences imply causation: the student meetings (cause) were informal 'as the authorities have forbidden formal public meetings' (effect).\",\n      \"quote\": \"The student meetings held yesterday were only informal **as** the authorities have forbidden formal public meetings for students **since** the attack on Chang Shih-chao's residence during humiliation day.\",\n      \"cause\": \"the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation day\",\n      \"effect\": \"The student meetings held yesterday were only informal\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link via 'since' where the release of arrested individuals (effect) follows directly from the police action (cause).",
+   "quote": "The police have **since** released the 900 arrested.",
+   "cause": "The police have",
+   "effect": "released the 900 arrested"
+  },
+  {
+   "reasoning": "Adjacent sentences imply causation: the student meetings (cause) were informal 'as the authorities have forbidden formal public meetings' (effect).",
+   "quote": "The student meetings held yesterday were only informal **as** the authorities have forbidden formal public meetings for students **since** the attack on Chang Shih-chao's residence during humiliation day.",
+   "cause": "the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation day",
+   "effect": "The student meetings held yesterday were only informal"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 4.5,
+ "prompt_tokens": 1701,
+ "eval_tokens": 216
+}

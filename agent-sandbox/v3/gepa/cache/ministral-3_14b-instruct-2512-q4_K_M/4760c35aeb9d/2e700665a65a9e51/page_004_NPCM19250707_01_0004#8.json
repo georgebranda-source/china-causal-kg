@@ -1,0 +1,43 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250707_01_0004#8",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link via 'following the epidemic of idleness' (effect directly results from cause). Pronouns resolved to full antecedents ('the epidemic of idleness' refers to 'the strike').\",\n      \"quote\": \"There must be no possible risk of an epidemic of disease following the epidemic of idleness.\",\n      \"cause\": \"the epidemic of idleness\",\n      \"effect\": \"an epidemic of disease\"\n    },\n    {\n      \"reasoning\": \"Implied causal link via 'during a period of emergency such as the Colony is passing through' (effect 'intimidators have got to work' follows from the cause 'the Colony is passing through [emergency]'). Adjacent sentences combined as one claim.\",\n      \"quote\": \"What can be said of that staff during a period of emergency such as the Colony is passing through at present? And there is the army of sanitary coolies. They stood by the Department during the 1922 strike. On the present occasion intimidators have got to work—and the rest has been easy.\",\n      \"cause\": \"the Colony is passing through [a period of emergency]\",\n      \"effect\": \"intimidators have got to work—and the rest has been easy\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'to the utmost capacity' (effect 'the sanitary service must be kept going' is a direct result of the cause 'the risk of an epidemic'). Adjacent sentences combined as one claim for clarity.\",\n      \"quote\": \"At all costs that must be kept going to the utmost capacity. At all costs—let that be repeated! There must be no possible risk of an epidemic of disease following the epidemic of idleness.\",\n      \"cause\": \"the risk of an epidemic of disease\",\n      \"effect\": \"the sanitary service must be kept going to the utmost capacity\"\n    },\n    {\n      \"reasoning\": \"Implied causal link via 'the most necessary of any work in the Colony' (effect 'they should be paid a wage commensurate with the vital importance of their work' follows from the cause 'the vital importance of their work').\",\n      \"quote\": \"it is essential that these [sanitary coolies] should be paid a wage commensurate with the vital importance of their work—the most necessary of any work in the Colony.\",\n      \"cause\": \"the vital importance of their work\",\n      \"effect\": \"they should be paid a wage commensurate with the vital importance of their work\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'in relation to the health of the Colony' (effect 'the sufficiency of coolie labour' is a direct factor for the cause 'the health of the Colony').\",\n      \"quote\": \"It is believed that there is a sufficiency of coolie labour at the prevailing market price. That is an important factor in relation to the health of the Colony.\",\n      \"cause\": \"the sufficiency of coolie labour at the prevailing market price\",\n      \"effect\": \"the health of the Colony\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link via 'following the epidemic of idleness' (effect directly results from cause). Pronouns resolved to full antecedents ('the epidemic of idleness' refers to 'the strike').",
+   "quote": "There must be no possible risk of an epidemic of disease following the epidemic of idleness.",
+   "cause": "the epidemic of idleness",
+   "effect": "an epidemic of disease"
+  },
+  {
+   "reasoning": "Implied causal link via 'during a period of emergency such as the Colony is passing through' (effect 'intimidators have got to work' follows from the cause 'the Colony is passing through [emergency]'). Adjacent sentences combined as one claim.",
+   "quote": "What can be said of that staff during a period of emergency such as the Colony is passing through at present? And there is the army of sanitary coolies. They stood by the Department during the 1922 strike. On the present occasion intimidators have got to work—and the rest has been easy.",
+   "cause": "the Colony is passing through [a period of emergency]",
+   "effect": "intimidators have got to work—and the rest has been easy"
+  },
+  {
+   "reasoning": "Explicit causal link via 'to the utmost capacity' (effect 'the sanitary service must be kept going' is a direct result of the cause 'the risk of an epidemic'). Adjacent sentences combined as one claim for clarity.",
+   "quote": "At all costs that must be kept going to the utmost capacity. At all costs—let that be repeated! There must be no possible risk of an epidemic of disease following the epidemic of idleness.",
+   "cause": "the risk of an epidemic of disease",
+   "effect": "the sanitary service must be kept going to the utmost capacity"
+  },
+  {
+   "reasoning": "Implied causal link via 'the most necessary of any work in the Colony' (effect 'they should be paid a wage commensurate with the vital importance of their work' follows from the cause 'the vital importance of their work').",
+   "quote": "it is essential that these [sanitary coolies] should be paid a wage commensurate with the vital importance of their work—the most necessary of any work in the Colony.",
+   "cause": "the vital importance of their work",
+   "effect": "they should be paid a wage commensurate with the vital importance of their work"
+  },
+  {
+   "reasoning": "Explicit causal link via 'in relation to the health of the Colony' (effect 'the sufficiency of coolie labour' is a direct factor for the cause 'the health of the Colony').",
+   "quote": "It is believed that there is a sufficiency of coolie labour at the prevailing market price. That is an important factor in relation to the health of the Colony.",
+   "cause": "the sufficiency of coolie labour at the prevailing market price",
+   "effect": "the health of the Colony"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 9.93,
+ "prompt_tokens": 1569,
+ "eval_tokens": 665
+}

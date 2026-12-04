@@ -1,0 +1,31 @@
+{
+ "model": "gemma4:12b-it-qat",
+ "digest": "38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3",
+ "article_id": "page_007_NPCM19250603_01_0007#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text states that the strike is the cause of the effect on the Japanese cotton mills.\",\n      \"quote\": \"The strike, which is generally only partial, chiefly affects the Japanese cotton mills\",\n      \"cause\": \"The strike, which is generally only partial\",\n      \"effect\": \"chiefly affects the Japanese cotton mills\"\n    },\n    {\n      \"reasoning\": \"The text implies that the arrest of the people was the cause of their release by the police.\",\n      \"quote\": \"The police have since released the 900 arrested.\",\n      \"cause\": \"the 900 arrested\",\n      \"effect\": \"released\"\n    },\n    {\n      \"reasoning\": \"The text states that the attack on the residence is the cause for the authorities forbidding formal public meetings.\",\n      \"quote\": \"the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence\",\n      \"cause\": \"the attack on Chang Shih-chao's residence\",\n      \"effect\": \"the authorities have forbidden formal public meetings for students\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text states that the strike is the cause of the effect on the Japanese cotton mills.",
+   "quote": "The strike, which is generally only partial, chiefly affects the Japanese cotton mills",
+   "cause": "The strike, which is generally only partial",
+   "effect": "chiefly affects the Japanese cotton mills"
+  },
+  {
+   "reasoning": "The text implies that the arrest of the people was the cause of their release by the police.",
+   "quote": "The police have since released the 900 arrested.",
+   "cause": "the 900 arrested",
+   "effect": "released"
+  },
+  {
+   "reasoning": "The text states that the attack on the residence is the cause for the authorities forbidding formal public meetings.",
+   "quote": "the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence",
+   "cause": "the attack on Chang Shih-chao's residence",
+   "effect": "the authorities have forbidden formal public meetings for students"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.0,
+ "prompt_tokens": 590,
+ "eval_tokens": 261
+}

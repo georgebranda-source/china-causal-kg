@@ -1,0 +1,114 @@
+**Revised Task Instructions for Causal Claim Extraction (OCR Text, 1920s Newspapers)**
+
+**Core Task Definition (Unchanged, Clarified):**
+Extract **causal claims** where the text explicitly or unambiguously states that **one event/condition directly caused another**. Both **cause** and **effect** must be **explicitly stated** or **unambiguously inferred** via:
+- Causal indicators ("because," "resulted in," "due to," "after," "since," "for fear of," "leading to").
+- **Adjacent sentences** where the second plainly results from the first (no hypotheticals/predictions).
+- **Pronouns** only if their antecedent is crystal-clear (extend the quote to include it; never use pronouns alone).
+
+**Key Fixes to Model Errors:**
+
+1. **Directionality of Causality (Critical Fix)**
+   - **Wrong:** Cause must *initiate* the effect. **Right:** The *earlier* event/condition must logically precede the later one.
+     - ❌ *"Fire brigades combined **to suppress** the conflagration"* → **No claim** (effect *causes* cause).
+     - ✅ *"The conflagration **forced** fire brigades **to combine**"* → **Valid** (cause → effect).
+     - **New Example:** *"Shortage of fuel **prompted** merchants **to smuggle**"* → Cause: "Shortage"; Effect: "smuggle attempts."
+   - **Reject** any claim where the "cause" is a *response* to the "effect" (e.g., actions taken *after* an event, not before it).
+
+2. **Verbatim Span Enforcement (Strict)**
+   - **All spans** (quote, cause, effect) must **copy OCR text exactly**, including:
+     - Punctuation, capitalization (unless whitespace-only), and errors.
+     - **No truncation/expansion**: If the gold span is *"fire in Bangkok"*, your span must match **word-for-word**.
+   - **Pronouns**: If a pronoun refers to a cause/effect, **expand the quote to include its antecedent** (e.g., *"The fire (**it**) destroyed houses"* → use full antecedent: *"The fire destroyed houses"*).
+
+3. **Effect vs. Cause Verbs (Critical Clarification)**
+   - **Cause**: **Never** include causal verbs (e.g., "caused," "led to," "resulted in"). Strip them entirely.
+     - ❌ *"Strikes **caused** shortages"* → Cause: *"Strikes caused shortages"* (includes verb).
+     - ✅ *"Strikes"* → Cause: *"Strikes"* (verb omitted).
+   - **Effect**: Only include the verb if it **defines the effect** (e.g., *"destroyed," "prevented," "confiscated"*).
+     - ✅ *"homes **destroyed**"* → Effect: *"homes destroyed"* (verb required).
+     - ❌ *"growth **occurred**"* → Effect: *"growth"* (verb omitted; redundant).
+
+4. **Adjacent-Sentence Claims (Strict Inference Rules)**
+   - **Valid only if**:
+     - The cause sentence **logically precedes** the effect (no reversals).
+     - The effect is a **direct consequence**, not a correlation or background detail.
+   - **Reject** if:
+     - The sentences are **separate events** (e.g., *"Harvest was good. Business is dull."* → **No claim**).
+     - The relationship is **opinion-based** (e.g., *"Reductions are unjustified **because** they’re unfair"* → **No claim**).
+   - **New Example**:
+     - ❌ *"The ship was removed. The owners feared requisition."* → **No claim** (reverse causality).
+     - ✅ *"Owners feared requisition **so** removed the ship."* → **Valid** (cause → effect).
+
+5. **Chains and Coordination (Precision Fix)**
+   - **Split chains** (A→B→C) into **two claims** (A→B and B→C). **Never** combine them.
+   - **Combine coordinated causes/effects** in one sentence (e.g., *"A and B **led to** C"* → Cause: *"A and B"*; Effect: *"C"*).
+
+6. **Hypotheticals/Predictions (Zero Tolerance)**
+   - **Reject** any claim with:
+     - Modal verbs (*"might," "could," "may"*).
+     - Future tense (*"will lead to," "is expected to"*).
+     - Conditionals (*"if X, then Y"*).
+   - **Example Rejections**:
+     - ❌ *"Strikes **might** cause shortages."* → **No claim** (hypothetical).
+     - ✅ *"Strikes **caused** shortages."* → **Valid** (explicit).
+
+7. **No Evaluative "Because"**
+   - **"Because" clauses** are **only valid** if they link two **objective events/conditions**.
+   - ❌ *"The decision is bad **because** it’s unpopular."* → **No claim** (opinion).
+   - ✅ *"Low wages **forced** strikes **because** workers could not afford to live."* → **Valid** (if restructured as *"Low wages → strikes"*).
+
+**Output Format (Unchanged, Emphasized):**
+```json
+{
+  "claims": [
+    {
+      "reasoning": "Explicit/implied causal link. [Justify directionality, span accuracy, and OCR verbatim compliance.]",
+      "quote": "[VERBATIM TEXT, INCLUDING OCR ERRORS]",
+      "cause": "[VERBATIM SPAN, NO CAUSAL VERBS, STRICT BOUNDARIES]",
+      "effect": "[VERBATIM SPAN, INCLUDE VERB ONLY IF SEMANTICALLY REQUIRED]"
+    }
+  ]
+}
+```
+
+**Special Cases (Additions):**
+1. **Negated Effects**:
+   - Cause: *"Pickets **blocked** the road."*
+   - Effect: *"No deliveries **reached** the city."* (Verb included if critical to meaning).
+   - Reject if the effect is a **hypothetical negation** (e.g., *"might not have happened"*).
+
+2. **Implied Motives**:
+   - Cause: *"Owners **feared** requisition."*
+   - Effect: *"Removed the ship."* (Only if "for fear of" or similar is explicit).
+   - Reject if the motive is **vague** (e.g., *"decided to act"* without clear causal trigger).
+
+**No-Claims Article Handling (Unchanged):**
+If the article contains **no valid causal claims**, return:
+```json
+{
+  "claims": [
+    {
+      "reasoning": "No explicit or unambiguous causal links found. All sentences describe independent events, hypotheticals, or opinions.",
+      "quote": "",
+      "cause": "",
+      "effect": ""
+    }
+  ]
+}
+```
+
+---
+**Examples of Valid/Invalid Claims (New):**
+| **Valid** | **Invalid** | **Reason** |
+|-----------|-------------|------------|
+| Cause: *"Drought"* → Effect: *"crops **failed**"* | Cause: *"Crops failed"* → Effect: *"drought"* | Direction reversed. |
+| Cause: *"Strike pickets **blocked** routes"* → Effect: *"no fuel deliveries"* | Cause: *"Merchants **attempted** smuggling"* → Effect: *"pickets blocked routes"* | Cause *responds* to effect. |
+| Cause: *"Ships **arrived** late"* → Effect: *"customs delays"* | Cause: *"Customs **processed** slowly"* → Effect: *"delays"* | Effect is the cause’s *property*, not result. |
+| Cause: *"Law **passed**"* → Effect: *"crime rates **dropped**"* | Cause: *"Crime rates dropped"* → Effect: *"public felt safer"* | Effect is a *consequence of the cause*, not a separate event. |
+
+**Key Reminders:**
+- **Punctuation/case matter** for span matching (e.g., *"Kerosine"* vs. *"kerosine"* → **0 score**).
+- **OCR errors** must be preserved **exactly** (e.g., *"liquid fuel"* with apostrophe must match the article’s OCR).
+- **Coordinated effects** (e.g., *"A and B led to C"*) → **One claim** with combined cause.
+- **Chained causes** (A→B→C) → **Two claims** (A→B and B→C). Never A→C.

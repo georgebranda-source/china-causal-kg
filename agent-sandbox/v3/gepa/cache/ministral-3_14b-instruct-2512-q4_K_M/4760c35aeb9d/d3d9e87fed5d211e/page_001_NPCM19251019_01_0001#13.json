@@ -1,0 +1,31 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19251019_01_0001#13",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal indicator ('for fear of') + unambiguous inference. The cause ('the owners' village') is a location, and the effect ('was removed') is a direct action resulting from the fear of requisition.\",\n      \"quote\": \"The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village, for fear of being 'requisitioned' by strikers or the military.\",\n      \"cause\": \"for fear of being 'requisitioned' by strikers or the military\",\n      \"effect\": \"The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village\"\n    },\n    {\n      \"reasoning\": \"Implied causal relationship via adjacent sentences. The cause ('Merchants have attempted to smuggle the commodity in') directly leads to the effect ('their junks have seldom got through the strike pickets' cordons'), as the smuggling attempts are thwarted by the pickets.\",\n      \"quote\": \"Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons.\",\n      \"cause\": \"Merchants have attempted to smuggle the commodity in\",\n      \"effect\": \"their junks have seldom got through the strike pickets' cordons\"\n    },\n    {\n      \"reasoning\": \"Explicit causal indicator ('All seized cargoes are confiscated') + unambiguous inference. The cause ('seized cargoes') directly results in the effect ('are confiscated').\",\n      \"quote\": \"All seized cargoes are confiscated.\",\n      \"cause\": \"All seized cargoes\",\n      \"effect\": \"are confiscated\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal indicator ('for fear of') + unambiguous inference. The cause ('the owners' village') is a location, and the effect ('was removed') is a direct action resulting from the fear of requisition.",
+   "quote": "The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village, for fear of being 'requisitioned' by strikers or the military.",
+   "cause": "for fear of being 'requisitioned' by strikers or the military",
+   "effect": "The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village"
+  },
+  {
+   "reasoning": "Implied causal relationship via adjacent sentences. The cause ('Merchants have attempted to smuggle the commodity in') directly leads to the effect ('their junks have seldom got through the strike pickets' cordons'), as the smuggling attempts are thwarted by the pickets.",
+   "quote": "Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons.",
+   "cause": "Merchants have attempted to smuggle the commodity in",
+   "effect": "their junks have seldom got through the strike pickets' cordons"
+  },
+  {
+   "reasoning": "Explicit causal indicator ('All seized cargoes are confiscated') + unambiguous inference. The cause ('seized cargoes') directly results in the effect ('are confiscated').",
+   "quote": "All seized cargoes are confiscated.",
+   "cause": "All seized cargoes",
+   "effect": "are confiscated"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 6.35,
+ "prompt_tokens": 1110,
+ "eval_tokens": 376
+}

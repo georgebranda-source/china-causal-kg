@@ -1,0 +1,49 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19260329_01_0001#11",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link. The phrase 'in view of the large amounts that have been provided in previous years' explicitly states the cause ('large amounts provided in previous years') and the effect ('no allowance has been made for depreciation').\",\n      \"quote\": \"This is considered necessary in view of the large amounts that have been provided in previous years.\",\n      \"cause\": \"the large amounts that have been provided in previous years\",\n      \"effect\": \"no allowance has been made for depreciation\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link. The phrase 'has been derives a revenue' is likely an OCR error for 'has derived revenue,' implying the cause ('the cost of the upkeep') directly results in the effect ('revenue').\",\n      \"quote\": \"the cost of the upkeep has been derives a revenue\",\n      \"cause\": \"the cost of the upkeep\",\n      \"effect\": \"a revenue\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link. The phrase 'when they became due on December 31' explicitly states the cause ('they became due') and the effect ('the Debentures have been paid off').\",\n      \"quote\": \"This was done when they became due on December 31 and the Bank kindly allowed us to overdraw on our current account in order to do this.\",\n      \"cause\": \"they became due on December 31\",\n      \"effect\": \"the Debentures have been paid off\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link. The phrase 'owing to the large loss of $408,259.00' explicitly states the cause ('the large loss') and the effect ('they are unable to recommend the payment of any dividend').\",\n      \"quote\": \"Your Directors regret that owing to the large loss of $408,259.00 they are unable to recommend the payment of any dividend.\",\n      \"cause\": \"owing to the large loss of $408,259.00\",\n      \"effect\": \"they are unable to recommend the payment of any dividend\"\n    },\n    {\n      \"reasoning\": \"Implied causal link. The adjacent sentences establish that the cause ('the full effect of the labour troubles and boycott') directly led to the effect ('Business was improving towards the end of that period'). The timeframe ('during the months July November') further supports the causal relationship.\",\n      \"quote\": \"I may add that the full effect of the labour troubles and boycott were felt during the months July November. Business was improving towards the end of that period and December proved to be quite a fair month.\",\n      \"cause\": \"the full effect of the labour troubles and boycott were felt during the months July November\",\n      \"effect\": \"Business was improving towards the end of that period\"\n    },\n    {\n      \"reasoning\": \"Implied causal link. The cause ('the shipbuilding industry has been having a bad time for some years') is inferred to lead to the effect ('it is only reasonable to anticipate that before long there will be a turn of the tide'). The reasoning is based on the assumption that prolonged downturns are followed by recovery, which is explicitly stated as an anticipation.\",\n      \"quote\": \"as the shipbuilding industry has been having a bad time for some years it is only reasonable to anticipate that before long there will be a turn of the tide\",\n      \"cause\": \"the shipbuilding industry has been having a bad time for some years\",\n      \"effect\": \"there will be a turn of the tide\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link. The phrase 'in view of the large amounts that have been provided in previous years' explicitly states the cause ('large amounts provided in previous years') and the effect ('no allowance has been made for depreciation').",
+   "quote": "This is considered necessary in view of the large amounts that have been provided in previous years.",
+   "cause": "the large amounts that have been provided in previous years",
+   "effect": "no allowance has been made for depreciation"
+  },
+  {
+   "reasoning": "Explicit causal link. The phrase 'has been derives a revenue' is likely an OCR error for 'has derived revenue,' implying the cause ('the cost of the upkeep') directly results in the effect ('revenue').",
+   "quote": "the cost of the upkeep has been derives a revenue",
+   "cause": "the cost of the upkeep",
+   "effect": "a revenue"
+  },
+  {
+   "reasoning": "Explicit causal link. The phrase 'when they became due on December 31' explicitly states the cause ('they became due') and the effect ('the Debentures have been paid off').",
+   "quote": "This was done when they became due on December 31 and the Bank kindly allowed us to overdraw on our current account in order to do this.",
+   "cause": "they became due on December 31",
+   "effect": "the Debentures have been paid off"
+  },
+  {
+   "reasoning": "Explicit causal link. The phrase 'owing to the large loss of $408,259.00' explicitly states the cause ('the large loss') and the effect ('they are unable to recommend the payment of any dividend').",
+   "quote": "Your Directors regret that owing to the large loss of $408,259.00 they are unable to recommend the payment of any dividend.",
+   "cause": "owing to the large loss of $408,259.00",
+   "effect": "they are unable to recommend the payment of any dividend"
+  },
+  {
+   "reasoning": "Implied causal link. The adjacent sentences establish that the cause ('the full effect of the labour troubles and boycott') directly led to the effect ('Business was improving towards the end of that period'). The timeframe ('during the months July November') further supports the causal relationship.",
+   "quote": "I may add that the full effect of the labour troubles and boycott were felt during the months July November. Business was improving towards the end of that period and December proved to be quite a fair month.",
+   "cause": "the full effect of the labour troubles and boycott were felt during the months July November",
+   "effect": "Business was improving towards the end of that period"
+  },
+  {
+   "reasoning": "Implied causal link. The cause ('the shipbuilding industry has been having a bad time for some years') is inferred to lead to the effect ('it is only reasonable to anticipate that before long there will be a turn of the tide'). The reasoning is based on the assumption that prolonged downturns are followed by recovery, which is explicitly stated as an anticipation.",
+   "quote": "as the shipbuilding industry has been having a bad time for some years it is only reasonable to anticipate that before long there will be a turn of the tide",
+   "cause": "the shipbuilding industry has been having a bad time for some years",
+   "effect": "there will be a turn of the tide"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 10.97,
+ "prompt_tokens": 2209,
+ "eval_tokens": 772
+}

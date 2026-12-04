@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_007_NPCM19250603_01_0007#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal implication via adjacency where the second sentence ('Many minor assaults... are reported') is a direct consequence of the first ('The police have since released the 900 arrested'). The causal link is strengthened by the shared context of unrest ('strikes,' 'arrests,' 'assaults'). Pronouns are resolved to antecedents ('the police' refers to the police action of releasing arrests).\",\n      \"quote\": \"The police have since released the 900 arrested. Many minor assaults, chiefly against Japanese, are reported to-night.\",\n      \"cause\": \"The police have since released the 900 arrested\",\n      \"effect\": \"Many minor assaults, chiefly against Japanese, are reported to-night\"\n    },\n    {\n      \"reasoning\": \"Explicit causal implication via adjacency where the second sentence ('The student meetings held yesterday were only informal') is a direct consequence of the first ('the authorities have forbidden formal public meetings'). The causal verb 'forbidden' defines the effect ('informal' as a result of prohibition). Pronouns are resolved ('the authorities' is clear in context).\",\n      \"quote\": \"the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation, day. The student meetings held yesterday were only informal\",\n      \"cause\": \"the authorities have forbidden formal public meetings for students\",\n      \"effect\": \"The student meetings held yesterday were only informal\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal implication via adjacency where the second sentence ('Many minor assaults... are reported') is a direct consequence of the first ('The police have since released the 900 arrested'). The causal link is strengthened by the shared context of unrest ('strikes,' 'arrests,' 'assaults'). Pronouns are resolved to antecedents ('the police' refers to the police action of releasing arrests).",
+   "quote": "The police have since released the 900 arrested. Many minor assaults, chiefly against Japanese, are reported to-night.",
+   "cause": "The police have since released the 900 arrested",
+   "effect": "Many minor assaults, chiefly against Japanese, are reported to-night"
+  },
+  {
+   "reasoning": "Explicit causal implication via adjacency where the second sentence ('The student meetings held yesterday were only informal') is a direct consequence of the first ('the authorities have forbidden formal public meetings'). The causal verb 'forbidden' defines the effect ('informal' as a result of prohibition). Pronouns are resolved ('the authorities' is clear in context).",
+   "quote": "the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation, day. The student meetings held yesterday were only informal",
+   "cause": "the authorities have forbidden formal public meetings for students",
+   "effect": "The student meetings held yesterday were only informal"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.7,
+ "prompt_tokens": 1768,
+ "eval_tokens": 325
+}

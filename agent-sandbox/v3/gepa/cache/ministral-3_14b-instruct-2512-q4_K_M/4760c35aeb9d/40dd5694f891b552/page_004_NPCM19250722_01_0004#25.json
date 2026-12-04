@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250722_01_0004#25",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link. The phrase '**so that** the right people benefit' explicitly states the purpose (cause) of the action (effect). The cause is the condition under which contributions are sent, and the effect is the intended outcome ('the right people benefit').\",\n      \"quote\": \"when the Association will see that the right people benefit.\",\n      \"cause\": \"when the Association will see\",\n      \"effect\": \"that the right people benefit\"\n    },\n    {\n      \"reasoning\": \"Implied causal link. The sentence structure 'This naturally applies to service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters' implies that the **service given by Scouts** (cause) is the reason for the **applicability of the request** (effect). The effect is inferred from the context of the preceding sentence, where the request is framed for specific services.\",\n      \"quote\": \"This naturally applies to service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters, and not to the services of those boys; who though perhaps Scouts secured employment independently of the Organisation.\",\n      \"cause\": \"service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters\",\n      \"effect\": \"this naturally applies\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link. The phrase '**so that** the right people benefit' explicitly states the purpose (cause) of the action (effect). The cause is the condition under which contributions are sent, and the effect is the intended outcome ('the right people benefit').",
+   "quote": "when the Association will see that the right people benefit.",
+   "cause": "when the Association will see",
+   "effect": "that the right people benefit"
+  },
+  {
+   "reasoning": "Implied causal link. The sentence structure 'This naturally applies to service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters' implies that the **service given by Scouts** (cause) is the reason for the **applicability of the request** (effect). The effect is inferred from the context of the preceding sentence, where the request is framed for specific services.",
+   "quote": "This naturally applies to service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters, and not to the services of those boys; who though perhaps Scouts secured employment independently of the Organisation.",
+   "cause": "service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters",
+   "effect": "this naturally applies"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.43,
+ "prompt_tokens": 1781,
+ "eval_tokens": 298
+}

@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_007_NPCM19260215_01_0007#5",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Adjacent sentences where the second ('not prepared to prejudice the case') logically follows from the first ('prepared to submit the whole dispute to the Industrial Court') via implied causal reasoning ('by accepting a totally unjustified reduction'). The effect is explicitly linked to the cause through the phrase 'by accepting'.\",\n      \"quote\": \"but they are not prepared to prejudice the case before the Court by accepting a totally unjustified reduction.\",\n      \"cause\": \"they are not prepared to prejudice the case before the Court\",\n      \"effect\": \"accepting a totally unjustified reduction\"\n    },\n    {\n      \"reasoning\": \"Explicit causal relationship where the cause ('accepted reductions in 1922 and 1924') is directly linked to the effect ('additional to any reduction accepted by other sea-faring men') via the phrase 'additional to'. This indicates a consequence of prior actions.\",\n      \"quote\": \"the wireless operators accepted reductions in 1922 and 1924 additional to any reduction accepted by other sea-faring men.\",\n      \"cause\": \"the wireless operators accepted reductions in 1922 and 1924\",\n      \"effect\": \"additional to any reduction accepted by other sea-faring men\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Adjacent sentences where the second ('not prepared to prejudice the case') logically follows from the first ('prepared to submit the whole dispute to the Industrial Court') via implied causal reasoning ('by accepting a totally unjustified reduction'). The effect is explicitly linked to the cause through the phrase 'by accepting'.",
+   "quote": "but they are not prepared to prejudice the case before the Court by accepting a totally unjustified reduction.",
+   "cause": "they are not prepared to prejudice the case before the Court",
+   "effect": "accepting a totally unjustified reduction"
+  },
+  {
+   "reasoning": "Explicit causal relationship where the cause ('accepted reductions in 1922 and 1924') is directly linked to the effect ('additional to any reduction accepted by other sea-faring men') via the phrase 'additional to'. This indicates a consequence of prior actions.",
+   "quote": "the wireless operators accepted reductions in 1922 and 1924 additional to any reduction accepted by other sea-faring men.",
+   "cause": "the wireless operators accepted reductions in 1922 and 1924",
+   "effect": "additional to any reduction accepted by other sea-faring men"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.2,
+ "prompt_tokens": 2177,
+ "eval_tokens": 278
+}

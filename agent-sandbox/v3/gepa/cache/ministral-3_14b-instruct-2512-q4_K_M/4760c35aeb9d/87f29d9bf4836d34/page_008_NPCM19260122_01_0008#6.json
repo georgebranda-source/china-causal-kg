@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_008_NPCM19260122_01_0008#6",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link. The fire (cause) directly led to the destruction of houses (effect). The causal verb 'destroyed' is part of the effect description and is retained as it defines the outcome.\",\n      \"quote\": \"A big fire in the heart of Bangkok destroyed about fifty houses, most of which were small ones.\",\n      \"cause\": \"A big fire in the heart of Bangkok\",\n      \"effect\": \"about fifty houses destroyed\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link. The fire (cause) prompted the action of combining fire brigades (effect). The causal verb 'combined' is omitted as it describes the action taken in response to the fire, not the effect itself.\",\n      \"quote\": \"Several fire brigades combined to suppress the conflagration, which was witnessed by over 10,000 people among whom was the King of Siam.\",\n      \"cause\": \"A big fire in the heart of Bangkok\",\n      \"effect\": \"Several fire brigades combined\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link. The fire (cause) directly led to the destruction of houses (effect). The causal verb 'destroyed' is part of the effect description and is retained as it defines the outcome.",
+   "quote": "A big fire in the heart of Bangkok destroyed about fifty houses, most of which were small ones.",
+   "cause": "A big fire in the heart of Bangkok",
+   "effect": "about fifty houses destroyed"
+  },
+  {
+   "reasoning": "Explicit causal link. The fire (cause) prompted the action of combining fire brigades (effect). The causal verb 'combined' is omitted as it describes the action taken in response to the fire, not the effect itself.",
+   "quote": "Several fire brigades combined to suppress the conflagration, which was witnessed by over 10,000 people among whom was the King of Siam.",
+   "cause": "A big fire in the heart of Bangkok",
+   "effect": "Several fire brigades combined"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.24,
+ "prompt_tokens": 2379,
+ "eval_tokens": 229
+}

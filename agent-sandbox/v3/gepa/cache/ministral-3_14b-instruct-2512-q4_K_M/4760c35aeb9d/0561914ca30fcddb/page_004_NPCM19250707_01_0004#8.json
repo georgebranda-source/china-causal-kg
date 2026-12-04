@@ -1,0 +1,31 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250707_01_0004#8",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link using 'following' to connect the cause ('the epidemic of idleness') and effect ('an epidemic of disease'). Pronouns resolved to antecedents where applicable.\",\n      \"quote\": \"There must be no possible risk of an epidemic of disease **following the epidemic of idleness**.\",\n      \"cause\": \"the epidemic of idleness\",\n      \"effect\": \"an epidemic of disease\"\n    },\n    {\n      \"reasoning\": \"Implied causal relationship through adjacent sentences where the second ('the rest has been easy') directly follows from the first ('intimidators have got to work'). No pronouns to resolve.\",\n      \"quote\": \"intimidators have got to work—and **the rest has been easy**.\",\n      \"cause\": \"intimidators have got to work\",\n      \"effect\": \"the rest has been easy\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link using 'in relation to' to connect the cause ('the sufficiency of coolie labour') and effect ('the health of the Colony'). Pronouns resolved to antecedents where applicable.\",\n      \"quote\": \"That is an important factor **in relation to the health of the Colony**.\",\n      \"cause\": \"a sufficiency of coolie labour at the prevailing market price\",\n      \"effect\": \"the health of the Colony\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link using 'following' to connect the cause ('the epidemic of idleness') and effect ('an epidemic of disease'). Pronouns resolved to antecedents where applicable.",
+   "quote": "There must be no possible risk of an epidemic of disease **following the epidemic of idleness**.",
+   "cause": "the epidemic of idleness",
+   "effect": "an epidemic of disease"
+  },
+  {
+   "reasoning": "Implied causal relationship through adjacent sentences where the second ('the rest has been easy') directly follows from the first ('intimidators have got to work'). No pronouns to resolve.",
+   "quote": "intimidators have got to work—and **the rest has been easy**.",
+   "cause": "intimidators have got to work",
+   "effect": "the rest has been easy"
+  },
+  {
+   "reasoning": "Explicit causal link using 'in relation to' to connect the cause ('the sufficiency of coolie labour') and effect ('the health of the Colony'). Pronouns resolved to antecedents where applicable.",
+   "quote": "That is an important factor **in relation to the health of the Colony**.",
+   "cause": "a sufficiency of coolie labour at the prevailing market price",
+   "effect": "the health of the Colony"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.56,
+ "prompt_tokens": 1687,
+ "eval_tokens": 300
+}

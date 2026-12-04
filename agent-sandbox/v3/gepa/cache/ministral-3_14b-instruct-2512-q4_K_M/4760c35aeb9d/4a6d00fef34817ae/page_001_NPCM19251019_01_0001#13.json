@@ -1,0 +1,31 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19251019_01_0001#13",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal implication through 'for fear of' (a causal connector). The cause ('requisitioned' by strikers or the military) directly implies the effect ('was removed from Pakkai to Kong Mei'). The spans are verbatim and the causal relationship is unambiguous.\",\n      \"quote\": \"The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village, for fear of being 'requisitioned' by strikers or the military.\",\n      \"cause\": \"'requisitioned' by strikers or the military\",\n      \"effect\": \"was removed from Pakkai to Kong Mei\"\n    },\n    {\n      \"reasoning\": \"Implied causal relationship through adjacent sentences and clear inference. The cause ('There is a shortage of kerosine and liquid fuel') directly leads to the effect ('Merchants have attempted to smuggle the commodity in'). The spans are verbatim and the link is unambiguous.\",\n      \"quote\": \"There is a shortage of kerosine and liquid fuel. Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons.\",\n      \"cause\": \"There is a shortage of kerosine and liquid fuel\",\n      \"effect\": \"Merchants have attempted to smuggle the commodity in\"\n    },\n    {\n      \"reasoning\": \"Implied causal relationship through adjacent sentences and clear inference. The cause ('their junks have seldom got through the strike pickets' cordons') directly leads to the effect ('All seized cargoes are confiscated'). The spans are verbatim and the link is unambiguous.\",\n      \"quote\": \"Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons. All seized cargoes are confiscated.\",\n      \"cause\": \"their junks have seldom got through the strike pickets' cordons\",\n      \"effect\": \"All seized cargoes are confiscated\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal implication through 'for fear of' (a causal connector). The cause ('requisitioned' by strikers or the military) directly implies the effect ('was removed from Pakkai to Kong Mei'). The spans are verbatim and the causal relationship is unambiguous.",
+   "quote": "The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village, for fear of being 'requisitioned' by strikers or the military.",
+   "cause": "'requisitioned' by strikers or the military",
+   "effect": "was removed from Pakkai to Kong Mei"
+  },
+  {
+   "reasoning": "Implied causal relationship through adjacent sentences and clear inference. The cause ('There is a shortage of kerosine and liquid fuel') directly leads to the effect ('Merchants have attempted to smuggle the commodity in'). The spans are verbatim and the link is unambiguous.",
+   "quote": "There is a shortage of kerosine and liquid fuel. Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons.",
+   "cause": "There is a shortage of kerosine and liquid fuel",
+   "effect": "Merchants have attempted to smuggle the commodity in"
+  },
+  {
+   "reasoning": "Implied causal relationship through adjacent sentences and clear inference. The cause ('their junks have seldom got through the strike pickets' cordons') directly leads to the effect ('All seized cargoes are confiscated'). The spans are verbatim and the link is unambiguous.",
+   "quote": "Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons. All seized cargoes are confiscated.",
+   "cause": "their junks have seldom got through the strike pickets' cordons",
+   "effect": "All seized cargoes are confiscated"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 7.5,
+ "prompt_tokens": 2193,
+ "eval_tokens": 433
+}

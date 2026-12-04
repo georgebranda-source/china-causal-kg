@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_007_NPCM19250603_01_0007#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Adjacent sentences where the effect ('many minor assaults... are reported') directly follows the cause ('the police have since released the 900 arrested'). The link is implied by the sequence of events and the context of police action leading to unrest.\",\n      \"quote\": \"The police have since released the 900 arrested. Many minor assaults, chiefly against Japanese, are reported to-night.\",\n      \"cause\": \"The police have since released the 900 arrested\",\n      \"effect\": \"Many minor assaults, chiefly against Japanese, are reported to-night\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link using 'since' to connect the cause ('the attack on Chang Shih-chao's residence during humiliation day') to the effect ('the authorities have forbidden formal public meetings for students').\",\n      \"quote\": \"The student meetings held yesterday were only informal as the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation day\",\n      \"cause\": \"the attack on Chang Shih-chao's residence during humiliation day\",\n      \"effect\": \"the authorities have forbidden formal public meetings for students\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Adjacent sentences where the effect ('many minor assaults... are reported') directly follows the cause ('the police have since released the 900 arrested'). The link is implied by the sequence of events and the context of police action leading to unrest.",
+   "quote": "The police have since released the 900 arrested. Many minor assaults, chiefly against Japanese, are reported to-night.",
+   "cause": "The police have since released the 900 arrested",
+   "effect": "Many minor assaults, chiefly against Japanese, are reported to-night"
+  },
+  {
+   "reasoning": "Explicit causal link using 'since' to connect the cause ('the attack on Chang Shih-chao's residence during humiliation day') to the effect ('the authorities have forbidden formal public meetings for students').",
+   "quote": "The student meetings held yesterday were only informal as the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation day",
+   "cause": "the attack on Chang Shih-chao's residence during humiliation day",
+   "effect": "the authorities have forbidden formal public meetings for students"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.11,
+ "prompt_tokens": 1747,
+ "eval_tokens": 266
+}

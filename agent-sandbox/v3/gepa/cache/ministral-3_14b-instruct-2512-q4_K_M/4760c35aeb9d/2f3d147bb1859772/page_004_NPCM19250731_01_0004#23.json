@@ -1,0 +1,31 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250731_01_0004#23",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal relationship with the verb 'is causing'. The cause ('The glut in coal') and effect ('a crisis in German industry') are directly stated and unambiguous.\",\n      \"quote\": \"The glut in coal is causing a crisis in German industry.\",\n      \"cause\": \"The glut in coal\",\n      \"effect\": \"a crisis in German industry\"\n    },\n    {\n      \"reasoning\": \"Implied causal adjacency. The second sentence ('Ten million tons lying in the Ruhr must be sold at any price...') logically follows from the first ('The glut in coal...'). The cause ('The glut in coal') is inferred from the context of the first sentence, and the effect ('must be sold at any price') is explicitly stated in the second.\",\n      \"quote\": \"The glut in coal is causing a crisis in German industry. Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.\",\n      \"cause\": \"The glut in coal\",\n      \"effect\": \"Ten million tons lying in the Ruhr must be sold at any price\"\n    },\n    {\n      \"reasoning\": \"Explicit causal relationship implied by the phrase 'This explains'. The cause ('The coal situation is such that Ruhr owners are resorting to wholesale dismissals') is inferred from the preceding context, and the effect ('the refusal of the German delegates...') is directly stated.\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals. This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.\",\n      \"cause\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals\",\n      \"effect\": \"the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal relationship with the verb 'is causing'. The cause ('The glut in coal') and effect ('a crisis in German industry') are directly stated and unambiguous.",
+   "quote": "The glut in coal is causing a crisis in German industry.",
+   "cause": "The glut in coal",
+   "effect": "a crisis in German industry"
+  },
+  {
+   "reasoning": "Implied causal adjacency. The second sentence ('Ten million tons lying in the Ruhr must be sold at any price...') logically follows from the first ('The glut in coal...'). The cause ('The glut in coal') is inferred from the context of the first sentence, and the effect ('must be sold at any price') is explicitly stated in the second.",
+   "quote": "The glut in coal is causing a crisis in German industry. Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.",
+   "cause": "The glut in coal",
+   "effect": "Ten million tons lying in the Ruhr must be sold at any price"
+  },
+  {
+   "reasoning": "Explicit causal relationship implied by the phrase 'This explains'. The cause ('The coal situation is such that Ruhr owners are resorting to wholesale dismissals') is inferred from the preceding context, and the effect ('the refusal of the German delegates...') is directly stated.",
+   "quote": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals. This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.",
+   "cause": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals",
+   "effect": "the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 6.86,
+ "prompt_tokens": 1695,
+ "eval_tokens": 424
+}

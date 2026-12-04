@@ -1,0 +1,4 @@
+{"time": "2026-12-03 19:45:01", "model": "smoke_progress_qwen", "calls": 3, "kind": "val", "iteration": 0, "candidate": 0, "score": 0.6666666666666666, "parents": [], "words": 284, "scores_by_article": {"0": 1.0, "1": 1.0, "2": 0.0}}
+{"time": "2026-12-03 19:46:51", "model": "smoke_progress_qwen", "calls": 12, "kind": "val", "iteration": 1, "candidate": 1, "score": 0.6666666666666666, "parents": [0], "words": 330, "scores_by_article": {"0": 1.0, "1": 1.0, "2": 0.0}}
+{"time": "2026-12-03 19:46:51", "model": "smoke_progress_qwen", "calls": 12, "kind": "proposal", "iteration": 1, "accepted": true, "candidate": 1, "new_score": 1.35}
+{"time": "2026-12-03 19:48:01", "model": "smoke_progress_qwen", "calls": 18, "kind": "proposal", "iteration": 2, "accepted": false, "old_score": 1.35, "new_score": 0.6878432532433264, "reason": "New subsample score 0.6878432532433264 not better than old score 1.35"}

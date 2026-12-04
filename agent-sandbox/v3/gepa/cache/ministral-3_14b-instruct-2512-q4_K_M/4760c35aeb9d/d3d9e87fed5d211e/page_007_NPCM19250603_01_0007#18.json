@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_007_NPCM19250603_01_0007#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal indicator ('chiefly affects') linking the strike to its primary targets. The cause ('The strike') is directly stated, and the effect ('the Japanese cotton mills') is unambiguous.\",\n      \"quote\": \"The strike, which is generally only partial, chiefly affects the Japanese cotton mills\",\n      \"cause\": \"The strike\",\n      \"effect\": \"the Japanese cotton mills\"\n    },\n    {\n      \"reasoning\": \"Implied causal relationship via coordinate clauses ('and some of the tramway, electrical and other municipal employees have one out'). The cause ('the strike') is inferred from the context of the first clause, and the effect ('tramway, electrical and other municipal employees have one out') is directly stated.\",\n      \"quote\": \"though some of the tramway, electrical and other municipal employees have one out\",\n      \"cause\": \"the strike\",\n      \"effect\": \"some of the tramway, electrical and other municipal employees have one out\"\n    },\n    {\n      \"reasoning\": \"Explicit causal indicator ('are reported to-night') linking the cause ('Many minor assaults') to the effect ('chiefly against Japanese'). The cause is stated, and the effect is directly tied to it.\",\n      \"quote\": \"Many minor assaults, chiefly against Japanese, are reported to-night\",\n      \"cause\": \"Many minor assaults\",\n      \"effect\": \"chiefly against Japanese\"\n    },\n    {\n      \"reasoning\": \"Explicit causal indicator ('since the attack on Chang Shih-chao's residence') linking the cause ('the authorities have forbidden formal public meetings for students') to the effect ('during humiliation, day'). The cause is stated, and the effect is the context in which the prohibition occurred.\",\n      \"quote\": \"the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation, day\",\n      \"cause\": \"the attack on Chang Shih-chao's residence\",\n      \"effect\": \"the authorities have forbidden formal public meetings for students\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal indicator ('chiefly affects') linking the strike to its primary targets. The cause ('The strike') is directly stated, and the effect ('the Japanese cotton mills') is unambiguous.",
+   "quote": "The strike, which is generally only partial, chiefly affects the Japanese cotton mills",
+   "cause": "The strike",
+   "effect": "the Japanese cotton mills"
+  },
+  {
+   "reasoning": "Implied causal relationship via coordinate clauses ('and some of the tramway, electrical and other municipal employees have one out'). The cause ('the strike') is inferred from the context of the first clause, and the effect ('tramway, electrical and other municipal employees have one out') is directly stated.",
+   "quote": "though some of the tramway, electrical and other municipal employees have one out",
+   "cause": "the strike",
+   "effect": "some of the tramway, electrical and other municipal employees have one out"
+  },
+  {
+   "reasoning": "Explicit causal indicator ('are reported to-night') linking the cause ('Many minor assaults') to the effect ('chiefly against Japanese'). The cause is stated, and the effect is directly tied to it.",
+   "quote": "Many minor assaults, chiefly against Japanese, are reported to-night",
+   "cause": "Many minor assaults",
+   "effect": "chiefly against Japanese"
+  },
+  {
+   "reasoning": "Explicit causal indicator ('since the attack on Chang Shih-chao's residence') linking the cause ('the authorities have forbidden formal public meetings for students') to the effect ('during humiliation, day'). The cause is stated, and the effect is the context in which the prohibition occurred.",
+   "quote": "the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation, day",
+   "cause": "the attack on Chang Shih-chao's residence",
+   "effect": "the authorities have forbidden formal public meetings for students"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 7.11,
+ "prompt_tokens": 1054,
+ "eval_tokens": 440
+}

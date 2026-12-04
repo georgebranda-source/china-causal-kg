@@ -1,0 +1,22 @@
+[
+ {
+  "idx": 0,
+  "val_score": 0.6666666666666666,
+  "parents": [
+   null
+  ],
+  "discovery_eval_count": 0,
+  "words": 284,
+  "prompt": "Extract causal claims from this 1920s newspaper article (OCR text).\n\nTask definition:\n- A causal claim is where the text states, explicitly or by clear implication, that one event, development, attitude, motivation or condition brought about another. Both cause and effect must be explicitly stated.\n- Implied links count when the meaning is clear: \"when\", \"after\", \"since\", \"on the approach of\", a stated motive, or adjacent sentences where the second plainly results from the first.\n- Not claims: hypotheticals and conditionals, predictions of future effects, denials, and evaluative \"because\" that gives an opinion rather than linking two events or conditions.\n- Chains: if A causes B and B causes C, A→B and B→C are separate claims (do not also extract A→C). Coordinated causes or effects in one sentence stay one claim.\n- quote, cause and effect are copied verbatim from the article, OCR errors included. cause and effect are spans within the quote.\n- If a pronoun is the direct reference of the causal phrase, extend the quote to the earlier statement it refers to and use that descriptive span, not the pronoun.\n- Include the causal verb in the effect only if it is needed to understand the effect (\"destroyed\", \"preventing\"), not if it adds nothing (\"is causing\"). Never include it in the cause.\n\nFor each claim output, in order:\n- reasoning: why this is a causal claim\n- quote: the text span containing the whole relationship\n- cause: the span within the quote describing the cause\n- effect: the span within the quote describing the effect\n\nReturn the claims as a JSON list under \"claims\". If there are none, return one entry with reasoning explaining why, and empty quote, cause, and effect."
+ },
+ {
+  "idx": 1,
+  "val_score": 0.6666666666666666,
+  "parents": [
+   0
+  ],
+  "discovery_eval_count": 9,
+  "words": 330,
+  "prompt": "Extract causal claims from this 1920s newspaper article (OCR text).\n\nTask definition:\n- A causal claim is where the text states, explicitly or by clear implication, that one event, development, attitude, motivation or condition brought about another. Both cause and effect must be explicitly stated.\n- Implied links count when the meaning is clear: \"when\", \"after\", \"since\", \"on the approach of\", a stated motive, or adjacent sentences where the second plainly results from the first.\n- Not claims: hypotheticals and conditionals, predictions of future effects, denials, and evaluative \"because\" that gives an opinion rather than linking two events or conditions. **Rhetorical questions (e.g., 'If X were not Y, how could Z?') are excluded.**\n- Chains: if A causes B and B causes C, A→B and B→C are separate claims (do not also extract A→C). Coordinated causes or effects in one sentence stay one claim.\n- quote, cause and effect are copied verbatim from the article, **including all OCR errors and spelling mistakes. Never correct typos.** cause and effect are spans within the quote.\n- If a pronoun is the direct reference of the causal phrase, extend the quote to the earlier statement it refers to and use that descriptive span, not the pronoun. **The extended text must match the article exactly; do not paraphrase.**\n- Include the causal verb in the effect only if it is needed to understand the effect (\"destroyed\", \"preventing\"), not if it adds nothing (\"is causing\"). Never include it in the cause.\n\nFor each claim output, in order:\n- reasoning: why this is a causal claim\n- quote: the text span containing the whole relationship\n- cause: the span within the quote describing the cause\n- effect: the span within the quote describing the effect\n\nReturn the claims as a JSON list under \"claims\". If there are none, return one entry with reasoning explaining why, and empty quote, cause, and effect. **Ensure all spans match the OCR text exactly; do not trim words or alter punctuation.**"
+ }
+]

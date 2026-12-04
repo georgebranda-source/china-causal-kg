@@ -1,0 +1,43 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19260329_01_0001#11",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal indicator ('in view of') linking the cause (large amounts provided in previous years) to the effect (no allowance for depreciation).\",\n      \"quote\": \"This is considered necessary in view of the large amounts that have been provided in previous years.\",\n      \"cause\": \"the large amounts that have been provided in previous years\",\n      \"effect\": \"no allowance has been made for depreciation\"\n    },\n    {\n      \"reasoning\": \"Explicit causal indicator ('has been derives') implies the cause (cost of upkeep) directly results in the effect (revenue). OCR error ('derives' likely intended as 'derived').\",\n      \"quote\": \"the cost of the upkeep has been derives a revenue.\",\n      \"cause\": \"the cost of the upkeep\",\n      \"effect\": \"a revenue\"\n    },\n    {\n      \"reasoning\": \"Implied causal relationship: the cause (labour troubles and boycott) is explicitly stated to have a direct effect ('were felt') during the specified months, leading to the effect ('Business was improving'). The effect is adjacent and unambiguous.\",\n      \"quote\": \"the full effect of the labour troubles and boycott were felt during the months July November. Business was improving towards the end of that period\",\n      \"cause\": \"the full effect of the labour troubles and boycott\",\n      \"effect\": \"Business was improving towards the end of that period\"\n    },\n    {\n      \"reasoning\": \"Explicit causal indicator ('owing to') directly links the cause (large loss) to the effect (unable to recommend dividend).\",\n      \"quote\": \"Your Directors regret that owing to the large loss of $408,259.00 they are unable to recommend the payment of any dividend.\",\n      \"cause\": \"owing to the large loss of $408,259.00\",\n      \"effect\": \"they are unable to recommend the payment of any dividend\"\n    },\n    {\n      \"reasoning\": \"Explicit causal indicator ('when') links the cause (Debentures became due) to the effect (Bank allowed overdraw).\",\n      \"quote\": \"This was done when they became due on December 31 and the Bank kindly allowed us to overdraw on our current account in order to do this.\",\n      \"cause\": \"when they became due on December 31\",\n      \"effect\": \"the Bank kindly allowed us to overdraw on our current account\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal indicator ('in view of') linking the cause (large amounts provided in previous years) to the effect (no allowance for depreciation).",
+   "quote": "This is considered necessary in view of the large amounts that have been provided in previous years.",
+   "cause": "the large amounts that have been provided in previous years",
+   "effect": "no allowance has been made for depreciation"
+  },
+  {
+   "reasoning": "Explicit causal indicator ('has been derives') implies the cause (cost of upkeep) directly results in the effect (revenue). OCR error ('derives' likely intended as 'derived').",
+   "quote": "the cost of the upkeep has been derives a revenue.",
+   "cause": "the cost of the upkeep",
+   "effect": "a revenue"
+  },
+  {
+   "reasoning": "Implied causal relationship: the cause (labour troubles and boycott) is explicitly stated to have a direct effect ('were felt') during the specified months, leading to the effect ('Business was improving'). The effect is adjacent and unambiguous.",
+   "quote": "the full effect of the labour troubles and boycott were felt during the months July November. Business was improving towards the end of that period",
+   "cause": "the full effect of the labour troubles and boycott",
+   "effect": "Business was improving towards the end of that period"
+  },
+  {
+   "reasoning": "Explicit causal indicator ('owing to') directly links the cause (large loss) to the effect (unable to recommend dividend).",
+   "quote": "Your Directors regret that owing to the large loss of $408,259.00 they are unable to recommend the payment of any dividend.",
+   "cause": "owing to the large loss of $408,259.00",
+   "effect": "they are unable to recommend the payment of any dividend"
+  },
+  {
+   "reasoning": "Explicit causal indicator ('when') links the cause (Debentures became due) to the effect (Bank allowed overdraw).",
+   "quote": "This was done when they became due on December 31 and the Bank kindly allowed us to overdraw on our current account in order to do this.",
+   "cause": "when they became due on December 31",
+   "effect": "the Bank kindly allowed us to overdraw on our current account"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 8.27,
+ "prompt_tokens": 1486,
+ "eval_tokens": 535
+}

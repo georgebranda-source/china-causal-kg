@@ -1,0 +1,91 @@
+[
+  {
+    "i": 0,
+    "selected_program_candidate": 0,
+    "subsample_ids": [
+      2,
+      0,
+      1
+    ],
+    "n_tasks": 1,
+    "tasks": [
+      {
+        "parent_idx": 0,
+        "subsample_ids": [
+          2,
+          0,
+          1
+        ],
+        "subsample_scores": [
+          0.0,
+          0.0,
+          0.7066245158350422
+        ],
+        "new_subsample_scores": [
+          0.0,
+          0.5,
+          0.85
+        ]
+      }
+    ],
+    "subsample_scores": [
+      0.0,
+      0.0,
+      0.7066245158350422
+    ],
+    "new_subsample_scores": [
+      0.0,
+      0.5,
+      0.85
+    ],
+    "new_program_idx": 1,
+    "new_program_indices": [
+      1
+    ],
+    "evaluated_val_indices": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "i": 1,
+    "selected_program_candidate": 1,
+    "subsample_ids": [
+      0,
+      1,
+      2
+    ],
+    "n_tasks": 1,
+    "tasks": [
+      {
+        "parent_idx": 1,
+        "subsample_ids": [
+          0,
+          1,
+          2
+        ],
+        "subsample_scores": [
+          0.5,
+          0.85,
+          0.0
+        ],
+        "new_subsample_scores": [
+          0.0,
+          0.6878432532433264,
+          0.0
+        ]
+      }
+    ],
+    "subsample_scores": [
+      0.5,
+      0.85,
+      0.0
+    ],
+    "new_subsample_scores": [
+      0.0,
+      0.6878432532433264,
+      0.0
+    ]
+  }
+]

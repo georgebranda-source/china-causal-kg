@@ -1,0 +1,19 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19250923_01_0001#22",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal relationship with the causal marker 'which' (referring to the strike) and the effect 'no Government could tolerate' (implied as a direct consequence of the strike's revolutionary nature). The cause ('the strike') precedes the effect ('dismissal' and 'intolerance') in logic and is explicitly linked via 'which was a revolutionary attack on the State'. The causal verb 'dismiss' is part of the effect ('dismiss those responsible') and is included in the effect span as it defines the action taken.\",\n      \"quote\": \"After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike **which was a revolutionary attack on the State which no Government could tolerate**.\",\n      \"cause\": \"the strike which was a revolutionary attack on the State\",\n      \"effect\": \"no Government could tolerate [and thus] he would summarily dismiss those responsible\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal relationship with the causal marker 'which' (referring to the strike) and the effect 'no Government could tolerate' (implied as a direct consequence of the strike's revolutionary nature). The cause ('the strike') precedes the effect ('dismissal' and 'intolerance') in logic and is explicitly linked via 'which was a revolutionary attack on the State'. The causal verb 'dismiss' is part of the effect ('dismiss those responsible') and is included in the effect span as it defines the action taken.",
+   "quote": "After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike **which was a revolutionary attack on the State which no Government could tolerate**.",
+   "cause": "the strike which was a revolutionary attack on the State",
+   "effect": "no Government could tolerate [and thus] he would summarily dismiss those responsible"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 4.53,
+ "prompt_tokens": 1809,
+ "eval_tokens": 219
+}

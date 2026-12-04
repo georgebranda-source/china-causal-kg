@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250731_01_0004#23",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal verb 'is causing' links the glut in coal (cause) to the crisis in German industry (effect). No pronouns or ambiguity.\",\n      \"quote\": \"The glut in coal is causing a crisis in German industry.\",\n      \"cause\": \"The glut in coal\",\n      \"effect\": \"a crisis in German industry\"\n    },\n    {\n      \"reasoning\": \"Adjacent sentences where the second ('must be sold at any price') directly follows from the first ('Ten million tons lying in the Ruhr') as a necessary outcome of the glut. No causal verb, but the outcome is implied by the context of 'must be sold'.\",\n      \"quote\": \"Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.\",\n      \"cause\": \"Ten million tons lying in the Ruhr\",\n      \"effect\": \"must be sold at any price to save the industry from ruin\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'This explains' (adjacent to the prior context of the glut and export refusal). The refusal (effect) is directly tied to the coal situation (cause).\",\n      \"quote\": \"This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.\",\n      \"cause\": \"the coal situation\",\n      \"effect\": \"the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export\"\n    },\n    {\n      \"reasoning\": \"Adjacent sentences where the second ('Ruhr owners are resorting to wholesale dismissals') is a direct consequence of the coal situation described in the first ('The coal situation is such'). No causal verb, but the outcome is explicitly stated as a result of the prior condition.\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals.\",\n      \"cause\": \"The coal situation\",\n      \"effect\": \"Ruhr owners are resorting to wholesale dismissals\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal verb 'is causing' links the glut in coal (cause) to the crisis in German industry (effect). No pronouns or ambiguity.",
+   "quote": "The glut in coal is causing a crisis in German industry.",
+   "cause": "The glut in coal",
+   "effect": "a crisis in German industry"
+  },
+  {
+   "reasoning": "Adjacent sentences where the second ('must be sold at any price') directly follows from the first ('Ten million tons lying in the Ruhr') as a necessary outcome of the glut. No causal verb, but the outcome is implied by the context of 'must be sold'.",
+   "quote": "Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.",
+   "cause": "Ten million tons lying in the Ruhr",
+   "effect": "must be sold at any price to save the industry from ruin"
+  },
+  {
+   "reasoning": "Explicit causal link via 'This explains' (adjacent to the prior context of the glut and export refusal). The refusal (effect) is directly tied to the coal situation (cause).",
+   "quote": "This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.",
+   "cause": "the coal situation",
+   "effect": "the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export"
+  },
+  {
+   "reasoning": "Adjacent sentences where the second ('Ruhr owners are resorting to wholesale dismissals') is a direct consequence of the coal situation described in the first ('The coal situation is such'). No causal verb, but the outcome is explicitly stated as a result of the prior condition.",
+   "quote": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals.",
+   "cause": "The coal situation",
+   "effect": "Ruhr owners are resorting to wholesale dismissals"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 7.2,
+ "prompt_tokens": 1678,
+ "eval_tokens": 459
+}

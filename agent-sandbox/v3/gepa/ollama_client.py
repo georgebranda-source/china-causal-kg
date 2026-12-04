@@ -5,9 +5,12 @@ Student cache key = (model digest, sha256 of system prompt + call settings, arti
 a run, or re-running evaluate.py costs nothing. The digest is read from the server, so a re-pulled model misses the cache.
 """
 import hashlib
+import http.client
 import json
+import socket
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -42,15 +45,42 @@ def resolve(model):
     return MODELS.get(model, model)
 
 
-def _post(path, body, timeout=3600):
-    req = urllib.request.Request(URL + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
+# Transient failures (server down or restarting, dropped connection, timeout, HTTP 5xx) are retried with backoff,
+# ~20 min in all, so the supervisor has time to restart Ollama. HTTP 4xx (a bad request) is raised at once.
+RETRY_DELAYS = (5, 15, 30, 60, 120, 240, 300, 300, 300)
+STUDENT_TIMEOUT, TEACHER_TIMEOUT = 600, 1800  # seconds; normal calls take 2-15 s (student) and 10-60 s (teacher)
+
+
+def _with_retry(fn, what):
+    for attempt, delay in enumerate(RETRY_DELAYS + (None,)):
+        try:
+            return fn()
+        except urllib.error.HTTPError as e:
+            if e.code < 500:
+                raise
+            err = e
+        except (urllib.error.URLError, ConnectionError, TimeoutError, socket.timeout, http.client.HTTPException) as e:
+            err = e
+        if delay is None:
+            raise err
+        print(f"  [retry {attempt + 1}/{len(RETRY_DELAYS)}] {what}: {type(err).__name__}: {err}; waiting {delay}s",
+              flush=True)
+        time.sleep(delay)
+
+
+def _post(path, body, timeout=STUDENT_TIMEOUT):
+    def call():
+        req = urllib.request.Request(URL + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read())
+    return _with_retry(call, f"POST {path}")
 
 
 def _get(path):
-    with urllib.request.urlopen(URL + path, timeout=60) as r:
-        return json.loads(r.read())
+    def call():
+        with urllib.request.urlopen(URL + path, timeout=60) as r:
+            return json.loads(r.read())
+    return _with_retry(call, f"GET {path}")
 
 
 _info = {}
@@ -68,12 +98,12 @@ def model_info(model):
     return _info[tag]
 
 
-def chat(model, messages, *, options, fmt=None, think=False):
+def chat(model, messages, *, options, fmt=None, think=False, timeout=STUDENT_TIMEOUT):
     body = {"model": resolve(model), "messages": messages, "stream": False, "think": think, "options": options}
     if fmt:
         body["format"] = fmt
     t = time.time()
-    r = _post("/api/chat", body)
+    r = _post("/api/chat", body, timeout)
     r["_secs"] = round(time.time() - t, 2)
     return r
 
@@ -102,6 +132,7 @@ def extract(model, system_prompt, a):
         claims, parsed = json.loads(content)["claims"], True
         if not isinstance(claims, list):
             claims, parsed = [], False
+        claims = [c for c in claims if isinstance(c, dict)]
     except Exception:
         claims, parsed = [], False
     rec = {"model": info["tag"], "digest": info["digest"], "article_id": a["article_id"], "content": content,
@@ -119,7 +150,7 @@ def make_teacher(model, log_path=None):
 
     def teacher(prompt):
         msgs = prompt if isinstance(prompt, list) else [{"role": "user", "content": prompt}]
-        r = chat(model, msgs, options=TEACHER_OPTS, think=think)
+        r = chat(model, msgs, options=TEACHER_OPTS, think=think, timeout=TEACHER_TIMEOUT)
         reply = r["message"]["content"]
         if log_path:
             rec = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "secs": r["_secs"], "think": think,

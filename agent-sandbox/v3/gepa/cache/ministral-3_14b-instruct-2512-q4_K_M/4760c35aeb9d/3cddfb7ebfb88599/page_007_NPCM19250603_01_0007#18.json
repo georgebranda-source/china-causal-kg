@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_007_NPCM19250603_01_0007#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link using 'chiefly affects' to indicate direct impact. The cause ('The strike') is stated first, followed by the effect ('the Japanese cotton mills... tramway, electrical and other municipal employees have one out'). The effect is directly tied to the strike's actions.\",\n      \"quote\": \"The strike, which is generally only partial, chiefly affects the ally partial, chiefly affects the Japanese cotton mills, though some of the tramway, electrical and other municipal employees have one out.\",\n      \"cause\": \"The strike\",\n      \"effect\": \"the Japanese cotton mills, though some of the tramway, electrical and other municipal employees have one out\"\n    },\n    {\n      \"reasoning\": \"Implied causal link via adjacent sentences. The cause ('Many minor assaults... are reported to-night') is followed directly by the effect ('chiefly against Japanese'), establishing a clear relationship where the assaults are explicitly tied to the target group. The connection is unambiguous and direct.\",\n      \"quote\": \"Many minor assaults, chiefly against Japanese, are reported to-night.\",\n      \"cause\": \"Many minor assaults\",\n      \"effect\": \"chiefly against Japanese\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'since' to indicate direct consequence. The cause ('the police have released the 900 arrested') is followed by the effect ('Many minor assaults... are reported to-night'), suggesting a temporal and logical progression where the release of arrested individuals may have contributed to the reported assaults. The relationship is implied but contextually direct.\",\n      \"quote\": \"It was estimated this evening that 30,000 people are striking. The police have since released the 900 arrested. Many minor assaults, chiefly against Japanese, are reported to-night.\",\n      \"cause\": \"The police have since released the 900 arrested\",\n      \"effect\": \"Many minor assaults, chiefly against Japanese, are reported to-night\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'for today, at which it is expected resolutions will be passed demanding...'. The cause ('Further meetings have been arranged') directly leads to the effect ('resolutions will be passed demanding...'), establishing a clear intent and action relationship. The effect is explicitly tied to the cause through the expected outcome of the meetings.\",\n      \"quote\": \"Further meetings have been arranged for today, at which it is expected resolutions will be passed demanding the restoration of foreign concessions, abolition of extraterritoriality and the Mixed Court at Shanghai, and also of foreign police stations at Shanghai, and the punishment of the police who shot the students\",\n      \"cause\": \"Further meetings have been arranged for today\",\n      \"effect\": \"resolutions will be passed demanding the restoration of foreign concessions, abolition of extraterritoriality and the Mixed Court at Shanghai, and also of foreign police stations at Shanghai, and the punishment of the police who shot the students\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link using 'chiefly affects' to indicate direct impact. The cause ('The strike') is stated first, followed by the effect ('the Japanese cotton mills... tramway, electrical and other municipal employees have one out'). The effect is directly tied to the strike's actions.",
+   "quote": "The strike, which is generally only partial, chiefly affects the ally partial, chiefly affects the Japanese cotton mills, though some of the tramway, electrical and other municipal employees have one out.",
+   "cause": "The strike",
+   "effect": "the Japanese cotton mills, though some of the tramway, electrical and other municipal employees have one out"
+  },
+  {
+   "reasoning": "Implied causal link via adjacent sentences. The cause ('Many minor assaults... are reported to-night') is followed directly by the effect ('chiefly against Japanese'), establishing a clear relationship where the assaults are explicitly tied to the target group. The connection is unambiguous and direct.",
+   "quote": "Many minor assaults, chiefly against Japanese, are reported to-night.",
+   "cause": "Many minor assaults",
+   "effect": "chiefly against Japanese"
+  },
+  {
+   "reasoning": "Explicit causal link via 'since' to indicate direct consequence. The cause ('the police have released the 900 arrested') is followed by the effect ('Many minor assaults... are reported to-night'), suggesting a temporal and logical progression where the release of arrested individuals may have contributed to the reported assaults. The relationship is implied but contextually direct.",
+   "quote": "It was estimated this evening that 30,000 people are striking. The police have since released the 900 arrested. Many minor assaults, chiefly against Japanese, are reported to-night.",
+   "cause": "The police have since released the 900 arrested",
+   "effect": "Many minor assaults, chiefly against Japanese, are reported to-night"
+  },
+  {
+   "reasoning": "Explicit causal link via 'for today, at which it is expected resolutions will be passed demanding...'. The cause ('Further meetings have been arranged') directly leads to the effect ('resolutions will be passed demanding...'), establishing a clear intent and action relationship. The effect is explicitly tied to the cause through the expected outcome of the meetings.",
+   "quote": "Further meetings have been arranged for today, at which it is expected resolutions will be passed demanding the restoration of foreign concessions, abolition of extraterritoriality and the Mixed Court at Shanghai, and also of foreign police stations at Shanghai, and the punishment of the police who shot the students",
+   "cause": "Further meetings have been arranged for today",
+   "effect": "resolutions will be passed demanding the restoration of foreign concessions, abolition of extraterritoriality and the Mixed Court at Shanghai, and also of foreign police stations at Shanghai, and the punishment of the police who shot the students"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 9.6,
+ "prompt_tokens": 1698,
+ "eval_tokens": 631
+}

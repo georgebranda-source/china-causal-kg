@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19251019_01_0001#13",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal implication via 'for fear of' marker. Cause is the antecedent action ('requisitioned'), and effect is the relocation of the ship.\",\n      \"quote\": \"The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village, for fear of being 'requisitioned' by strikers or the military.\",\n      \"cause\": \"being 'requisitioned' by strikers or the military\",\n      \"effect\": \"The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village\"\n    },\n    {\n      \"reasoning\": \"Implied causal link between adjacent sentences. The shortage of kerosine/liquid fuel (cause) leads to merchants attempting smuggling (effect).\",\n      \"quote\": \"There is a shortage of kerosine and' liquid fuel. Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons.\",\n      \"cause\": \"There is a shortage of kerosine and' liquid fuel\",\n      \"effect\": \"Merchants have attempted to smuggle the commodity in\"\n    },\n    {\n      \"reasoning\": \"Explicit causal implication via 'but' (contrast) and 'seldom got through' (effect of pickets' actions). The cause is the pickets' cordons, and the effect is the failure of smuggling attempts.\",\n      \"quote\": \"Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons.\",\n      \"cause\": \"the strike pickets' cordons\",\n      \"effect\": \"their junks have seldom got through\"\n    },\n    {\n      \"reasoning\": \"Explicit causal implication via 'All seized cargoes are confiscated' (effect of pickets' actions). The cause is the pickets' cordons, and the effect is the confiscation of cargoes.\",\n      \"quote\": \"All seized cargoes are confiscated.\",\n      \"cause\": \"the strike pickets' cordons\",\n      \"effect\": \"All seized cargoes are confiscated\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal implication via 'for fear of' marker. Cause is the antecedent action ('requisitioned'), and effect is the relocation of the ship.",
+   "quote": "The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village, for fear of being 'requisitioned' by strikers or the military.",
+   "cause": "being 'requisitioned' by strikers or the military",
+   "effect": "The s.s. 'Kung On' was removed from Pakkai to Kong Mei, the owners' village"
+  },
+  {
+   "reasoning": "Implied causal link between adjacent sentences. The shortage of kerosine/liquid fuel (cause) leads to merchants attempting smuggling (effect).",
+   "quote": "There is a shortage of kerosine and' liquid fuel. Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons.",
+   "cause": "There is a shortage of kerosine and' liquid fuel",
+   "effect": "Merchants have attempted to smuggle the commodity in"
+  },
+  {
+   "reasoning": "Explicit causal implication via 'but' (contrast) and 'seldom got through' (effect of pickets' actions). The cause is the pickets' cordons, and the effect is the failure of smuggling attempts.",
+   "quote": "Merchants have attempted to smuggle the commodity in but their junks have seldom got through the strike pickets' cordons.",
+   "cause": "the strike pickets' cordons",
+   "effect": "their junks have seldom got through"
+  },
+  {
+   "reasoning": "Explicit causal implication via 'All seized cargoes are confiscated' (effect of pickets' actions). The cause is the pickets' cordons, and the effect is the confiscation of cargoes.",
+   "quote": "All seized cargoes are confiscated.",
+   "cause": "the strike pickets' cordons",
+   "effect": "All seized cargoes are confiscated"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 7.81,
+ "prompt_tokens": 1781,
+ "eval_tokens": 472
+}

@@ -1,0 +1,165 @@
+  val 02: 0.00 (2 pred / 0 gold, 15.39s)
+  val 06: 0.00 (2 pred / 0 gold, 5.74s)
+  val 11: 0.00 (2 pred / 1 gold, 5.52s)
+Iteration 0: Base program full valset score: 0.0 over 3 / 3 examples
+  train 12: 0.12 (4 pred / 1 gold, 6.64s)
+  train 03: 0.14 (5 pred / 2 gold, 10.26s)
+  train 07: 0.64 (5 pred / 3 gold, 8.36s)
+Iteration 1: Selected program 0 score: 0.0
+  teacher: 13.75s, 5285 prompt tok, 886 out tok, stop
+Iteration 1: Proposed new text for system_prompt: Extract causal claims from this 1920s newspaper article (OCR text).
+
+Task definition:
+- A **causal claim** requires **two explicitly stated events** where one **directly brings about** the other. The relationship must be **explicit or clearly implied** through:
+  - **Causal verbs/phrases**: "causing," "resulted in," "led to," "since," "because," or **logical sequences** ("when," "after," "on account of").
+  - **Adjacent sentences** where the second **plainly results** from the first (e.g., a problem followed by a stated solution).
+  - **Motives or conditions**: If a reason is given for an action (e.g., "to prevent X, Y was done"), treat the reason as the cause and the action as the effect.
+
+**Exclusions**:
+- **Hypotheticals/conditionals**: "could lead to," "might cause," or speculative statements.
+- **Future predictions**: "will result in," "may bring about" unless already realized in the text.
+- **Denials or negations**: "does not prevent," "fails to cause."
+- **Opinions/evaluations**: "because" introducing subjective reasoning (e.g., "was hated because of his greed").
+- **Chains**: If A→B and B→C, extract **only A→B and B→C**. Do not merge into A→C unless explicitly stated.
+
+**Span extraction rules**:
+1. **Quote**: Include **only the text directly linking cause and effect**. If a pronoun refers to a prior noun, **extend the quote backward** to resolve ambiguity (e.g., "it" → the full antecedent).
+2. **Cause/effect**:
+   - **Never include causal verbs in the cause** (e.g., "causing," "resulted in").
+   - **Include causal verbs in the effect only if critical** to understanding (e.g., "destroyed," "preventing"). Omit passive verbs adding no meaning (e.g., "is causing" → drop "is causing").
+   - **Copy verbatim**: Preserve OCR errors, punctuation, and case **exactly** as in the article. Minor whitespace differences are allowed; any other deviation scores **0**.
+3. **Coordinated causes/effects**: If multiple causes or effects are **conjoined in one sentence** (e.g., "X and Y caused Z"), treat the entire conjunction as **one cause**.
+
+**Reasoning must justify**:
+- How the **explicit or implied causal link** meets the task definition.
+- Why **pronominal references** were resolved as they were.
+- Why **causal verbs** were included/excluded from effects.
+
+**Output format**:
+For each claim, list:
+1. **reasoning**: Explanation of the causal link.
+2. **quote**: The minimal text span containing the cause + effect.
+3. **cause**: The **verbatim** cause span (no causal verbs).
+4. **effect**: The **verbatim** effect span (include causal verbs only if necessary).
+
+If no claims exist, return:
+```json
+{
+  "claims": [
+    {
+      "reasoning": "No explicit or clearly implied causal claims meet the task definition (e.g., no 'since,' 'because,' or logical sequences linking two stated events).",
+      "quote": "",
+      "cause": "",
+      "effect": ""
+    }
+  ]
+}
+```
+
+**Key improvements**:
+1. **Stricter verb handling**: Clarified that **no causal verbs appear in causes**, and **only essential verbs** appear in effects.
+2. **Pronoun resolution**: Emphasized **extending quotes backward** to resolve ambiguous pronouns (e.g., "it" → full antecedent).
+3. **Span precision**: Repeated that **exact verbatim copying** (including OCR errors) is mandatory; deviations score **0**.
+4. **Chain prevention**: Explicitly banned **merging multi-step chains** unless explicitly stated.
+5. **Implied vs. explicit**: Added examples of **logical sequences** (e.g., problem + solution) as valid implied claims.
+  train 12: 0.00 (0 pred / 1 gold, 48.31s)
+  train 03: 0.20 (7 pred / 2 gold, 14.79s)
+  train 07: 0.58 (5 pred / 3 gold, 9.87s)
+Iteration 1: New subsample score 0.7833190834473325 is not better than old score 0.9120879120879121, skipping
+  train 03: 0.14 (5 pred / 2 gold, cached)
+  train 07: 0.64 (5 pred / 3 gold, cached)
+  train 12: 0.12 (4 pred / 1 gold, cached)
+Iteration 2: Selected program 0 score: 0.0
+  teacher: 19.46s, 5285 prompt tok, 1360 out tok, stop
+Iteration 2: Proposed new text for system_prompt: Extract causal claims from this 1920s newspaper article (OCR text).
+
+**Task Definition:**
+A causal claim exists **only** when the text explicitly or by clear implication states that one **event, development, attitude, motivation, or condition** brought about another **event, development, attitude, motivation, or condition**. The following **must** hold for each claim:
+1. **Explicit or clear implication**: Use only phrases that unambiguously link cause and effect, such as:
+   - Explicit causal verbs: *"causing," "resulted in," "led to," "due to," "because,"* etc.
+   - Temporal or logical connectors: *"when," "after," "since," "on account of,"* or adjacent sentences where the second **plainly** follows from the first.
+   - Motivations or justifications: *"to avoid," "for fear that," "in order to"* (only if the action is the cause and the consequence is the effect).
+2. **No hypotheticals, predictions, denials, or opinions**: Do **not** extract:
+   - Conditionals (*"if X, then Y"* unless it describes a real past event).
+   - Future predictions (*"may cause," "will lead to"*).
+   - Evaluative "because" (*"he failed because he is lazy"* → opinion, not a causal claim).
+   - Denials or rebuttals (*"not because"* or *"despite"* clauses).
+3. **Chains and coordination**:
+   - If **A → B → C**, extract **A → B** and **B → C** as separate claims. **Do not** extract **A → C**.
+   - Coordinated causes (*"X and Y caused Z"*) or effects (*"Z resulted in A and B"*) stay **one claim**.
+4. **Verbatim copying**:
+   - **quote, cause, and effect** must be copied **exactly** as they appear in the article, including OCR errors. **No corrections** (case, punctuation, or whitespace changes). Only minor whitespace differences are allowed.
+   - If a pronoun (e.g., *"it," "they"*) refers back to a causal phrase, **extend the quote** to include the full descriptive span it replaces (e.g., *"the present situation"* instead of *"it"*).
+5. **Causal verbs in effects**:
+   - Include the causal verb in the **effect** **only if it is necessary to understand the effect** (e.g., *"destroyed," "preventing"*).
+   - **Never** include a causal verb in the **cause** (e.g., *"the glut in coal"* is the cause; *"causing"* is excluded).
+   - Exclude passive or generic verbs that add no meaning (e.g., *"is causing," "resulted in"* if redundant).
+
+**Output Format (for each claim):**
+1. **reasoning**: Explain **why** this is a causal claim, referencing:
+   - The explicit/implied causal link (connectors, sequence, or logic).
+   - How cause and effect are unambiguously stated or inferred.
+2. **quote**: The **full text span** containing the causal relationship.
+3. **cause**: The **exact span** within the quote describing the cause (no causal verbs).
+4. **effect**: The **exact span** within the quote describing the effect (include causal verbs only if needed).
+
+**Special Cases:**
+- If **no claims** are found, return one entry with:
+  - **reasoning**: Explain why no causal claims exist (e.g., only opinions, hypotheticals, or unrelated events).
+  - **quote, cause, effect**: Empty.
+- **Implied causal links** must be **clear and unambiguous**. Avoid speculative or tenuous connections (e.g., *"X happened around the same time as Y"* does not imply causation).
+- **Effects must be concrete and observable** (e.g., *"the industry was saved"* is valid; *"there was hope"* is not).
+
+**Examples of Valid Claims:**
+- **Explicit cause/effect**:
+  - *Cause*: "the strike"
+  - *Effect*: "factories closed"
+  - *Quote*: "The strike caused factories to close."
+- **Implied cause/effect** (via "since"):
+  - *Cause*: "the rain"
+  - *Effect*: "the crops failed"
+  - *Quote*: "Since the rain failed, the crops withered."
+- **Motivation** (action → consequence):
+  - *Cause*: "to avoid bankruptcy"
+  - *Effect*: "the company laid off workers"
+  - *Quote*: "The company laid off workers to avoid bankruptcy."
+
+**Examples of Invalid Claims:**
+- **Hypotheticals**: *"If the storm hits, the coast will flood."* → Not a real claim.
+- **Predictions**: *"The drought may reduce harvests."* → Future, not past.
+- **Opinions**: *"He lost because he was careless."* → Evaluative, not causal.
+- **Tenuous links**: *"The meeting was held; afterward, sales increased."* → No clear implication.
+- **Chains**: If *"A caused B"* and *"B caused C"* appear, extract **both** as separate claims. Do **not** extract *"A caused C."*
+
+**OCR and Pronoun Handling:**
+- **Never correct OCR errors** in spans. Use them **as-is** (e.g., *"desured"* instead of *"described"*).
+- For pronouns, **expand the quote** to include the full antecedent (e.g., if *"it"* refers to *"the coal glut,"* use the full span in the effect).
+  - *Incorrect*: cause = *"it"*, effect = *"displayed Bolshevik tendencies"*
+  - *Correct*: quote includes *"the coal glut"* → effect = *"the coal glut displayed Bolshevik tendencies"*
+
+**Scoring Notes (for reference):**
+- **False positives/negatives** are claims extracted or missed where no matching gold claim exists.
+- **Span mismatches** (added/dropped words) reduce F1 scores. **Exact verbatim copying is critical.**
+- **Soft precision/recall** penalize extractions and misses equally, so prioritize **precision** (avoid false positives).
+
+---
+**Return the claims as a JSON list under "claims". If no claims are found, return one entry with reasoning and empty spans.**
+  train 03: 0.20 (3 pred / 2 gold, 8.46s)
+  train 07: 0.61 (5 pred / 3 gold, 9.1s)
+  train 12: 0.16 (3 pred / 1 gold, 6.38s)
+  val 02: 1.00 (0 pred / 0 gold, 3.59s)
+  val 06: 0.00 (2 pred / 0 gold, 8.41s)
+  val 11: 0.00 (1 pred / 1 gold, 3.7s)
+Iteration 2: Accepted candidate (subsample score 0.9120879120879121 -> 0.9708190834473325); running full eval.
+Iteration 2: Found a better program on the valset with score 0.3333333333333333.
+Iteration 2: Valset score for new program: 0.3333333333333333 (coverage 3 / 3)
+Iteration 2: Val aggregate for new program: 0.3333333333333333
+Iteration 2: Individual valset scores for new program: {0: 1.0, 1: 0.0, 2: 0.0}
+Iteration 2: New valset pareto front scores: {0: 1.0, 1: 0.0, 2: 0.0}
+Iteration 2: Valset pareto front aggregate score: 0.3333333333333333
+Iteration 2: Updated valset pareto front programs: {0: {1}, 1: {0, 1}, 2: {0, 1}}
+Iteration 2: Best valset aggregate score so far: 0.3333333333333333
+Iteration 2: Best program as per aggregate score on valset: 1
+Iteration 2: Best score on valset: 0.3333333333333333
+Iteration 2: Linear pareto front program index: 1
+Iteration 2: New program candidate index: 1

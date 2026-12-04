@@ -26,6 +26,41 @@ from ollama_client import SEED_PROMPT, STUDENT_OPTS, TEACHER_OPTS, TEACHER_PROMP
 OUT = Path(__file__).resolve().parent / "out"
 
 
+class ProgressLog:
+    """gepa callback: appends one JSON line per event to out/<name>/progress.jsonl, read by plot_progress.py.
+
+    kind "val": a candidate scored on the full val set (the seed at iteration 0, then each accepted candidate).
+    kind "proposal": a teacher proposal judged on its train minibatch (accepted or rejected; scores are minibatch sums).
+    `calls` = student metric calls used so far, including this event's evaluations.
+    """
+
+    def __init__(self, path, model):
+        self.path, self.model, self.calls = path, model, 0
+
+    def write(self, **row):
+        row = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "model": self.model, "calls": self.calls, **row}
+        with open(self.path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row) + "\n")
+
+    def on_budget_updated(self, e):
+        self.calls = e["metric_calls_used"]
+
+    def on_valset_evaluated(self, e):
+        if e["iteration"] == 0:  # seed: fired before the budget hook exists
+            self.calls = max(self.calls, e["num_examples_evaluated"])
+        self.write(kind="val", iteration=e["iteration"], candidate=e["candidate_idx"], score=e["average_score"],
+                   parents=list(e["parent_ids"]), words=len(e["candidate"]["system_prompt"].split()),
+                   scores_by_article={str(k): v for k, v in e["scores_by_val_id"].items()})
+
+    def on_candidate_accepted(self, e):
+        self.write(kind="proposal", iteration=e["iteration"], accepted=True, candidate=e["new_candidate_idx"],
+                   new_score=e["new_score"])
+
+    def on_candidate_rejected(self, e):
+        self.write(kind="proposal", iteration=e["iteration"], accepted=False, old_score=e["old_score"],
+                   new_score=e["new_score"], reason=e["reason"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="alias (qwen, gemma, ministral) or Ollama tag")
@@ -76,7 +111,8 @@ def main():
         adapter=ExtractionAdapter(args.model, on_eval), reflection_lm=teacher,
         reflection_prompt_template=TEACHER_PROMPT, reflection_minibatch_size=args.minibatch,
         max_metric_calls=args.budget, use_merge=False, seed=args.seed, run_dir=str(out / "run"),
-        display_progress_bar=False, track_best_outputs=True)
+        display_progress_bar=False, track_best_outputs=True,
+        callbacks=[ProgressLog(out / "progress.jsonl", args.name or args.model)])
     evals.close()
 
     scores = list(res.val_aggregate_scores)

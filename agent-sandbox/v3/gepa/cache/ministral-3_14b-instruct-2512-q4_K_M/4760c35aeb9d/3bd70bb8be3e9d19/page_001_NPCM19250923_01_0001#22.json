@@ -1,0 +1,19 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19250923_01_0001#22",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link via 'which' (relative pronoun referring to the strike as the cause) and the stated effect ('no Government could tolerate' the strike). The cause ('the strike') is expanded to include the full antecedent ('a revolutionary attack on the State') for clarity, though the pronoun 'which' directly ties to the strike itself. The effect is verbatim and directly follows the causal condition.\",\n      \"quote\": \"After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike **which was a revolutionary attack on the State which no Government could tolerate**.\",\n      \"cause\": \"the strike which was a revolutionary attack on the State\",\n      \"effect\": \"no Government could tolerate\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link via 'which' (relative pronoun referring to the strike as the cause) and the stated effect ('no Government could tolerate' the strike). The cause ('the strike') is expanded to include the full antecedent ('a revolutionary attack on the State') for clarity, though the pronoun 'which' directly ties to the strike itself. The effect is verbatim and directly follows the causal condition.",
+   "quote": "After a Cabinet discussion of the postal strike, M. Chaumet, Minister of Commerce, announced he would summarily dismiss those responsible for the strike **which was a revolutionary attack on the State which no Government could tolerate**.",
+   "cause": "the strike which was a revolutionary attack on the State",
+   "effect": "no Government could tolerate"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 4.16,
+ "prompt_tokens": 1578,
+ "eval_tokens": 180
+}

@@ -1,0 +1,25 @@
+{
+ "model": "qwen3.5:9b-q8_0",
+ "digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+ "article_id": "page_001_NPCM19250617_01_0001#6",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text states that after leaders of the Soviet got control of Russia, they started out to overturn the whole world. The temporal marker 'since' and the sequence imply that the Soviet leaders gaining control caused them to attempt a global overthrow.\",\n      \"quote\": \"since leaders of the Soviet got control of Russia and started out to overturn the whole world\",\n      \"cause\": \"leaders of the Soviet got control of Russia\",\n      \"effect\": \"started out to overturn the whole world\"\n    },\n    {\n      \"reasoning\": \"The text explicitly links the prosperity of Captain Dollar's company to the prosperity of various countries. It argues that if those countries were not prosperous, his company could not be, implying a causal dependency where the former causes the latter.\",\n      \"quote\": \"If China, Japan, the Hawaii Islands and the Philippines were not prosperous how could his company be prosperous?\",\n      \"cause\": \"China, Japan, the Hawaii Islands and the Philippines [were] prosperous\",\n      \"effect\": \"his company [be] prosperous\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text states that after leaders of the Soviet got control of Russia, they started out to overturn the whole world. The temporal marker 'since' and the sequence imply that the Soviet leaders gaining control caused them to attempt a global overthrow.",
+   "quote": "since leaders of the Soviet got control of Russia and started out to overturn the whole world",
+   "cause": "leaders of the Soviet got control of Russia",
+   "effect": "started out to overturn the whole world"
+  },
+  {
+   "reasoning": "The text explicitly links the prosperity of Captain Dollar's company to the prosperity of various countries. It argues that if those countries were not prosperous, his company could not be, implying a causal dependency where the former causes the latter.",
+   "quote": "If China, Japan, the Hawaii Islands and the Philippines were not prosperous how could his company be prosperous?",
+   "cause": "China, Japan, the Hawaii Islands and the Philippines [were] prosperous",
+   "effect": "his company [be] prosperous"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.21,
+ "prompt_tokens": 1095,
+ "eval_tokens": 245
+}

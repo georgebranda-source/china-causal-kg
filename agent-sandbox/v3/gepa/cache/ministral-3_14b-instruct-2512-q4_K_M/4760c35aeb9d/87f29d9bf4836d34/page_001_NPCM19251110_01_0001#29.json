@@ -1,0 +1,19 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19251110_01_0001#29",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link where the 'strike pickets' (cause) are directly preventing 'any cargo from being worked' (effect). The causal verb 'preventing' is stripped from the cause span, and the effect is verbatim with the critical verb 'worked' included.\",\n      \"quote\": \"the strike pickets are very active preventing any cargo from being worked\",\n      \"cause\": \"strike pickets\",\n      \"effect\": \"any cargo from being worked\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link where the 'strike pickets' (cause) are directly preventing 'any cargo from being worked' (effect). The causal verb 'preventing' is stripped from the cause span, and the effect is verbatim with the critical verb 'worked' included.",
+   "quote": "the strike pickets are very active preventing any cargo from being worked",
+   "cause": "strike pickets",
+   "effect": "any cargo from being worked"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 3.45,
+ "prompt_tokens": 2020,
+ "eval_tokens": 120
+}

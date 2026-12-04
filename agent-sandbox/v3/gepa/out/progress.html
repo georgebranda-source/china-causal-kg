@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="120">
+<title>GEPA progress</title>
+<style>
+.viz-root { color-scheme: light;
+  --surface-1:#ffffff; --grid:#e6e6e6; --axis:#bdbdbd; --text-primary:#191919; --text-secondary:#666666;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .viz-root { color-scheme: dark;
+  --surface-1:#191919; --grid:#2e2e2e; --axis:#4a4a4a; --text-primary:#efefef; --text-secondary:#9c9c9c;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263; } }
+:root[data-theme="dark"] .viz-root { color-scheme: dark;
+  --surface-1:#191919; --grid:#2e2e2e; --axis:#4a4a4a; --text-primary:#efefef; --text-secondary:#9c9c9c;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263; }
+body { margin:0; }
+.viz-root { background:var(--surface-1); color:var(--text-primary); font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:24px 28px; min-height:100vh; box-sizing:border-box; }
+h1 { font-size:18px; font-weight:600; margin:0 0 4px; }
+.sub { color:var(--text-secondary); margin:0 0 16px; max-width:820px; }
+.legend { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:8px; }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.legend i { width:14px; height:2px; border-radius:1px; display:inline-block; }
+.wrap { position:relative; max-width:980px; }
+svg { display:block; width:100%; height:auto; overflow:visible; }
+.tick { fill:var(--text-secondary); font-size:12px; }
+.lbl { fill:var(--text-primary); font-size:12px; }
+.tip { position:absolute; pointer-events:none; background:var(--surface-1); border:1px solid var(--axis); border-radius:6px;
+  padding:8px 10px; font-size:12px; box-shadow:0 2px 8px rgba(0,0,0,.12); display:none; white-space:nowrap; }
+.tip .row { display:flex; gap:8px; align-items:center; }
+.tip i { width:8px; height:8px; border-radius:50%; display:inline-block; }
+.tip .h { color:var(--text-secondary); margin-bottom:4px; }
+table { border-collapse:collapse; margin-top:20px; font-size:13px; }
+th, td { padding:5px 12px 5px 0; text-align:right; border-bottom:1px solid var(--grid); }
+th { color:var(--text-secondary); font-weight:500; }
+th.l, td.l { text-align:left; }
+.note { color:var(--text-secondary); font-size:12px; margin-top:10px; max-width:820px; }
+.empty { color:var(--text-secondary); padding:40px 0; }
+</style></head>
+<body><div class="viz-root">
+<h1>GEPA: best validation score by model</h1>
+<p class="sub">Step line = best mean article score on the val split so far (the prompt GEPA would return now); dots = each
+candidate prompt's own val score. x = student calls used, the budget all runs share. Each model is its own teacher.</p>
+<div class="legend" id="legend"></div>
+<div class="wrap"><svg id="chart" role="img" aria-label="Line chart of best validation score against student calls, one line per model"></svg>
+<div class="tip" id="tip"></div></div>
+<table id="table"><thead><tr><th class="l">model</th><th class="l">Ollama tag</th><th>seed val</th><th>best val</th><th>change</th>
+<th>best cand.</th><th>accepted / proposals</th><th>calls / budget</th><th>best prompt words</th><th>status</th></tr></thead><tbody></tbody></table>
+<p class="note" id="note"></p>
+</div>
+<script>
+const RUNS = [{"name": "qwen", "tag": "qwen3.5:9b-q8_0", "budget": 500, "teacher_think": true, "finished": "2026-12-03 21:33:45", "n_val": 10, "vals": [{"time": "2026-12-03 20:15:23", "calls": 10, "iteration": 0, "candidate": 0, "score": 0.48421543680347856, "words": 284, "parents": []}, {"time": "2026-12-03 20:19:13", "calls": 32, "iteration": 2, "candidate": 1, "score": 0.4673378305364861, "words": 392, "parents": [0]}, {"time": "2026-12-03 20:21:29", "calls": 48, "iteration": 3, "candidate": 2, "score": 0.5017031037158504, "words": 413, "parents": [0]}, {"time": "2026-12-03 20:23:44", "calls": 64, "iteration": 4, "candidate": 3, "score": 0.46232258744979166, "words": 467, "parents": [2]}, {"time": "2026-12-03 20:27:23", "calls": 86, "iteration": 6, "candidate": 4, "score": 0.4804473304473304, "words": 451, "parents": [1]}, {"time": "2026-12-03 20:30:24", "calls": 102, "iteration": 7, "candidate": 5, "score": 0.5048946531179073, "words": 461, "parents": [2]}, {"time": "2026-12-03 20:34:24", "calls": 124, "iteration": 9, "candidate": 6, "score": 0.4710789618877854, "words": 505, "parents": [5]}, {"time": "2026-12-03 20:38:02", "calls": 146, "iteration": 11, "candidate": 7, "score": 0.5498114419455883, "words": 548, "parents": [5]}, {"time": "2026-12-03 20:40:06", "calls": 162, "iteration": 12, "candidate": 8, "score": 0.48702104169241683, "words": 484, "parents": [1]}, {"time": "2026-12-03 20:43:24", "calls": 184, "iteration": 14, "candidate": 9, "score": 0.5987631649396354, "words": 473, "parents": [2]}, {"time": "2026-12-03 20:46:37", "calls": 206, "iteration": 16, "candidate": 10, "score": 0.4955555555555556, "words": 669, "parents": [2]}, {"time": "2026-12-03 20:50:14", "calls": 228, "iteration": 18, "candidate": 11, "score": 0.4785821266855749, "words": 594, "parents": [7]}, {"time": "2026-12-03 20:53:21", "calls": 250, "iteration": 20, "candidate": 12, "score": 0.47882813326602597, "words": 530, "parents": [9]}, {"time": "2026-12-03 20:55:52", "calls": 266, "iteration": 21, "candidate": 13, "score": 0.4533275480558089, "words": 415, "parents": [1]}, {"time": "2026-12-03 20:58:03", "calls": 282, "iteration": 22, "candidate": 14, "score": 0.5012819256454927, "words": 638, "parents": [9]}, {"time": "2026-12-03 21:00:15", "calls": 298, "iteration": 23, "candidate": 15, "score": 0.506170932328541, "words": 639, "parents": [14]}, {"time": "2026-12-03 21:02:17", "calls": 314, "iteration": 24, "candidate": 16, "score": 0.4537698412698413, "words": 554, "parents": [7]}, {"time": "2026-12-03 21:04:13", "calls": 330, "iteration": 25, "candidate": 17, "score": 0.4531746031746032, "words": 479, "parents": [7]}, {"time": "2026-12-03 21:06:42", "calls": 346, "iteration": 26, "candidate": 18, "score": 0.5026134359467693, "words": 498, "parents": [9]}, {"time": "2026-12-03 21:08:16", "calls": 362, "iteration": 27, "candidate": 19, "score": 0.38904922238255574, "words": 458, "parents": [1]}, {"time": "2026-12-03 21:13:31", "calls": 390, "iteration": 30, "candidate": 20, "score": 0.49628084567160197, "words": 532, "parents": [9]}, {"time": "2026-12-03 21:21:26", "calls": 430, "iteration": 35, "candidate": 21, "score": 0.48184773943016806, "words": 726, "parents": [10]}, {"time": "2026-12-03 21:23:50", "calls": 446, "iteration": 36, "candidate": 22, "score": 0.513806288482759, "words": 552, "parents": [20]}, {"time": "2026-12-03 21:26:49", "calls": 462, "iteration": 37, "candidate": 23, "score": 0.5115224739618445, "words": 639, "parents": [10]}, {"time": "2026-12-03 21:29:08", "calls": 478, "iteration": 38, "candidate": 24, "score": 0.46643178104575156, "words": 733, "parents": [10]}, {"time": "2026-12-03 21:33:45", "calls": 506, "iteration": 41, "candidate": 25, "score": 0.5031764923795552, "words": 476, "parents": [3]}], "proposals": 41, "accepted": 25, "last_calls": 506, "first_time": "2026-12-03 20:15:23", "last_time": "2026-12-03 21:33:45"}, {"name": "gemma", "tag": "gemma4:12b-it-qat", "budget": 500, "teacher_think": true, "finished": "2026-12-03 22:37:16", "n_val": 10, "vals": [{"time": "2026-12-03 21:33:50", "calls": 10, "iteration": 0, "candidate": 0, "score": 0.34661723801293587, "words": 284, "parents": []}, {"time": "2026-12-03 21:36:01", "calls": 32, "iteration": 2, "candidate": 1, "score": 0.49058384597858284, "words": 374, "parents": [0]}, {"time": "2026-12-03 21:38:36", "calls": 54, "iteration": 4, "candidate": 2, "score": 0.44266886394988936, "words": 380, "parents": [0]}, {"time": "2026-12-03 21:41:04", "calls": 76, "iteration": 6, "candidate": 3, "score": 0.4172883131087465, "words": 459, "parents": [2]}, {"time": "2026-12-03 21:46:46", "calls": 110, "iteration": 10, "candidate": 4, "score": 0.4694778135856441, "words": 481, "parents": [3]}, {"time": "2026-12-03 21:49:03", "calls": 126, "iteration": 11, "candidate": 5, "score": 0.28004590352887565, "words": 391, "parents": [4]}, {"time": "2026-12-03 21:50:51", "calls": 142, "iteration": 12, "candidate": 6, "score": 0.3820872943915306, "words": 496, "parents": [2]}, {"time": "2026-12-03 21:52:25", "calls": 158, "iteration": 13, "candidate": 7, "score": 0.3609904626266182, "words": 402, "parents": [2]}, {"time": "2026-12-03 21:54:17", "calls": 174, "iteration": 14, "candidate": 8, "score": 0.3566061570008938, "words": 462, "parents": [4]}, {"time": "2026-12-03 21:58:26", "calls": 202, "iteration": 17, "candidate": 9, "score": 0.4982995119551184, "words": 429, "parents": [1]}, {"time": "2026-12-03 22:02:21", "calls": 230, "iteration": 20, "candidate": 10, "score": 0.3379927368449607, "words": 539, "parents": [4]}, {"time": "2026-12-03 22:03:54", "calls": 246, "iteration": 21, "candidate": 11, "score": 0.4700859623901986, "words": 500, "parents": [4]}, {"time": "2026-12-03 22:06:46", "calls": 268, "iteration": 23, "candidate": 12, "score": 0.43016177681967155, "words": 554, "parents": [4]}, {"time": "2026-12-03 22:08:27", "calls": 284, "iteration": 24, "candidate": 13, "score": 0.4658970415549363, "words": 537, "parents": [4]}, {"time": "2026-12-03 22:11:09", "calls": 306, "iteration": 26, "candidate": 14, "score": 0.45715596379211937, "words": 431, "parents": [2]}, {"time": "2026-12-03 22:12:44", "calls": 322, "iteration": 27, "candidate": 15, "score": 0.4767413298551406, "words": 482, "parents": [9]}, {"time": "2026-12-03 22:15:16", "calls": 338, "iteration": 28, "candidate": 16, "score": 0.38484912122130166, "words": 548, "parents": [14]}, {"time": "2026-12-03 22:20:02", "calls": 372, "iteration": 32, "candidate": 17, "score": 0.4131877728604302, "words": 532, "parents": [4]}, {"time": "2026-12-03 22:24:47", "calls": 400, "iteration": 35, "candidate": 18, "score": 0.43057347623137093, "words": 513, "parents": [11]}, {"time": "2026-12-03 22:26:57", "calls": 422, "iteration": 37, "candidate": 19, "score": 0.5283474574836131, "words": 460, "parents": [14]}, {"time": "2026-12-03 22:29:35", "calls": 444, "iteration": 39, "candidate": 20, "score": 0.4059449329050723, "words": 511, "parents": [14]}, {"time": "2026-12-03 22:36:32", "calls": 496, "iteration": 46, "candidate": 21, "score": 0.4089663992683471, "words": 516, "parents": [15]}], "proposals": 47, "accepted": 21, "last_calls": 502, "first_time": "2026-12-03 21:33:50", "last_time": "2026-12-03 22:37:16"}, {"name": "ministral", "tag": "ministral-3:14b-instruct-2512-q4_K_M", "budget": 500, "teacher_think": false, "finished": "2026-12-03 23:39:52", "n_val": 10, "vals": [{"time": "2026-12-03 22:37:21", "calls": 10, "iteration": 0, "candidate": 0, "score": 0.28886044471992967, "words": 284, "parents": []}, {"time": "2026-12-03 22:39:43", "calls": 32, "iteration": 2, "candidate": 1, "score": 0.32532581453634085, "words": 632, "parents": [0]}, {"time": "2026-12-03 22:43:19", "calls": 60, "iteration": 5, "candidate": 2, "score": 0.35707581677008926, "words": 471, "parents": [0]}, {"time": "2026-12-03 22:45:57", "calls": 76, "iteration": 6, "candidate": 3, "score": 0.27033664216671316, "words": 778, "parents": [2]}, {"time": "2026-12-03 22:52:07", "calls": 116, "iteration": 11, "candidate": 4, "score": 0.4391311738370562, "words": 758, "parents": [3]}, {"time": "2026-12-03 22:55:45", "calls": 144, "iteration": 14, "candidate": 5, "score": 0.3018141945773525, "words": 857, "parents": [2]}, {"time": "2026-12-03 22:59:06", "calls": 172, "iteration": 17, "candidate": 6, "score": 0.3288495134896064, "words": 811, "parents": [1]}, {"time": "2026-12-03 23:01:03", "calls": 188, "iteration": 18, "candidate": 7, "score": 0.49068311543921295, "words": 775, "parents": [1]}, {"time": "2026-12-03 23:02:53", "calls": 204, "iteration": 19, "candidate": 8, "score": 0.20824065395388924, "words": 792, "parents": [2]}, {"time": "2026-12-03 23:05:25", "calls": 226, "iteration": 21, "candidate": 9, "score": 0.43170019786625957, "words": 755, "parents": [7]}, {"time": "2026-12-03 23:07:31", "calls": 242, "iteration": 22, "candidate": 10, "score": 0.36251259609955266, "words": 860, "parents": [2]}, {"time": "2026-12-03 23:10:23", "calls": 270, "iteration": 25, "candidate": 11, "score": 0.47757448631223587, "words": 736, "parents": [2]}, {"time": "2026-12-03 23:14:08", "calls": 304, "iteration": 29, "candidate": 12, "score": 0.3817603035366193, "words": 806, "parents": [1]}, {"time": "2026-12-03 23:16:40", "calls": 320, "iteration": 30, "candidate": 13, "score": 0.4318520926313109, "words": 572, "parents": [2]}, {"time": "2026-12-03 23:19:45", "calls": 348, "iteration": 33, "candidate": 14, "score": 0.38152180569197375, "words": 688, "parents": [1]}, {"time": "2026-12-03 23:21:59", "calls": 364, "iteration": 34, "candidate": 15, "score": 0.20301179897288577, "words": 850, "parents": [2]}, {"time": "2026-12-03 23:24:47", "calls": 386, "iteration": 36, "candidate": 16, "score": 0.4278359211638564, "words": 652, "parents": [13]}, {"time": "2026-12-03 23:27:15", "calls": 402, "iteration": 37, "candidate": 17, "score": 0.32233179198252726, "words": 578, "parents": [2]}, {"time": "2026-12-03 23:29:07", "calls": 418, "iteration": 38, "candidate": 18, "score": 0.26967601615545, "words": 802, "parents": [7]}, {"time": "2026-12-03 23:31:40", "calls": 440, "iteration": 40, "candidate": 19, "score": 0.4543620163376355, "words": 750, "parents": [17]}, {"time": "2026-12-03 23:34:20", "calls": 462, "iteration": 42, "candidate": 20, "score": 0.3855736274307703, "words": 851, "parents": [2]}, {"time": "2026-12-03 23:37:49", "calls": 490, "iteration": 45, "candidate": 21, "score": 0.5453504595847395, "words": 918, "parents": [2]}, {"time": "2026-12-03 23:39:52", "calls": 506, "iteration": 46, "candidate": 22, "score": 0.35614087666719246, "words": 825, "parents": [2]}], "proposals": 46, "accepted": 22, "last_calls": 506, "first_time": "2026-12-03 22:37:21", "last_time": "2026-12-03 23:39:52"}], SLOTS = {"qwen": 1, "gemma": 2, "ministral": 3};
+const col = n => `var(--s${SLOTS[n]})`;
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+const legend = document.getElementById("legend");
+for (const r of RUNS) { const s = document.createElement("span"); const i = document.createElement("i");
+  i.style.background = col(r.name); s.appendChild(i); s.appendChild(document.createTextNode(r.name)); legend.appendChild(s); }
+
+// best-so-far step series, extended flat to the run's latest call count
+for (const r of RUNS) { let best = -1; r.steps = [];
+  for (const v of r.vals) { if (v.score > best) { best = v.score; r.steps.push({calls: v.calls, score: best, cand: v.candidate}); } }
+  r.best = r.steps.length ? r.steps[r.steps.length - 1] : null; r.endCalls = Math.max(r.last_calls, r.vals.length ? r.vals[r.vals.length-1].calls : 0); }
+const bestAt = (r, x) => { let b = null; for (const s of r.steps) if (s.calls <= x) b = s; return x > r.endCalls ? undefined : b; };
+
+const svg = document.getElementById("chart");
+if (!RUNS.length) { svg.remove(); const p = document.createElement("p"); p.className = "empty";
+  p.textContent = "No runs with a progress log yet."; document.querySelector(".wrap").appendChild(p); }
+else draw();
+
+function draw() {
+  const W = 980, H = 440, m = {l: 48, r: 150, t: 12, b: 40}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const xmax = Math.max(...RUNS.map(r => Math.max(r.budget || 0, r.endCalls))) || 1;
+  const allScores = RUNS.flatMap(r => r.vals.map(v => v.score));
+  const ymin = Math.max(0, Math.floor((Math.min(...allScores) - 0.05) * 10) / 10), ymax = Math.min(1, Math.ceil((Math.max(...allScores) + 0.05) * 10) / 10);
+  const X = c => m.l + c / xmax * iw, Y = s => m.t + (1 - (s - ymin) / (ymax - ymin || 1)) * ih;
+  const g = el("g", {}, svg);
+  const ystep = (ymax - ymin) > 0.5 ? 0.1 : 0.05;
+  for (let y = ymin; y <= ymax + 1e-9; y += ystep) { el("line", {x1: m.l, x2: m.l + iw, y1: Y(y), y2: Y(y), stroke: "var(--grid)", "stroke-width": 1}, g);
+    el("text", {x: m.l - 8, y: Y(y) + 4, "text-anchor": "end", class: "tick"}, g).textContent = y.toFixed(2); }
+  const xstep = [1, 2, 5, 10, 25, 50, 100, 200, 500, 1000].find(s => xmax / s <= 10) || 1000;
+  for (let x = 0; x <= xmax; x += xstep) el("text", {x: X(x), y: m.t + ih + 18, "text-anchor": "middle", class: "tick"}, g).textContent = x;
+  el("line", {x1: m.l, x2: m.l + iw, y1: m.t + ih, y2: m.t + ih, stroke: "var(--axis)", "stroke-width": 1}, g);
+  el("text", {x: m.l + iw / 2, y: H - 4, "text-anchor": "middle", class: "tick"}, g).textContent = "student calls used";
+
+  const labels = [];
+  for (const r of RUNS) { if (!r.steps.length) continue;
+    let d = "", prev = null;
+    for (const s of r.steps) { d += prev === null ? `M${X(s.calls)},${Y(s.score)}` : `H${X(s.calls)}V${Y(s.score)}`; prev = s; }
+    d += `H${X(r.endCalls)}`;
+    el("path", {d, fill: "none", stroke: col(r.name), "stroke-width": 2, "stroke-linejoin": "round"}, g);
+    for (const v of r.vals) el("circle", {cx: X(v.calls), cy: Y(v.score), r: 4, fill: col(r.name), stroke: "var(--surface-1)", "stroke-width": 2}, g);
+    labels.push({r, y: Y(r.best.score)}); }
+  labels.sort((a, b) => a.y - b.y);  // nudge end labels apart (min 16px)
+  for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 16);
+  for (const L of labels) el("text", {x: m.l + iw + 10, y: L.y + 4, class: "lbl"}, g).textContent = `${L.r.name} ${L.r.best.score.toFixed(3)}`;
+
+  // crosshair + one tooltip listing every model at that x
+  const xs = [...new Set(RUNS.flatMap(r => r.vals.map(v => v.calls).concat([r.endCalls])))].sort((a, b) => a - b);
+  const hair = el("line", {y1: m.t, y2: m.t + ih, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden"}, g);
+  const hit = el("rect", {x: m.l, y: m.t, width: iw, height: ih, fill: "transparent", tabindex: 0}, svg);
+  const tip = document.getElementById("tip"), wrap = document.querySelector(".wrap");
+  const show = cx => { const x = xs.reduce((a, b) => Math.abs(b - cx) < Math.abs(a - cx) ? b : a);
+    hair.setAttribute("x1", X(x)); hair.setAttribute("x2", X(x)); hair.setAttribute("visibility", "visible");
+    tip.replaceChildren(); const h = document.createElement("div"); h.className = "h"; h.textContent = `${x} student calls`; tip.appendChild(h);
+    for (const r of RUNS) { const b = bestAt(r, x), row = document.createElement("div"); row.className = "row";
+      const i = document.createElement("i"); i.style.background = col(r.name); row.appendChild(i);
+      row.appendChild(document.createTextNode(b === undefined ? `${r.name}: not reached yet` : b === null ? `${r.name}: —`
+        : `${r.name}: ${b.score.toFixed(3)} (candidate ${b.cand})`)); tip.appendChild(row); }
+    const box = svg.getBoundingClientRect(), px = X(x) / 980 * box.width;
+    tip.style.display = "block"; tip.style.top = "12px";
+    tip.style.left = (px + tip.offsetWidth + 16 > box.width ? px - tip.offsetWidth - 12 : px + 12) + "px"; };
+  hit.addEventListener("pointermove", e => { const b = svg.getBoundingClientRect(); show(((e.clientX - b.left) / b.width * 980 - m.l) / iw * xmax); });
+  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; hair.setAttribute("visibility", "hidden"); });
+  let kx = xs[xs.length - 1]; hit.addEventListener("focus", () => show(kx));
+  hit.addEventListener("keydown", e => { const i = xs.indexOf(kx); if (e.key === "ArrowRight" && i < xs.length - 1) kx = xs[i + 1];
+    if (e.key === "ArrowLeft" && i > 0) kx = xs[i - 1]; show(kx); });
+  hit.addEventListener("blur", () => { tip.style.display = "none"; hair.setAttribute("visibility", "hidden"); });
+}
+
+const nv = [...new Set(RUNS.map(r => r.n_val))].join(" / ");
+document.getElementById("note").textContent = `Val score = mean over ${nv || "?"} val articles, so each article moves it by `
+  + `${nv && !nv.includes("/") ? (1 / +nv).toFixed(2) : "a lot"}; small gaps between lines are noise. Lines at the same score overlap `
+  + `(the hover readout and the table list every model). Test is never shown to GEPA; use evaluate.py for test scores. `
+  + `Written 2026-12-04 12:48:43.`;
+const tb = document.querySelector("#table tbody");
+for (const r of RUNS) { const tr = document.createElement("tr"), seed = r.vals[0], best = r.best;
+  const bestVal = best ? r.vals.find(v => v.candidate === best.cand) : null;
+  const cells = [r.name, r.tag, seed ? seed.score.toFixed(3) : "—", best ? best.score.toFixed(3) : "—",
+    seed && best ? (best.score - seed.score >= 0 ? "+" : "") + (best.score - seed.score).toFixed(3) : "—",
+    best ? best.cand : "—", `${r.accepted} / ${r.proposals}`, `${r.endCalls} / ${r.budget ?? "?"}`,
+    bestVal ? bestVal.words : "—", r.finished && r.finished >= r.last_time.slice(0, 19) ? "finished" : `last event ${r.last_time.slice(11)}`];
+  cells.forEach((c, i) => { const td = document.createElement("td"); td.textContent = c; if (i < 2) td.className = "l"; tr.appendChild(td); });
+  tb.appendChild(tr); }
+</script></body></html>

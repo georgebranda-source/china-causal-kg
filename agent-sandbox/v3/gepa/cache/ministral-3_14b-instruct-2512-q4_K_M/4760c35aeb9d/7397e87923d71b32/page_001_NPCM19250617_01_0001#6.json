@@ -1,0 +1,31 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19250617_01_0001#6",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal implication via 'which had been present in strikes...' linking the outward manifestations of the Shanghai situation (cause) to Bolshevik tendencies (effect). The causal connector is implicit in the descriptive clause 'which' resolving to the outward manifestations. OCR errors are nonexistent in this span.\",\n      \"quote\": \"from its outward manifestations it displayed Bolshevik tendencies which had been present in strikes in almost every country under the sun in recent years since leaders of the Soviet got control of Russia and started out to overturn the whole world to their way of thinking.\",\n      \"cause\": \"from its outward manifestations\",\n      \"effect\": \"it displayed Bolshevik tendencies\"\n    },\n    {\n      \"reasoning\": \"Explicit causal implication via 'which he desurbed as proof of his contention' (likely 'described' in OCR error) linking the shipping figures/tonnage (cause) to proof of the Pacific Ocean era (effect). The causal verb 'described' is preserved despite OCR error as it does not obscure the link.\",\n      \"quote\": \"As proof of this he pointed to shipping figures at the ports and also to the growing tonnage of ships cleared at the Panama Canal, which he desurbed as proof of his contention that the era of the Pacific Ocean was now at hand.\",\n      \"cause\": \"shipping figures at the ports and also to the growing tonnage of ships cleared at the Panama Canal\",\n      \"effect\": \"proof of his contention that the era of the Pacific Ocean was now at hand\"\n    },\n    {\n      \"reasoning\": \"Explicit causal implication via 'that fears... had no foundation in fact' linking the prosperity of China/Japan/Hawaii/Philippines (cause) to the prosperity of his company (effect). The causal relationship is inferred from the rhetorical question 'how could his company be prosperous?' implying dependence.\",\n      \"quote\": \"If China, Japan, the Hawaii Islands and the Philippines were not prosperous how could his company be prosperous? he asked. It was only through co-operation that both interests could succeed.\",\n      \"cause\": \"China, Japan, the Hawaii Islands and the Philippines were not prosperous\",\n      \"effect\": \"his company be prosperous\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal implication via 'which had been present in strikes...' linking the outward manifestations of the Shanghai situation (cause) to Bolshevik tendencies (effect). The causal connector is implicit in the descriptive clause 'which' resolving to the outward manifestations. OCR errors are nonexistent in this span.",
+   "quote": "from its outward manifestations it displayed Bolshevik tendencies which had been present in strikes in almost every country under the sun in recent years since leaders of the Soviet got control of Russia and started out to overturn the whole world to their way of thinking.",
+   "cause": "from its outward manifestations",
+   "effect": "it displayed Bolshevik tendencies"
+  },
+  {
+   "reasoning": "Explicit causal implication via 'which he desurbed as proof of his contention' (likely 'described' in OCR error) linking the shipping figures/tonnage (cause) to proof of the Pacific Ocean era (effect). The causal verb 'described' is preserved despite OCR error as it does not obscure the link.",
+   "quote": "As proof of this he pointed to shipping figures at the ports and also to the growing tonnage of ships cleared at the Panama Canal, which he desurbed as proof of his contention that the era of the Pacific Ocean was now at hand.",
+   "cause": "shipping figures at the ports and also to the growing tonnage of ships cleared at the Panama Canal",
+   "effect": "proof of his contention that the era of the Pacific Ocean was now at hand"
+  },
+  {
+   "reasoning": "Explicit causal implication via 'that fears... had no foundation in fact' linking the prosperity of China/Japan/Hawaii/Philippines (cause) to the prosperity of his company (effect). The causal relationship is inferred from the rhetorical question 'how could his company be prosperous?' implying dependence.",
+   "quote": "If China, Japan, the Hawaii Islands and the Philippines were not prosperous how could his company be prosperous? he asked. It was only through co-operation that both interests could succeed.",
+   "cause": "China, Japan, the Hawaii Islands and the Philippines were not prosperous",
+   "effect": "his company be prosperous"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 7.54,
+ "prompt_tokens": 2001,
+ "eval_tokens": 482
+}

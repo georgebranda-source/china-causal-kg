@@ -1082,3 +1082,35 @@ Limits: claims come only from pages selected by strike score, so shares measure 
   - Ministral over-extracts, with about 2× the gold count.
   - The verbatim failures are real span edits, not metric artefacts: bracketed insertions ("[were] prosperous"), notes like "(implied by …)", "..." gaps, and case changes. Qwen 26 failing spans, Ministral 81, Gemma 6.
   - Seconds per uncached article: 3–10 for every model.
+- **Progress logging (2026-12-03, user request).** `run_gepa.py` now passes a gepa callback (`ProgressLog`) that appends to `out/<run>/progress.jsonl` as the run goes.
+  - One `val` row per candidate scored on val: student calls used, val score, per-article scores, parents, prompt words.
+  - One `proposal` row per teacher proposal: accepted or rejected, with minibatch score sums.
+  - `plot_progress.py` turns these logs into `out/progress.html`: best-so-far val score (step line) against student calls, one line per model, plus each candidate as a dot, a hover readout and a summary table. `--watch 60` keeps rewriting the page, and the page reloads itself.
+  - Tested on 3-article smoke runs of all three models with the finalised seed prompt (`out/smoke_progress_*`, rendered as `out/progress_smoke.html`). Checked with a headless Edge screenshot and a simulated hover.
+  - Seen in that smoke test: Ministral's accepted prompt was 798 words, over the teacher prompt's 700-word limit.
+
+## 5u. v3 GEPA: unattended full run (started 2026-12-03 20:03)
+
+- The user asked for a run that is not interrupted, so the full queue runs under a supervisor launched by a Windows scheduled task. It does not depend on any terminal or Claude session.
+  - **Queue:** `baseline_seed2` (finalised seed prompt × 3 models × train/val/test) → GEPA Qwen → GEPA Gemma → GEPA Ministral (budget 500 each) → `final` (seed + each best prompt × 3 models × test, the 3×3 cross-table).
+- **Task** "china-kg GEPA supervisor" (`v3/gepa/install_task.ps1`):
+  - It runs `pythonw supervisor.py`, so there is no window to close by accident.
+  - Triggers: now, every 15 min for 7 days (relaunches a dead supervisor; a duplicate exits on the lock file), and at logon (resumes after a reboot once the user signs in).
+  - No execution time limit. The supervisor removes the task when the queue finishes.
+- **`supervisor.py`:**
+  - Stages are skipped once done. A failed stage is restarted with backoff: GEPA resumes from `out/<model>/run`, and student calls come from the disk cache.
+  - Hang watchdog: a stage with 30 min of no output is killed (whole process tree) and restarted.
+  - Ollama watchdog: checks every minute. After 2 failed checks it kills every `ollama.exe` and restarts `ollama serve`. Settings: flash attention, q8_0 KV cache, context 32768, 1 loaded model, 1 parallel request, keep-alive 2h.
+  - Keeps the PC from idle sleep; logs free RAM and VRAM.
+  - Gives up on a stage after 8 failures in a row without progress (recorded in `given_up.json`, and the queue moves on).
+  - Status: `out/supervisor/{status.json, supervisor.log, logs/<stage>.log}`. `out/progress.html` is rewritten every 2 min.
+- `ollama_client.py` now retries transient errors (connection refused or reset, timeout, HTTP 5xx) with backoff for ~20 min. Timeouts: student 600 s, teacher 1800 s.
+- **Tests on the live run:**
+  - Killed Ollama during the baseline: the client retried, the supervisor restarted Ollama after 2 checks (~2 min), and the stage carried on.
+  - Killed the supervisor and its stage: the task relaunched it, and the stage resumed with cached calls free.
+  - A duplicate launch exits at once.
+- **Bugs found and fixed by those tests:**
+  - (1) At startup the supervisor's `taskkill` did not stop the old `nohup` Ollama, so its own server lost the port race while the old one kept answering health checks. Now every PID is killed, the port is checked free, and the supervisor confirms its own process is the one serving.
+  - (2) `tasklist` prints in the OEM codepage (0xff thousands separator), which crashed decoding under `-X utf8`. Now decoded as `oem`.
+  - Consequence: the first ~2 min of `baseline_seed2` (a few Qwen train articles) ran on the old server. Its settings were the same per §5s (flash attention, q8_0 KV), and num_ctx is set per request.
+- Machine: 31 GB RAM (~23 GB free), RTX 5080 16 GB, a desktop with sleep already off on AC. Windows Update active hours are 14:00–03:00 and the update pause expired on 2026-11-23, so the user should pause updates for the duration of the run.

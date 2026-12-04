@@ -1,0 +1,25 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_008_NPCM19260122_01_0008#6",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal relationship with the verb 'destroyed' in the effect span. The cause ('A big fire in the heart of Bangkok') directly leads to the effect ('destroyed about fifty houses').\",\n      \"quote\": \"A big fire in the heart of Bangkok destroyed about fifty houses, most of which were small ones.\",\n      \"cause\": \"A big fire in the heart of Bangkok\",\n      \"effect\": \"destroyed about fifty houses\"\n    },\n    {\n      \"reasoning\": \"Implied causal relationship through adjacency. The first sentence ('The steamship \\\"Angiolina\\\" has arrived at King George Dock, Hull, with a cargo of 10,165 tons of cotton seed from Alexandria') logically leads to the effect ('the largest cargo ever imported into Hull docks') in the second part of the sentence. The effect is self-contained and directly follows from the cause.\",\n      \"quote\": \"The steamship \\\"Angiolina\\\" has arrived at King George Dock, Hull, with a cargo of 10,165 tons of cotton seed from Alexandria, the largest cargo ever imported into Hull docks.\",\n      \"cause\": \"The steamship \\\"Angiolina\\\" has arrived at King George Dock, Hull, with a cargo of 10,165 tons of cotton seed from Alexandria\",\n      \"effect\": \"the largest cargo ever imported into Hull docks\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal relationship with the verb 'destroyed' in the effect span. The cause ('A big fire in the heart of Bangkok') directly leads to the effect ('destroyed about fifty houses').",
+   "quote": "A big fire in the heart of Bangkok destroyed about fifty houses, most of which were small ones.",
+   "cause": "A big fire in the heart of Bangkok",
+   "effect": "destroyed about fifty houses"
+  },
+  {
+   "reasoning": "Implied causal relationship through adjacency. The first sentence ('The steamship \"Angiolina\" has arrived at King George Dock, Hull, with a cargo of 10,165 tons of cotton seed from Alexandria') logically leads to the effect ('the largest cargo ever imported into Hull docks') in the second part of the sentence. The effect is self-contained and directly follows from the cause.",
+   "quote": "The steamship \"Angiolina\" has arrived at King George Dock, Hull, with a cargo of 10,165 tons of cotton seed from Alexandria, the largest cargo ever imported into Hull docks.",
+   "cause": "The steamship \"Angiolina\" has arrived at King George Dock, Hull, with a cargo of 10,165 tons of cotton seed from Alexandria",
+   "effect": "the largest cargo ever imported into Hull docks"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 6.17,
+ "prompt_tokens": 2039,
+ "eval_tokens": 311
+}

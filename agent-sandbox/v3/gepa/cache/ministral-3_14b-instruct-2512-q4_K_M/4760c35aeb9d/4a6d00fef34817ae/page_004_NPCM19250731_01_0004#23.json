@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250731_01_0004#23",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal link ('is causing') with clear cause and effect. The cause ('The glut in coal') and effect ('a crisis in German industry') are verbatim spans with no ambiguity.\",\n      \"quote\": \"The glut in coal is causing a crisis in German industry.\",\n      \"cause\": \"The glut in coal\",\n      \"effect\": \"a crisis in German industry\"\n    },\n    {\n      \"reasoning\": \"Implied causal link via 'must be sold at any price to save the industry from ruin'. The cause ('Ten million tons lying in the Ruhr') and effect ('save the industry from ruin') are inferred from the necessity of export to prevent ruin, with the causal verb ('must be sold') indicating a direct consequence. The entire clause is included to resolve the implied relationship.\",\n      \"quote\": \"Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.\",\n      \"cause\": \"Ten million tons lying in the Ruhr\",\n      \"effect\": \"save the industry from ruin\"\n    },\n    {\n      \"reasoning\": \"Implied causal link via 'This explains the refusal...'. The cause ('The coal situation is such that Ruhr owners are resorting to wholesale dismissals') and effect ('the refusal of the German delegates... to join the British miners in their strike') are connected by the explanatory phrase. The full antecedent ('The coal situation is such that...') is included to resolve the pronoun 'This'.\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals. This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.\",\n      \"cause\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals\",\n      \"effect\": \"the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link ('are resorting to wholesale dismissals') with clear cause ('The coal situation is such that...') and effect ('Ruhr owners are resorting to wholesale dismissals'). The cause is expanded to include the full context ('The coal situation is such that...') to ensure clarity, though the immediate trigger is the coal glut situation.\",\n      \"quote\": \"The coal situation is such that Ruhr owners are resorting to wholesale dismissals.\",\n      \"cause\": \"The coal situation\",\n      \"effect\": \"Ruhr owners are resorting to wholesale dismissals\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal link ('is causing') with clear cause and effect. The cause ('The glut in coal') and effect ('a crisis in German industry') are verbatim spans with no ambiguity.",
+   "quote": "The glut in coal is causing a crisis in German industry.",
+   "cause": "The glut in coal",
+   "effect": "a crisis in German industry"
+  },
+  {
+   "reasoning": "Implied causal link via 'must be sold at any price to save the industry from ruin'. The cause ('Ten million tons lying in the Ruhr') and effect ('save the industry from ruin') are inferred from the necessity of export to prevent ruin, with the causal verb ('must be sold') indicating a direct consequence. The entire clause is included to resolve the implied relationship.",
+   "quote": "Ten million tons lying in the Ruhr must be sold at any price to save the industry from ruin.",
+   "cause": "Ten million tons lying in the Ruhr",
+   "effect": "save the industry from ruin"
+  },
+  {
+   "reasoning": "Implied causal link via 'This explains the refusal...'. The cause ('The coal situation is such that Ruhr owners are resorting to wholesale dismissals') and effect ('the refusal of the German delegates... to join the British miners in their strike') are connected by the explanatory phrase. The full antecedent ('The coal situation is such that...') is included to resolve the pronoun 'This'.",
+   "quote": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals. This explains the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export.",
+   "cause": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals",
+   "effect": "the refusal of the German delegates to the International Miners' Federation in Paris to join the British miners in their strike or even to support the transporters who are preventing export"
+  },
+  {
+   "reasoning": "Explicit causal link ('are resorting to wholesale dismissals') with clear cause ('The coal situation is such that...') and effect ('Ruhr owners are resorting to wholesale dismissals'). The cause is expanded to include the full context ('The coal situation is such that...') to ensure clarity, though the immediate trigger is the coal glut situation.",
+   "quote": "The coal situation is such that Ruhr owners are resorting to wholesale dismissals.",
+   "cause": "The coal situation",
+   "effect": "Ruhr owners are resorting to wholesale dismissals"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 8.54,
+ "prompt_tokens": 2068,
+ "eval_tokens": 566
+}

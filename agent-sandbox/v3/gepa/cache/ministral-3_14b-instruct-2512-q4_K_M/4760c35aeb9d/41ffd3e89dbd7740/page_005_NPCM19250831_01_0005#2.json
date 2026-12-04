@@ -1,0 +1,19 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_005_NPCM19250831_01_0005#2",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal implication via adjacency and logical sequence. The deterioration of cane ('Thousands of tons of cane are deteriorating') is a direct consequence of the strike ('the strike of 18,000 railwaymen'). No causal verb is present, but the adjacency and implied relationship ('is having... effects on') establish a clear cause-effect link.\",\n      \"quote\": \"the strike of 18,000 railwaymen is having very bad effects on the sugar industry. Thousands of tons of cane are deteriorating.\",\n      \"cause\": \"the strike of 18,000 railwaymen\",\n      \"effect\": \"Thousands of tons of cane are deteriorating\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal implication via adjacency and logical sequence. The deterioration of cane ('Thousands of tons of cane are deteriorating') is a direct consequence of the strike ('the strike of 18,000 railwaymen'). No causal verb is present, but the adjacency and implied relationship ('is having... effects on') establish a clear cause-effect link.",
+   "quote": "the strike of 18,000 railwaymen is having very bad effects on the sugar industry. Thousands of tons of cane are deteriorating.",
+   "cause": "the strike of 18,000 railwaymen",
+   "effect": "Thousands of tons of cane are deteriorating"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 3.9,
+ "prompt_tokens": 1821,
+ "eval_tokens": 165
+}

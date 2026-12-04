@@ -1,0 +1,43 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_007_NPCM19250603_01_0007#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal implication via 'chiefly affects' (cause) and the subsequent list of affected entities (effect). The phrase 'chiefly affects' directly links the cause ('the strike') to the effect ('the Japanese cotton mills, tramway, electrical and other municipal employees').\",\n      \"quote\": \"The strike, which is generally only partial, chiefly affects the Japanese cotton mills, though some of the tramway, electrical and other municipal employees have one out.\",\n      \"cause\": \"The strike, which is generally only partial\",\n      \"effect\": \"the Japanese cotton mills, though some of the tramway, electrical and other municipal employees have one out\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'since' (cause) and the effect ('the police have released the 900 arrested'). The 'since' indicates a direct temporal and causal relationship between the police action and the prior arrest.\",\n      \"quote\": \"It was estimated this evening that 30,000 people are striking. The police have since released the 900 arrested.\",\n      \"cause\": \"It was estimated this evening that 30,000 people are striking\",\n      \"effect\": \"the police have since released the 900 arrested\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'are reported to-night' (effect) and the preceding context ('Many minor assaults'). The phrase 'chiefly against Japanese' modifies the effect, clarifying the target of the assaults. The cause is implied by the broader context of unrest (strike, student meetings, and police actions).\",\n      \"quote\": \"Many minor assaults, chiefly against Japanese, are reported to-night.\",\n      \"cause\": \"Many minor assaults\",\n      \"effect\": \"chiefly against Japanese, are reported to-night\"\n    },\n    {\n      \"reasoning\": \"Explicit causal implication via 'at which it is expected resolutions will be passed' (effect) and the preceding context ('Further meetings have been arranged for today'). The cause is the arrangement of meetings, and the effect is the expected resolutions. The resolutions are directly tied to the meetings as their purpose.\",\n      \"quote\": \"Further meetings have been arranged for today, at which it is expected resolutions will be passed demanding the restoration of foreign concessions, abolition of extraterritoriality and the Mixed Court at Shanghai, and also of foreign police stations at Shanghai, and the punishment of the police who shot the students\",\n      \"cause\": \"Further meetings have been arranged for today\",\n      \"effect\": \"it is expected resolutions will be passed demanding the restoration of foreign concessions, abolition of extraterritoriality and the Mixed Court at Shanghai, and also of foreign police stations at Shanghai, and the punishment of the police who shot the students\"\n    },\n    {\n      \"reasoning\": \"Explicit causal link via 'since the attack on Chang Shih-chao's residence during humiliation day' (cause) and the effect ('the authorities have forbidden formal public meetings for students'). The 'since' indicates a direct cause-and-effect relationship between the attack and the authorities' response.\",\n      \"quote\": \"The student meetings held yesterday were only informal as the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation day\",\n      \"cause\": \"the attack on Chang Shih-chao's residence during humiliation day\",\n      \"effect\": \"the authorities have forbidden formal public meetings for students\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal implication via 'chiefly affects' (cause) and the subsequent list of affected entities (effect). The phrase 'chiefly affects' directly links the cause ('the strike') to the effect ('the Japanese cotton mills, tramway, electrical and other municipal employees').",
+   "quote": "The strike, which is generally only partial, chiefly affects the Japanese cotton mills, though some of the tramway, electrical and other municipal employees have one out.",
+   "cause": "The strike, which is generally only partial",
+   "effect": "the Japanese cotton mills, though some of the tramway, electrical and other municipal employees have one out"
+  },
+  {
+   "reasoning": "Explicit causal link via 'since' (cause) and the effect ('the police have released the 900 arrested'). The 'since' indicates a direct temporal and causal relationship between the police action and the prior arrest.",
+   "quote": "It was estimated this evening that 30,000 people are striking. The police have since released the 900 arrested.",
+   "cause": "It was estimated this evening that 30,000 people are striking",
+   "effect": "the police have since released the 900 arrested"
+  },
+  {
+   "reasoning": "Explicit causal link via 'are reported to-night' (effect) and the preceding context ('Many minor assaults'). The phrase 'chiefly against Japanese' modifies the effect, clarifying the target of the assaults. The cause is implied by the broader context of unrest (strike, student meetings, and police actions).",
+   "quote": "Many minor assaults, chiefly against Japanese, are reported to-night.",
+   "cause": "Many minor assaults",
+   "effect": "chiefly against Japanese, are reported to-night"
+  },
+  {
+   "reasoning": "Explicit causal implication via 'at which it is expected resolutions will be passed' (effect) and the preceding context ('Further meetings have been arranged for today'). The cause is the arrangement of meetings, and the effect is the expected resolutions. The resolutions are directly tied to the meetings as their purpose.",
+   "quote": "Further meetings have been arranged for today, at which it is expected resolutions will be passed demanding the restoration of foreign concessions, abolition of extraterritoriality and the Mixed Court at Shanghai, and also of foreign police stations at Shanghai, and the punishment of the police who shot the students",
+   "cause": "Further meetings have been arranged for today",
+   "effect": "it is expected resolutions will be passed demanding the restoration of foreign concessions, abolition of extraterritoriality and the Mixed Court at Shanghai, and also of foreign police stations at Shanghai, and the punishment of the police who shot the students"
+  },
+  {
+   "reasoning": "Explicit causal link via 'since the attack on Chang Shih-chao's residence during humiliation day' (cause) and the effect ('the authorities have forbidden formal public meetings for students'). The 'since' indicates a direct cause-and-effect relationship between the attack and the authorities' response.",
+   "quote": "The student meetings held yesterday were only informal as the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation day",
+   "cause": "the attack on Chang Shih-chao's residence during humiliation day",
+   "effect": "the authorities have forbidden formal public meetings for students"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 10.4,
+ "prompt_tokens": 1418,
+ "eval_tokens": 742
+}

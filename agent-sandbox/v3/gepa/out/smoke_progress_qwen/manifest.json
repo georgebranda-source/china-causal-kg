@@ -1,0 +1,50 @@
+{
+ "model": "qwen3.5:9b-q8_0",
+ "digest": "a8ee95bc3592ebaa624014ca8b429d25e0ef5f45030dc35786da7ff7e9e1b60a",
+ "capabilities": [
+  "completion",
+  "vision",
+  "tools",
+  "thinking"
+ ],
+ "teacher": "same model",
+ "teacher_think": true,
+ "teacher_opts": {
+  "temperature": 0.7,
+  "num_ctx": 32768,
+  "num_predict": 16000
+ },
+ "student_opts": {
+  "temperature": 0.0,
+  "seed": 1,
+  "num_ctx": 32768,
+  "num_predict": 4000
+ },
+ "budget": 15,
+ "minibatch": 3,
+ "gepa_seed": 0,
+ "gepa_version": "0.1.4",
+ "train": [
+  "03_page_001_NPCM19250617_01_0001_a6.md",
+  "07_page_004_NPCM19250731_01_0004_a23.md",
+  "12_page_001_NPCM19251026_01_0001_a13.md"
+ ],
+ "val": [
+  "02_page_001_NPCM19250605_01_0001_a17.md",
+  "06_page_004_NPCM19250722_01_0004_a25.md",
+  "11_page_007_NPCM19250929_01_0007_a14.md"
+ ],
+ "seed_prompt_hash": "e99bdc3e7f531290",
+ "started": [
+  "2026-12-03 19:44:48"
+ ],
+ "finished": "2026-12-03 19:48:01",
+ "last_session_secs": 194,
+ "total_metric_calls": 18,
+ "n_candidates": 2,
+ "seed_val_score": 0.6666666666666666,
+ "best_idx": 0,
+ "best_val_score": 0.6666666666666666,
+ "best_prompt_words": 284,
+ "best_prompt_leaks": 0
+}

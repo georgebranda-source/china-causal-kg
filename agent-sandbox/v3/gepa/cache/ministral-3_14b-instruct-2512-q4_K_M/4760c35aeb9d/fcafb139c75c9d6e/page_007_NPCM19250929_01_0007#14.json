@@ -1,0 +1,19 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_007_NPCM19250929_01_0007#14",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text explicitly states that the strike ended ('the strike has ended') immediately after mentioning the mills had to open ('British Cotton mills have to open'). The temporal sequence and lack of intervening clauses imply causation: the mills opening directly resulted in the strike ending. No causal verbs are present, but the adjacency and explicit effect ('the strike has ended') satisfy the criteria.\",\n      \"quote\": \"British Cotton mills have to open, ed, and the strike has ended.\",\n      \"cause\": \"British Cotton mills have to open\",\n      \"effect\": \"the strike has ended\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text explicitly states that the strike ended ('the strike has ended') immediately after mentioning the mills had to open ('British Cotton mills have to open'). The temporal sequence and lack of intervening clauses imply causation: the mills opening directly resulted in the strike ending. No causal verbs are present, but the adjacency and explicit effect ('the strike has ended') satisfy the criteria.",
+   "quote": "British Cotton mills have to open, ed, and the strike has ended.",
+   "cause": "British Cotton mills have to open",
+   "effect": "the strike has ended"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 3.6,
+ "prompt_tokens": 1508,
+ "eval_tokens": 138
+}

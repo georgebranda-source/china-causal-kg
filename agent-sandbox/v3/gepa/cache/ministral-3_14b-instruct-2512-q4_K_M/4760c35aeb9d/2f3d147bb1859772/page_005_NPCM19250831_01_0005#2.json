@@ -1,0 +1,19 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_005_NPCM19250831_01_0005#2",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The causal relationship is implied through adjacency. The second sentence ('Thousands of tons of cane are deteriorating') logically follows from the first ('the strike... is having very bad effects on the sugar industry'). The cause ('the strike of 18,000 railwaymen') is explicitly stated in the first sentence, and the effect ('Thousands of tons of cane are deteriorating') is stated in the second. No pronouns or causal verbs are present, but the adjacency is unambiguous.\",\n      \"quote\": \"Apart from serious inconvenience throughout the State, the strike of 18,000 railwaymen is having very bad effects on the sugar industry. Thousands of tons of cane are deteriorating.\",\n      \"cause\": \"the strike of 18,000 railwaymen\",\n      \"effect\": \"Thousands of tons of cane are deteriorating\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The causal relationship is implied through adjacency. The second sentence ('Thousands of tons of cane are deteriorating') logically follows from the first ('the strike... is having very bad effects on the sugar industry'). The cause ('the strike of 18,000 railwaymen') is explicitly stated in the first sentence, and the effect ('Thousands of tons of cane are deteriorating') is stated in the second. No pronouns or causal verbs are present, but the adjacency is unambiguous.",
+   "quote": "Apart from serious inconvenience throughout the State, the strike of 18,000 railwaymen is having very bad effects on the sugar industry. Thousands of tons of cane are deteriorating.",
+   "cause": "the strike of 18,000 railwaymen",
+   "effect": "Thousands of tons of cane are deteriorating"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 4.32,
+ "prompt_tokens": 1642,
+ "eval_tokens": 202
+}

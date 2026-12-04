@@ -1,0 +1,31 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_001_NPCM19250815_01_0001#16",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"The text states that the police's demand for guarantees from students (cause) led to the students being held (effect). The causal link is explicit: the police's condition ('obtain guarantee') directly results in the students' detention ('are being held').\",\n      \"quote\": \"The Chinese police have decided to release all the workers arrested recently provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances. All the students have not yet been released, the police demanding that those who have gone out of town return to their homes. Those having homes here are being held until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend.\",\n      \"cause\": \"the police demanding that those who have gone out of town return to their homes. Those having homes here are being held until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend.\",\n      \"effect\": \"All the students have not yet been released\"\n    },\n    {\n      \"reasoning\": \"The text implies that the students' agreement to resign from the Students' Union (cause) is a condition for their release (effect). The causal link is implied by the phrase 'must agree to resign,' which directly ties the students' action to their detention status.\",\n      \"quote\": \"Those having homes here are being held until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend. Also they must agree to resign from the Students' Union.\",\n      \"cause\": \"they must agree to resign from the Students' Union\",\n      \"effect\": \"Those having homes here are being held\"\n    },\n    {\n      \"reasoning\": \"The text states that the students' compliance with the police demands (cause) results in their release (effect). The causal link is implied by the conditional structure: the police's release of workers is contingent on their obtaining guarantees, and the students' detention is contingent on their obtaining guarantees. The effect ('quiet situation') is a direct result of these actions.\",\n      \"quote\": \"The Chinese police have decided to release all the workers arrested recently provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances. The situation is now very quiet.\",\n      \"cause\": \"the Chinese police have decided to release all the workers arrested recently provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances\",\n      \"effect\": \"The situation is now very quiet\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "The text states that the police's demand for guarantees from students (cause) led to the students being held (effect). The causal link is explicit: the police's condition ('obtain guarantee') directly results in the students' detention ('are being held').",
+   "quote": "The Chinese police have decided to release all the workers arrested recently provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances. All the students have not yet been released, the police demanding that those who have gone out of town return to their homes. Those having homes here are being held until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend.",
+   "cause": "the police demanding that those who have gone out of town return to their homes. Those having homes here are being held until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend.",
+   "effect": "All the students have not yet been released"
+  },
+  {
+   "reasoning": "The text implies that the students' agreement to resign from the Students' Union (cause) is a condition for their release (effect). The causal link is implied by the phrase 'must agree to resign,' which directly ties the students' action to their detention status.",
+   "quote": "Those having homes here are being held until they obtain guarantee that they will not again interfere with the workers and will remain in their homes until the schools recommend. Also they must agree to resign from the Students' Union.",
+   "cause": "they must agree to resign from the Students' Union",
+   "effect": "Those having homes here are being held"
+  },
+  {
+   "reasoning": "The text states that the students' compliance with the police demands (cause) results in their release (effect). The causal link is implied by the conditional structure: the police's release of workers is contingent on their obtaining guarantees, and the students' detention is contingent on their obtaining guarantees. The effect ('quiet situation') is a direct result of these actions.",
+   "quote": "The Chinese police have decided to release all the workers arrested recently provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances. The situation is now very quiet.",
+   "cause": "the Chinese police have decided to release all the workers arrested recently provided they obtain shop guarantees to return to work and do not have anything to do with further strikes and disturbances",
+   "effect": "The situation is now very quiet"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 8.12,
+ "prompt_tokens": 795,
+ "eval_tokens": 552
+}

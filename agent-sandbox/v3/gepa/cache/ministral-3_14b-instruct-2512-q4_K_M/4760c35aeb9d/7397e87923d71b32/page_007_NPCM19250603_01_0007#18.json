@@ -1,0 +1,31 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_007_NPCM19250603_01_0007#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"Explicit causal implication via 'chiefly affects' (causal indicator) linking the strike (cause) to the Japanese cotton mills (effect). OCR error 'ally partial' preserved as it does not obscure the causal relationship to 'Japanese cotton mills'.\",\n      \"quote\": \"The strike, which is generally only partial, chiefly affects the ally partial, chiefly affects the Japanese cotton mills\",\n      \"cause\": \"The strike\",\n      \"effect\": \"the Japanese cotton mills\"\n    },\n    {\n      \"reasoning\": \"Explicit causal implication via 'since' (causal indicator) linking the police action (cause) to the release of the arrested (effect). Spans are verbatim and self-contained.\",\n      \"quote\": \"The police have since released the 900 arrested.\",\n      \"cause\": \"The police have since\",\n      \"effect\": \"released the 900 arrested\"\n    },\n    {\n      \"reasoning\": \"Implied causal link via adjacent sentences: the attack on Chang Shih-chao's residence (cause) led to the authorities forbidding formal public meetings (effect). Pronoun 'the attack' resolved to antecedent 'the attack on Chang Shih-chao's residence'.\",\n      \"quote\": \"The student meetings held yesterday were only informal as the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation, day\",\n      \"cause\": \"the attack on Chang Shih-chao's residence\",\n      \"effect\": \"the authorities have forbidden formal public meetings for students\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "Explicit causal implication via 'chiefly affects' (causal indicator) linking the strike (cause) to the Japanese cotton mills (effect). OCR error 'ally partial' preserved as it does not obscure the causal relationship to 'Japanese cotton mills'.",
+   "quote": "The strike, which is generally only partial, chiefly affects the ally partial, chiefly affects the Japanese cotton mills",
+   "cause": "The strike",
+   "effect": "the Japanese cotton mills"
+  },
+  {
+   "reasoning": "Explicit causal implication via 'since' (causal indicator) linking the police action (cause) to the release of the arrested (effect). Spans are verbatim and self-contained.",
+   "quote": "The police have since released the 900 arrested.",
+   "cause": "The police have since",
+   "effect": "released the 900 arrested"
+  },
+  {
+   "reasoning": "Implied causal link via adjacent sentences: the attack on Chang Shih-chao's residence (cause) led to the authorities forbidding formal public meetings (effect). Pronoun 'the attack' resolved to antecedent 'the attack on Chang Shih-chao's residence'.",
+   "quote": "The student meetings held yesterday were only informal as the authorities have forbidden formal public meetings for students since the attack on Chang Shih-chao's residence during humiliation, day",
+   "cause": "the attack on Chang Shih-chao's residence",
+   "effect": "the authorities have forbidden formal public meetings for students"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 6.42,
+ "prompt_tokens": 1745,
+ "eval_tokens": 348
+}
