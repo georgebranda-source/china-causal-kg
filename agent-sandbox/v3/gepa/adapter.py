@@ -32,7 +32,7 @@ class ExtractionAdapter:
         outputs, scores, trajs = [], [], []
         for a in batch:
             rec = extract(self.model, candidate["system_prompt"], a)
-            s = score_article(a["text"], a["claims"], rec["claims"])
+            s = score_article(a["text"], a["claims"], rec["claims"], a["no_claim_reasoning"])
             if self.on_eval:
                 self.on_eval(candidate["system_prompt"], a, rec, s)
             outputs.append(rec["content"])

@@ -71,7 +71,7 @@ def main():
             print(f"== {model} ({info['digest'][:12]}) × prompt {pname} ({prompt_hash(prompt)})", flush=True)
             for a in articles:
                 rec = extract(model, prompt, a)
-                s = score_article(a["text"], a["claims"], rec["claims"])
+                s = score_article(a["text"], a["claims"], rec["claims"], a["no_claim_reasoning"])
                 pred = [c for c in rec["claims"] if not is_empty(c)]
                 outside = sum(1 for c in pred if ws(c.get("cause")) not in ws(c.get("quote"))
                               or ws(c.get("effect")) not in ws(c.get("quote")))
