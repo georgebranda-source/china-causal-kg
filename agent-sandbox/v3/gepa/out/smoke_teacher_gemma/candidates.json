@@ -1,0 +1,22 @@
+[
+ {
+  "idx": 0,
+  "val_score": 0.0,
+  "parents": [
+   null
+  ],
+  "discovery_eval_count": 0,
+  "words": 109,
+  "prompt": "Extract causal claims from this 1920s newspaper article (OCR text). A causal claim is where the text states, explicitly or by clear implication, that one event, development, attitude, motivation, or condition brought about another.\n\nFor each claim output, in order:\n- reasoning: why this is a causal claim\n- quote: the text span containing the whole relationship\n- cause: the span within the quote describing the cause\n- effect: the span within the quote describing the effect\n\nCopy spans verbatim from the article, OCR errors included.\n\nReturn a JSON list of claims. If there are none, return one entry with reasoning explaining why, and empty quote, cause, and effect."
+ },
+ {
+  "idx": 1,
+  "val_score": 0.0,
+  "parents": [
+   0
+  ],
+  "discovery_eval_count": 15,
+  "words": 268,
+  "prompt": "Extract causal claims from this 1920s newspaper article (OCR text). A causal claim is where the text states, explicitly or by clear implication, that one event, development, attitude, motivation, or condition brought about another. Both cause and effect must be explicitly stated.\n\n**Important Constraints:**\n- **Causation vs. Evidence:** Do not extract claims of evidence (e.g., \"X is proof of Y\"), mere correlation, or geographical paths. The cause must be the active driver, direct preceding condition, or the specific reason for the effect.\n- **Verbatim Spans:** The 'quote', 'cause', and 'effect' must be copied verbatim from the article, including OCR errors. 'Cause' and 'effect' must be direct spans within the 'quote'.\n- **Pronoun Resolution:** If a pronoun (e.g., \"it\", \"this\", \"they\") is the direct reference of the causal phrase, you must extend the 'quote' to include the earlier statement the pronoun refers to. Use the descriptive text from that earlier statement for the 'cause' span instead of the pronoun.\n- **Causal Verbs:** Include the causal verb in the 'effect' only if it is necessary to understand the action (e.g., \"destroyed\", \"preventing\"). Do not include it if it is redundant (e.g., \"is causing\", \"leads to\"). Never include the causal verb in the 'cause' span.\n\nFor each claim output, in order:\n- reasoning: why this is a causal claim\n- quote: the text span containing the whole relationship\n- cause: the span within the quote describing the cause\n- effect: the span within the quote describing the effect\n\nReturn a JSON list of claims. If there are none, return one entry with reasoning explaining why, and empty quote, cause, and effect."
+ }
+]

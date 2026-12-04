@@ -1053,3 +1053,32 @@ Limits: claims come only from pages selected by strike score, so shares measure 
 - The DSPy teacher prompt is itself wrapped by the DSPy adapter (`[[ ## field ## ]]` inputs, JSON output).
 - Harness bug, fixed: the teacher was first sent `seed: 1`, so all 4 of its proposals were identical and rejected. That first run is kept as `smoke/out/standalone_seeded_teacher/`.
 - **Leakage seen:** with the default teacher prompt ("include all niche and domain specific factual information"), the standalone run's best prompt copied two gold answers from the training article verbatim as few-shot examples. The DSPy prompt quoted phrases from that article ("This explains", "to save"). The real runs need a custom teacher prompt (general rules, no article text) and the 8-gram leak check.
+- **Decision (user, 2026-12-03): each model is its own teacher.** In the real runs, the reflection LM is the same local Ollama model as the student (Qwen→Qwen, Gemma→Gemma, Ministral→Ministral). No Anthropic or other API model is used, and `anthropic` is not needed. This replaces the plan's earlier default of a fixed Claude teacher. Model differences now mix student and teacher ability; the 3×3 cross-table partly separates them. `GEPA_PLAN.md` §5, §6 and §8 are updated to match.
+
+## 5t. v3 GEPA: code, self-teacher smoke tests, seed baseline (2026-12-03)
+
+- **Models pulled** (tags checked on ollama.com):
+  - `gemma4:12b-it-qat` (`38044be4f923`, 7.2 GB). Plain `gemma4:12b` is a different, non-QAT build.
+  - `ministral-3:14b-instruct-2512-q4_K_M` (`4760c35aeb9d`, 9.1 GB). No Q6_K is published, and Q8_0 (15 GB) is too big for 16 GB with a KV cache.
+  - Ministral 3 has **no thinking mode**, so its self-teacher runs without thinking. Qwen and Gemma think.
+- **Code** in `v3/gepa/`: `ollama_client.py`, `adapter.py`, `run_gepa.py`, `evaluate.py`, `leak_check.py`, and `test_metric.py` (18 tests pass). The file list is in `GEPA_PLAN.md` §7.
+  - Student calls are cached on disk under `gepa/cache/`, keyed on model digest, prompt and settings hash, and article.
+  - `num_ctx` is now 32768 for every call, student and teacher. Mixing context sizes would make Ollama reload the model at each student/teacher switch.
+  - gepa 0.1.4 accepts the custom `teacher_prompt.txt` (`<curr_param>` / `<side_info>`). Resuming from `run_dir` works.
+- **Bug fixed:** gepa writes `run_log.txt` in the locale encoding (cp1252), so the Ministral smoke run crashed on a `→` in a proposed prompt. `run_gepa.py` now re-launches itself with `-X utf8`.
+- **Self-teacher smoke runs** (3 train / 3 val, budget 15, `out/smoke_teacher_<model>/`): all three ran end to end, and none of the proposals copied article text (leak check 0).
+  - Qwen: ~50 s per teacher call, ~4k output tokens.
+  - Gemma: 23–46 s per call.
+  - Ministral: 10–15 s per call, with longer prompts (430 words after one accepted step).
+- **Seed-prompt baseline** (`out/eval/baseline/summary.md`; temperature 0, no parse failures, no truncation):
+
+  | model | train art. score | val | test | test soft P / R | test verbatim fail | claims pred/gold (test) | empty output on claim articles (all 30) |
+  | :-- | --: | --: | --: | :-- | --: | :-- | --: |
+  | Qwen3.5 9B | 0.07 | 0.47 | 0.31 | 0.25 / 0.21 | 38% | 24 / 29 | 9 |
+  | Gemma 4 12B QAT | 0.37 | 0.34 | 0.38 | 0.35 / 0.40 | 6% | 33 / 29 | 0 |
+  | Ministral 3 14B | 0.16 | 0.20 | 0.19 | 0.12 / 0.23 | 42% | 55 / 29 | 0 |
+
+  - Qwen's val score is inflated: it returns nothing, and val has 2 no-claim articles, which score 1.0 each.
+  - Ministral over-extracts, with about 2× the gold count.
+  - The verbatim failures are real span edits, not metric artefacts: bracketed insertions ("[were] prosperous"), notes like "(implied by …)", "..." gaps, and case changes. Qwen 26 failing spans, Ministral 81, Gemma 6.
+  - Seconds per uncached article: 3–10 for every model.

@@ -1,4 +1,4 @@
-# v3 GEPA prompt optimisation: plan (2026-12-03, not started)
+# v3 GEPA prompt optimisation: plan (2026-12-03; code written and smoke-tested, baseline run, GEPA runs not started)
 
 Goal: optimise `v3/seed_prompt.txt` with GEPA separately for the top 3 models of `v3/model_shortlist_rtx5070.md`,
 scoring against the hand gold in `v3/gold/articles/`, and compare seed vs. optimised prompts on the held-out test split.
@@ -13,27 +13,34 @@ scoring against the hand gold in `v3/gold/articles/`, and compare seed vs. optim
   | split | articles | gold claims | no-claim articles |
   | :-- | --: | --: | --: |
   | train | 10 | 17 | 2 |
-  | val | 10 | 21 | 2 |
+  | val | 10 | 22 | 2 |
   | test | 10 | 29 | 1 |
 
 - The gold also has `hk_canton` / `place_evidence`, and there is a 150-claim `place_only.md` sample. The seed prompt
   and this plan cover **extraction only**; place classification is out of scope for this run.
-- Installed: Ollama 0.40.9 with `qwen3.5:9b-q8_0`. Not installed: `dspy`, `gepa`. The Ollama tray app still fails
-  to start ("Unable to init instance"), so runs use headless `ollama serve`.
+- Installed: Ollama 0.40.9 with all three models (§2); `gepa` 0.1.4, `dspy` 3.5.0 (smoke comparison only) and `scipy`
+  in `agent-sandbox/.venv-kg`. The Ollama tray app still fails to start ("Unable to init instance"), so runs use
+  headless `ollama serve`.
 
 ## 1. Task definition
 
 Input: headline + article text. Output (Ollama JSON-schema-enforced, `think: false`, temperature 0, seed 1,
-`num_ctx` 12288): `{"claims": [{"reasoning", "quote", "cause", "effect"}, ...]}`, field order as in the seed prompt.
+`num_ctx` 32768, `num_predict` 4000): `{"claims": [{"reasoning", "quote", "cause", "effect"}, ...]}`, field order as in the seed prompt.
 A single claim with empty quote/cause/effect means "no claims" and is dropped before scoring.
+
+`num_ctx` is 32768 for student and teacher calls alike (changed from 12288 on 2026-12-03): the teacher needs the room
+(3 articles + feedback + thinking), and a different `num_ctx` per call makes Ollama reload the model on every switch.
 
 ## 2. Models (top 3 of the shortlist)
 
-| # | Model | Ollama tag (verify at pull) | Quant on 16 GB | Notes |
-| :-- | :-- | :-- | :-- | :-- |
-| 1 | Gemma 4 12B IT | `gemma4:12b` (QAT) | QAT Q4_0 (~8 GB) | QAT is the reason it is ranked 1; keep it rather than a PTQ Q8 |
-| 2 | Qwen3.5 9B | `qwen3.5:9b-q8_0` | Q8_0 (installed) | same weights as v1/v2, gives continuity |
-| 3 | Ministral 3 14B Instruct 2512 | `ministral-3:14b` | Q6_K (~11.5 GB) if available, else Q4_K_M | text-only, no vision projector |
+| # | Model | Ollama tag (pulled 2026-12-03) | Digest | Quant / size | Teacher thinking | Notes |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| 1 | Gemma 4 12B IT | `gemma4:12b-it-qat` | `38044be4f923` | QAT, 7.2 GB | yes | plain `gemma4:12b` (`312246b09fab`) is a different, non-QAT build |
+| 2 | Qwen3.5 9B | `qwen3.5:9b-q8_0` | `a8ee95bc3592` | Q8_0, 10 GB | yes | same weights as v1/v2, gives continuity |
+| 3 | Ministral 3 14B Instruct 2512 | `ministral-3:14b-instruct-2512-q4_K_M` | `4760c35aeb9d` | Q4_K_M, 9.1 GB | **no** (model has no thinking mode) | no Q6_K is published; Q8_0 is 15 GB, too big with a KV cache. The Ollama build includes the vision projector |
+
+Aliases `gemma`, `qwen`, `ministral` map to these tags in `gepa/ollama_client.py`. Ministral's teacher runs without
+thinking, since the model has none; that is part of what "its own teacher" means for it.
 
 Models run one at a time (no concurrent GPU jobs, not alongside PaddleOCR-VL). Record each model's digest in the run manifest.
 
@@ -95,18 +102,26 @@ DSPy would add its own signature/adapter formatting on top of the prompt being o
   to GEPA** and is scored once at the end.
 - Budget: `max_metric_calls` ≈ 500 per model (≈ 25–35 full-val equivalents). At ~5–10 s per article on the 5080 that is
   ~45–90 min per model; check the per-article time in the baseline step and adjust.
-- **Teacher held constant across all 3 students** so differences are attributable to the student model.
-  Default: a Claude model via the API (e.g. `claude-opus-5-5`), temperature default; ~30–60 reflection calls per run.
-  The reflection prompt adds one instruction: state general span rules, and never copy text from the training articles
-  into the prompt.
+- **Each model is its own teacher.** The reflection LM is the same local Ollama model as the student, with the same
+  weights and digest: Qwen teaches Qwen, Gemma teaches Gemma, Ministral teaches Ministral. No external or API model
+  (no Anthropic/Claude) is used anywhere in the run. Each run is therefore a self-improvement loop for one model,
+  and a result belongs to the model as both student and teacher.
+  - Teacher call settings: thinking on where the model supports it, temperature 0.7, **no fixed seed** (a seeded
+    teacher repeats the same proposal; see the smoke test in `agent_notes.md` §5s), `num_predict` 16000.
+  - Student call settings stay as in §1 (thinking off, temperature 0, seed 1).
+  - ~30–60 reflection calls per run, on the same GPU, run one after another with the student calls.
+- Reflection prompt: `v3/teacher_prompt.txt` (GEPA's `<curr_param>` / `<side_info>` placeholders), shared by all
+  three models. It gives the task definition, says to state general span rules, and says never to copy text from the
+  articles into the prompt.
 - Leak check after each run: flag any 8-gram shared between the optimised prompt and train/val/test article text.
 
 ## 6. Run order
 
-1. Install `gepa` (+ `scipy`, `anthropic` if Claude is the teacher) into `.venv-kg`; pull the two missing models.
+1. Install `gepa` + `scipy` into `.venv-kg` (no `anthropic`: every teacher is local); pull the two missing models.
 2. Write `metric.py` + tests; pass the gold-vs-gold check.
 3. **Baseline**: seed prompt × 3 models × all 30 articles (train/val/test scored separately). Confirms JSON
    reliability, timing, and gives the starting scores. Stop and review with the user here.
+   **Done 2026-12-03**: `gepa/out/eval/baseline/summary.md`; numbers in `agent_notes.md` §5t.
 4. GEPA per model (Qwen first, since it's installed and has v1/v2 history), one model at a time, resumable via
    `run_dir`.
 5. Final: each model's best prompt on test; also a 3×3 cross-table (prompt optimised for model A run on model B) on
@@ -115,16 +130,34 @@ DSPy would add its own signature/adapter formatting on top of the prompt being o
 
 ## 7. Files (all under `agent-sandbox/v3/gepa/`)
 
-`gold.py` (parse the gold sheets), `metric.py`, `test_metric.py`, `ollama_client.py` (schema call + cache),
-`adapter.py`, `run_gepa.py --model ... --budget ...`, `evaluate.py --prompt ... --split ...`,
-`out/<model>/` (GEPA run dir, best prompt, scores, manifest).
+All written 2026-12-03:
+
+- `gold.py`: parses the gold sheets.
+- `metric.py`: the §3 metric and §4 feedback.
+- `test_metric.py`: 18 unittest cases; run with `python -m unittest test_metric`.
+- `ollama_client.py`: model aliases, call settings, the schema call with a disk cache in `cache/`, and the self-teacher.
+- `adapter.py`: the GEPA adapter.
+- `leak_check.py`: the 8-gram leak check.
+- `run_gepa.py --model qwen [--budget 500 --minibatch 3]`: writes `out/<model>/` (`run/`, `best_prompt.txt`,
+  `candidates.json`, `evals.jsonl`, `teacher_calls.jsonl`, `leaks.json`, `manifest.json`). Re-running the same command
+  resumes the run.
+- `evaluate.py --name ... --prompts seed,qwen,... --models ... --splits ...`: writes `out/eval/<name>/` (`rows.jsonl`,
+  `summary.json`, `summary.md`).
+- `smoke/`: the earlier framework comparison, kept for reference.
 
 ## 8. Risks
 
 - **Tiny data**: 17 train / 21 val claims. Val scores will be noisy (one claim ≈ 5 pts of recall) and GEPA can
   overfit the val Pareto set; the test split is the only honest number, and differences of a few points between
   models should not be read as real.
-- Prompt growth: evolved prompts can reach thousands of tokens; watch that `num_ctx` 12288 still covers
-  prompt + 1,000-word article + output.
+- Prompt growth: evolved prompts can reach thousands of tokens; watch that `num_ctx` 32768 still covers
+  prompt + 1,000-word article + output (it easily should).
+- **Self-teaching** confounds two things: a weaker model is also a weaker reflector, so differences between models
+  mix student ability with teacher ability. The 3×3 cross-table (§6 step 5) partly separates them (a prompt written by
+  model A, run on model B).
+- Teacher context: a reflection call holds 3 articles, their outputs and feedback, plus thinking. `num_ctx` is therefore
+  32768 (§1), and every teacher call's prompt and output token counts go to `teacher_calls.jsonl`. In the Qwen smoke test
+  with the custom teacher prompt, a call took ~2.5k prompt and ~4–4.5k output tokens (thinking included) and ~50 s, so
+  teacher calls add ~25–50 min per run.
 - Ollama structured output differs slightly by model family; a model that can't hold the schema at temperature 0
   is dropped and replaced by shortlist #4 (Granite 4.2 8B).

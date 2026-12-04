@@ -1,0 +1,31 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_004_NPCM19250722_01_0004#25",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"This claim implies that the strike caused a need for Scout Service, which in turn led to the Scouts being sent out to assist organizations, firms, or persons during that time.\",\n      \"quote\": \"This naturally applies to service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters, and not to the services of those boys; who though perhaps Scouts secured employment independently of the Organisation.\",\n      \"cause\": \"the strike\",\n      \"effect\": \"service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters\"\n    },\n    {\n      \"reasoning\": \"This claim explicitly states that the contributions (cause) will ensure that the right people (effect) benefit from the Scout Service rendered during the strike.\",\n      \"quote\": \"when the Association will see that the right people benefit.\",\n      \"cause\": \"contributions ... sent ... to the Hon. Treasurer ... or to me\",\n      \"effect\": \"the right people benefit\"\n    },\n    {\n      \"reasoning\": \"This claim implies that the Scouts' independent employment (cause) is a result of their status as Scouts, but not through the organization's efforts.\",\n      \"quote\": \"who though perhaps Scouts secured employment independently of the Organisation.\",\n      \"cause\": \"perhaps Scouts\",\n      \"effect\": \"secured employment independently of the Organisation\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "This claim implies that the strike caused a need for Scout Service, which in turn led to the Scouts being sent out to assist organizations, firms, or persons during that time.",
+   "quote": "This naturally applies to service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters, and not to the services of those boys; who though perhaps Scouts secured employment independently of the Organisation.",
+   "cause": "the strike",
+   "effect": "service given by Scouts working as such and sent out in applications made to me or to their respective Scoutmasters"
+  },
+  {
+   "reasoning": "This claim explicitly states that the contributions (cause) will ensure that the right people (effect) benefit from the Scout Service rendered during the strike.",
+   "quote": "when the Association will see that the right people benefit.",
+   "cause": "contributions ... sent ... to the Hon. Treasurer ... or to me",
+   "effect": "the right people benefit"
+  },
+  {
+   "reasoning": "This claim implies that the Scouts' independent employment (cause) is a result of their status as Scouts, but not through the organization's efforts.",
+   "quote": "who though perhaps Scouts secured employment independently of the Organisation.",
+   "cause": "perhaps Scouts",
+   "effect": "secured employment independently of the Organisation"
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 5.45,
+ "prompt_tokens": 347,
+ "eval_tokens": 306
+}

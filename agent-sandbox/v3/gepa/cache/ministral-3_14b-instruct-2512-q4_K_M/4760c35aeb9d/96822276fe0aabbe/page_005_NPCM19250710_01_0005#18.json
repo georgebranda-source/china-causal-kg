@@ -1,0 +1,37 @@
+{
+ "model": "ministral-3:14b-instruct-2512-q4_K_M",
+ "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+ "article_id": "page_005_NPCM19250710_01_0005#18",
+ "content": "{\n  \"claims\": [\n    {\n      \"reasoning\": \"This claim establishes a causal relationship where the 'existing strike conditions' led to the cargo being discharged at alternative ports (Sandakan and/or Manila) instead of its intended destination (Hongkong).\",\n      \"quote\": \"owing to the existing strike conditions cargo for Hongkong by the s.s. \\\"St. Albans\\\" has been discharged at Sandakan and/or Manila\",\n      \"cause\": \"owing to the existing strike conditions\",\n      \"effect\": \"cargo for Hongkong by the s.s. \\\"St. Albans\\\" has been discharged at Sandakan and/or Manila\"\n    },\n    {\n      \"reasoning\": \"This claim implies that the cargo landed at Sandakan was transhipped due to the prior discharge at Sandakan (itself caused by the strike conditions).\",\n      \"quote\": \"The cargo landed at Sandakan has been transhipped per s.s. \\\"Hinsang\\\"\",\n      \"cause\": \"The cargo landed at Sandakan\",\n      \"effect\": \"has been transhipped per s.s. \\\"Hinsang\\\"\"\n    },\n    {\n      \"reasoning\": \"This claim suggests that the delay or diversion of the cargo to Manila led to the need for it to be forwarded 'per first opportunity' rather than on the original vessel.\",\n      \"quote\": \"the following cargo landed at Manila, viz. ... will be forwarded to destination per first opportunity\",\n      \"cause\": \"the following cargo landed at Manila\",\n      \"effect\": \"will be forwarded to destination per first opportunity\"\n    },\n    {\n      \"reasoning\": \"This claim implies that the Steamship Company's actions (discharging cargo at alternative ports) resulted in no insurance being effected for that cargo.\",\n      \"quote\": \"No Insurance whatsoever has been effected by the Steamship Company.\",\n      \"cause\": \"the Steamship Company's actions (implied by context: discharging cargo at Sandakan/Manila)\",\n      \"effect\": \"No Insurance whatsoever has been effected by the Steamship Company.\"\n    }\n  ]\n}",
+ "claims": [
+  {
+   "reasoning": "This claim establishes a causal relationship where the 'existing strike conditions' led to the cargo being discharged at alternative ports (Sandakan and/or Manila) instead of its intended destination (Hongkong).",
+   "quote": "owing to the existing strike conditions cargo for Hongkong by the s.s. \"St. Albans\" has been discharged at Sandakan and/or Manila",
+   "cause": "owing to the existing strike conditions",
+   "effect": "cargo for Hongkong by the s.s. \"St. Albans\" has been discharged at Sandakan and/or Manila"
+  },
+  {
+   "reasoning": "This claim implies that the cargo landed at Sandakan was transhipped due to the prior discharge at Sandakan (itself caused by the strike conditions).",
+   "quote": "The cargo landed at Sandakan has been transhipped per s.s. \"Hinsang\"",
+   "cause": "The cargo landed at Sandakan",
+   "effect": "has been transhipped per s.s. \"Hinsang\""
+  },
+  {
+   "reasoning": "This claim suggests that the delay or diversion of the cargo to Manila led to the need for it to be forwarded 'per first opportunity' rather than on the original vessel.",
+   "quote": "the following cargo landed at Manila, viz. ... will be forwarded to destination per first opportunity",
+   "cause": "the following cargo landed at Manila",
+   "effect": "will be forwarded to destination per first opportunity"
+  },
+  {
+   "reasoning": "This claim implies that the Steamship Company's actions (discharging cargo at alternative ports) resulted in no insurance being effected for that cargo.",
+   "quote": "No Insurance whatsoever has been effected by the Steamship Company.",
+   "cause": "the Steamship Company's actions (implied by context: discharging cargo at Sandakan/Manila)",
+   "effect": "No Insurance whatsoever has been effected by the Steamship Company."
+  }
+ ],
+ "parsed": true,
+ "done_reason": "stop",
+ "secs": 6.82,
+ "prompt_tokens": 352,
+ "eval_tokens": 431
+}

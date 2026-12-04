@@ -1,0 +1,103 @@
+  val 02: 0.00 (2 pred / 0 gold, cached)
+  val 06: 0.00 (3 pred / 0 gold, cached)
+  val 11: 0.00 (2 pred / 1 gold, cached)
+Iteration 0: Base program full valset score: 0.0 over 3 / 3 examples
+  train 10: 0.48 (3 pred / 1 gold, cached)
+  train 03: 0.23 (6 pred / 2 gold, cached)
+  train 07: 0.54 (6 pred / 3 gold, cached)
+Iteration 1: Selected program 0 score: 0.0
+  teacher: 10.26s, 4838 prompt tok, 672 out tok, stop
+Iteration 1: Proposed new text for system_prompt: Extract causal claims from this 1920s newspaper article (OCR text). A causal claim must **explicitly** state or **clearly imply** that one event, state, action, or condition (the **cause**) directly produces or influences another (the **effect**).
+
+For each claim output, in order:
+1. **reasoning**: Explain how the text explicitly or clearly implies causation between two distinct spans. Avoid attributing causation to pronouns without resolving their antecedents.
+2. **quote**: Copy the **full sentence or contiguous sentence fragment** containing both cause and effect.
+3. **cause**: Extract the **span describing the condition, event, or state** that brings about the effect. Never include causal verbs (e.g., "causing," "resulted") or phrases that merely describe timing. If the cause is a pronoun, expand to its resolved antecedent in the quote.
+4. **effect**: Extract the **span describing the outcome** the cause produces. Only include causal verbs if they are essential to the meaning (e.g., "destroyed," "preventing"). Never include verbs that merely state existence or status (e.g., "is causing," "led to").
+
+**Key Rules**:
+- **Causation must be explicit or clearly implied** in the text. Do not infer causation from proximity, context, or background knowledge. For example:
+  ✅ Valid: *"The drought in the Midwest forced farmers to sell cattle at a loss."*
+     → Cause: *"The drought in the Midwest"* | Effect: *"forced farmers to sell cattle at a loss."*
+  ❌ Invalid: *"Farmers sold cattle at a loss."* (No cause stated).
+- **Spans must be verbatim** and contiguous in the quote. Do not paraphrase or omit punctuation. If a pronoun’s antecedent lies outside the quote, **do not include it**—exclude the claim.
+- **Do not split clauses or sentences** for cause/effect unless the causal relationship bridges them directly. Prefer shorter, focused spans over distant or indirect connections.
+- **Avoid tautologies**: A cause/effect pair where one merely restates the other is invalid. For example:
+  ❌ *"The storm caused severe flooding"* → Cause: *"The storm"* | Effect: *"severe flooding"* (Same concept).
+- **Temporal or conditional statements** that do not clearly imply causation are invalid. For example:
+  ❌ *"If the economy improves, unemployment may fall."* (Hypothetical, not a stated claim).
+
+If no causal claims are present, return a single entry with:
+- **reasoning**: "No explicit or clearly implied causal claims found in the text."
+- **quote**, **cause**, and **effect**: Empty strings.
+
+**Examples of Valid Claims**:
+- *"The strike at the steelworks led to a 20% drop in production."*
+  → Cause: *"The strike at the steelworks"* | Effect: *"a 20% drop in production."*
+- *"Because of the new tariffs, imports from Europe fell sharply."*
+  → Cause: *"the new tariffs"* | Effect: *"imports from Europe fell sharply"*
+  train 10: 0.67 (2 pred / 1 gold, 5.16s)
+  train 03: 0.17 (4 pred / 2 gold, 8.68s)
+  train 07: 0.70 (4 pred / 3 gold, 7.3s)
+  val 02: 0.00 (2 pred / 0 gold, 5.05s)
+  val 06: 0.00 (1 pred / 0 gold, 4.3s)
+  val 11: 0.36 (1 pred / 1 gold, 3.59s)
+Iteration 1: Accepted candidate (subsample score 1.2504538852578069 -> 1.5360144057623049); running full eval.
+Iteration 1: Found a better program on the valset with score 0.12087912087912088.
+Iteration 1: Valset score for new program: 0.12087912087912088 (coverage 3 / 3)
+Iteration 1: Val aggregate for new program: 0.12087912087912088
+Iteration 1: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 0.3626373626373626}
+Iteration 1: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 0.3626373626373626}
+Iteration 1: Valset pareto front aggregate score: 0.12087912087912088
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0, 1}, 2: {1}}
+Iteration 1: Best valset aggregate score so far: 0.12087912087912088
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.12087912087912088
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+  train 03: 0.17 (4 pred / 2 gold, cached)
+  train 07: 0.70 (4 pred / 3 gold, cached)
+  train 10: 0.67 (2 pred / 1 gold, cached)
+Iteration 2: Selected program 1 score: 0.12087912087912088
+  teacher: 15.16s, 4475 prompt tok, 1035 out tok, stop
+Iteration 2: Proposed new text for system_prompt: Extract causal claims from this 1920s newspaper article (OCR text). A causal claim **must** explicitly state or **clearly imply** that one event, state, action, or condition (the **cause**) **directly** produces or influences another (the **effect**). Both cause and effect **must** be **contiguous spans** within the same sentence or contiguous sentence fragment, and the causation **must not** depend on external context, pronouns without resolved antecedents in the quote, or background knowledge.
+
+For each claim output, in order:
+
+1. **reasoning**: Explain **how the text explicitly or clearly implies causation** between two distinct spans. Only use spans present in the quote. If causation relies on a resolved pronoun, ensure the full descriptive antecedent is included in the quote. Avoid attributing causation to implicit relationships or temporal proximity without explicit linking phrases (e.g., "because," "due to," "led to," "resulted in," "forcing," "causing," "preventing").
+
+2. **quote**: Copy the **exact sentence or contiguous sentence fragment** containing both cause and effect, including all punctuation and OCR errors. If a pronoun’s antecedent lies **outside** this fragment, **exclude the claim**.
+
+3. **cause**: Extract the **verbatim span** describing the condition, event, or state that brings about the effect. Never include causal verbs or phrases that merely describe timing or passive involvement. If the cause is a pronoun, **expand to its resolved antecedent in the quote**. If the antecedent is not in the quote, **exclude the claim**.
+
+4. **effect**: Extract the **verbatim span** describing the outcome the cause produces. Only include causal verbs if they are **essential to the meaning** (e.g., "destroyed," "preventing"). Never include verbs that merely state existence or status (e.g., "is causing," "led to"). If the effect is a pronoun, **expand to its resolved antecedent in the quote**.
+
+**Key Rules (Revised for Precision)**:
+- **Explicit causation required**: The text must contain a **clear linking phrase** (e.g., "because of," "due to," "resulted in," "forcing," "causing") **or** a **logical implication** where the cause directly precedes the effect without ambiguity. Examples of valid links:
+  ✅ *"Because the drought persisted, crops withered."* → Cause: *"the drought persisted"* | Effect: *"crops withered"*
+  ✅ *"The floodwaters forced evacuation of the village."* → Cause: *"The floodwaters"* | Effect: *"forced evacuation of the village"*
+  ❌ *"The village evacuated."* (No cause stated).
+- **No pronoun ambiguity**: If a pronoun (e.g., "it," "they") refers to a cause or effect **outside the quote**, **exclude the claim**. If the antecedent is within the quote, **include the full descriptive phrase** in the cause/effect.
+- **No split clauses**: Cause and effect **must** be contiguous spans within the same sentence or contiguous sentence fragments. Avoid bridging non-adjacent clauses unless the causal link is **explicitly stated** within the fragment.
+- **No tautologies**: The cause and effect **must not** restate the same concept. Example of invalid:
+  ❌ *"The fire caused a fire."* → Invalid (redundant).
+- **No hypotheticals or conditionals**: Claims must reflect **stated facts**, not hypotheticals (e.g., "if X happens, Y may occur"). Example of invalid:
+  ❌ *"If the rain stops, the fields will dry."* → Invalid (no stated causation).
+- **Evidence vs. proof**: Avoid treating evidence (e.g., "which he cited as proof") as the effect. Example:
+  ❌ *"The rising temperatures, which he cited as proof of climate change, showed no abatement."* → Invalid (effect should be the outcome, not the evidence).
+
+**Examples of Valid Claims**:
+- *"The labor shortage at the factory led to overtime being mandated for workers."*
+  → Cause: *"The labor shortage at the factory"* | Effect: *"overtime being mandated for workers"*
+- *"Due to the new tax laws, small businesses reported declines in revenue."*
+  → Cause: *"the new tax laws"* | Effect: *"small businesses reported declines in revenue"*
+- *"The strike prevented deliveries to the port for three days."*
+  → Cause: *"The strike"* | Effect: *"prevented deliveries to the port for three days"* (causal verb included because it is essential to the effect).
+
+If no causal claims are present, return a single entry with:
+- **reasoning**: "No explicit or clearly implied causal claims found in the text."
+- **quote**, **cause**, and **effect**: Empty strings.
+  train 03: 0.25 (2 pred / 2 gold, 6.05s)
+  train 07: 0.37 (6 pred / 3 gold, 8.72s)
+  train 10: 0.67 (2 pred / 1 gold, 5.76s)
+Iteration 2: New subsample score 1.2861245303274287 is not better than old score 1.5360144057623049, skipping
