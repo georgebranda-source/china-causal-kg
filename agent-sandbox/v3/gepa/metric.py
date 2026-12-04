@@ -63,7 +63,13 @@ def fmt(c):
     return f'quote: "{ws(c.get("quote"))}" | cause: "{ws(c.get("cause"))}" | effect: "{ws(c.get("effect"))}"'
 
 
-def score_article(text, gold, pred):
+def why(g):
+    r = ws(g.get("reasoning"))
+    return f"\n      annotator's reasoning: {r}" if r else ""
+
+
+def score_article(text, gold, pred, no_claim_reasoning=""):
+    """no_claim_reasoning: the annotator's note from empty claim blocks (gold.py), shown with false positives."""
     pred = [c for c in pred if not is_empty(c)]
     invalid = {i: invalid_reason(c, text) for i, c in enumerate(pred)}
     if not gold and not pred:
@@ -85,16 +91,18 @@ def score_article(text, gold, pred):
     fn = [g for j, g in enumerate(gold) if j not in mg]
     if fn:
         lines.append("\nMISSED gold claims (false negatives):")
-        lines += [f"  - {fmt(g)}" for g in fn]
+        lines += [f"  - {fmt(g)}{why(g)}" for g in fn]
     fp = [(i, c) for i, c in enumerate(pred) if i not in mp]
     if fp:
         lines.append("\nEXTRA extracted claims (false positives):")
         lines += [f"  - [{invalid[i] or 'no matching gold claim'}] {fmt(c)}" for i, c in fp]
+        if ws(no_claim_reasoning):
+            lines.append(f"  Annotator's note on what is not a claim here: {ws(no_claim_reasoning)}")
     imperfect = [(i, j, s) for i, j, s in matches if s < 0.999]
     if imperfect:
         lines.append("\nMATCHED claims with span differences:")
         for i, j, s in imperfect:
-            lines.append(f"  - pair score {s:.2f}; gold {fmt(gold[j])}")
+            lines.append(f"  - pair score {s:.2f}; gold {fmt(gold[j])}{why(gold[j])}")
             for k in ("cause", "effect"):
                 add, drop = delta(pred[i].get(k), gold[j][k])
                 if add or drop:

@@ -31,7 +31,7 @@ class Adapter:
         outs, scores, trajs = [], [], []
         for a in batch:
             msgs, content, claims = extract(candidate["system_prompt"], a)
-            s = score_article(a["text"], a["claims"], claims)
+            s = score_article(a["text"], a["claims"], claims, a["no_claim_reasoning"])
             outs.append(content)
             scores.append(s["score"])
             trajs.append({"user": msgs[1]["content"], "response": content, "feedback": s["feedback"]})
@@ -56,7 +56,7 @@ def main():
     a = article()
     # what the student sees for the seed prompt
     msgs, content, claims = extract(SEED_PROMPT, a)
-    seed = score_article(a["text"], a["claims"], claims)
+    seed = score_article(a["text"], a["claims"], claims, a["no_claim_reasoning"])
     dump(OUT / "seed_call.json", {"messages": msgs, "response": content, "score": seed["score"], "feedback": seed["feedback"]})
     CALLS["student"].clear()
 
@@ -66,7 +66,7 @@ def main():
                             use_merge=False, seed=0, run_dir=str(OUT / "run"), display_progress_bar=False)
     best = res.best_candidate["system_prompt"]
     msgs, content, claims = extract(best, a)
-    final = score_article(a["text"], a["claims"], claims)
+    final = score_article(a["text"], a["claims"], claims, a["no_claim_reasoning"])
     dump(OUT / "result.json", {
         "wall_secs": t.s, "seed_score": seed["score"], "final_score": final["score"],
         "val_scores": list(res.val_aggregate_scores), "n_candidates": len(res.candidates),

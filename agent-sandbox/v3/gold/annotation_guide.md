@@ -22,6 +22,8 @@ If the causal relationship is clearly implied, even without a causal term (like 
 - cause: the crowd of strikers adopted a very hostile attitude and stones were thrown
 - effect: The bodyguard of the Government official, acting in accordance with instructions, fired and killed 11 of the strikers, besides wounding many more
 
+Chains: if A causes B and B causes C, A→B, B→C and A→C are separate claims. Coordinated causes or effects in one sentence stay one claim.
+
 ## Determining the Span Bounds
 
 When a **pronoun** is the direct reference of the causal phrase, and refers to an event or development that was stated earlier, include it in the quote and use the more descriptive span rather than just the pronoun. For example,
