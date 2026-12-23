@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Causes of the Hongkong Strike, Six Categories</title>
 <!-- Six-category version of viewer_template.html: the causes -> strike layer only. Filled in by graph_6cat.py.
-     Style: black-and-white scientific figure. Shape = category, arrow width = number of claims, arrow label = claims by voice. -->
+     Style: black-and-white scientific figure. Shape = category, arrow width = number of claims. Arrows carry no labels. -->
 <style>
 * { box-sizing: border-box; }
 body { margin: 16px; background: #fff; color: #000; font: 14px/1.45 Helvetica, Arial, sans-serif; }
@@ -113,7 +113,6 @@ function filtered() {
   return claims.filter(c => (v === "ALL" || c.voice_group === v) && c.date.slice(0, 7) >= lo && c.date.slice(0, 7) <= hi && (letters || !c.is_letter));
 }
 const tally = list => { const t = { BRITISH: 0, CHINESE: 0, OTHER: 0 }; list.forEach(c => t[c.voice_group]++); return t; };
-const codes = list => { const t = tally(list); return Object.keys(t).filter(k => t[k]).map(k => `${CODE[k]} ${t[k]}`).join(", "); };
 
 // ---------- graph ----------
 const cy = cytoscape({ container: $("cy"), minZoom: 0.15, maxZoom: 3, wheelSensitivity: 0.25, style: [
@@ -147,11 +146,11 @@ function view(cs, f) {
     if (k === "other" && !showOther) continue;
     const list = sc.filter(c => f.cause(c) === k);
     els.push(catNode(k, list.length));
-    if (list.length) els.push(edge("e:" + k, k, "STRIKE", list, codes(list)));
+    if (list.length) els.push(edge("e:" + k, k, "STRIKE", list, ""));
   }
   layout = { name: "concentric", concentric: n => n.id() === "STRIKE" ? 2 : 1, levelWidth: () => 1, minNodeSpacing: 190, padding: 40 };
   return { els, note: `N = ${sc.length} claims about the strike, ${sc.filter(c => f.cause(c) === "other").length} of them "other"${showOther ? "" : " (hidden)"}`,
-    key: shapeKey([["rect", "Hongkong strike"]]) + catKey() + `<br><span style="margin-left:10px">n = claims; on arrows, B, C, O = claims by voice</span>` };
+    key: shapeKey([["rect", "Hongkong strike"]]) + catKey() + `<br><span style="margin-left:10px">n = claims; arrow width = number of claims</span>` };
 }
 
 // ---------- legend glyphs ----------
