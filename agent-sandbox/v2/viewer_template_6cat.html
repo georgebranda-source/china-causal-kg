@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causes of the Hongkong Strike, Six Categories</title>
+<!-- Six-category version of viewer_template.html: the causes -> strike layer only. Filled in by graph_6cat.py.
+     Style: black-and-white scientific figure. Shape = category, arrow width = number of claims, arrow label = claims by voice. -->
+<style>
+* { box-sizing: border-box; }
+body { margin: 16px; background: #fff; color: #000; font: 14px/1.45 Helvetica, Arial, sans-serif; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+p { max-width: 90ch; margin: 0 0 8px; }
+.small { font-size: 12px; color: #555; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 10px 0; font-size: 13px; }
+.bar select, .bar button { font: inherit; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; }
+.fig, .panel { border: 1px solid #888; height: 78vh; min-height: 460px; }
+.fig { position: relative; }
+#cy { position: absolute; inset: 0; }
+.note { position: absolute; left: 10px; top: 8px; z-index: 2; font-size: 12px; line-height: 1.35; pointer-events: none; background: rgba(255,255,255,.85); }
+.note b { font-size: 15px; }
+.key { position: absolute; left: 10px; bottom: 8px; z-index: 2; font-size: 12px; pointer-events: none; background: rgba(255,255,255,.85); }
+.key svg { vertical-align: -2px; margin: 0 3px 0 10px; }
+.tools { position: absolute; right: 8px; top: 8px; z-index: 2; }
+.tools button { font: 12px Helvetica, Arial, sans-serif; background: #fff; border: 1px solid #999; cursor: pointer; }
+.empty { position: absolute; inset: 0; display: none; place-items: center; color: #555; }
+.panel { padding: 12px; overflow-y: auto; font-size: 13px; }
+.panel h2 { font-size: 16px; margin: 0 0 6px; }
+.q { border-top: 1px solid #ccc; padding: 7px 0; }
+.q blockquote { margin: 0 0 3px; font: italic 14.5px/1.4 Georgia, "Times New Roman", serif; }
+.m { color: #555; font-size: 12px; }
+.sect { margin: 10px 0 2px; font-weight: bold; }
+ul.l { list-style: none; margin: 0; padding: 0; }
+ul.l button { all: unset; cursor: pointer; display: block; padding: 2px 0; }
+ul.l button:hover { text-decoration: underline; }
+table { border-collapse: collapse; margin: 4px 0; font-variant-numeric: tabular-nums; }
+td, th { padding: 1px 10px 1px 0; text-align: right; font-weight: normal; }
+td:first-child, th:first-child { text-align: left; }
+th { color: #555; border-bottom: 1px solid #000; }
+@media (max-width: 900px) { .main { grid-template-columns: 1fr; } .fig, .panel { height: 62vh; } }
+</style>
+</head>
+<body>
+
+<h1>Causes of the Hongkong strike in the China Mail</h1>
+<p id="intro"></p>
+<p class="small">Pan and zoom with the mouse. Click a node for its links; click a link or an arrow for the quotes behind it.</p>
+
+<div class="bar">
+  <span>Voice <select id="voice"><option value="ALL">all</option><option value="BRITISH">British</option><option value="CHINESE">Chinese</option><option value="OTHER">other</option></select></span>
+  <span>t <select id="m-from"></select> – <select id="m-to"></select></span>
+  <span>θ <select id="th"><option value="60">0.60</option><option value="65" selected>0.65</option><option value="70">0.70</option></select></span>
+  <span>Scope <select id="scope"><option value="broad">broad</option><option value="strict">strict</option></select></span>
+  <label><input type="checkbox" id="letters" checked> letters</label>
+  <label><input type="checkbox" id="a-other"> "other"</label>
+</div>
+
+<div class="main">
+  <div class="fig">
+    <div id="cy"></div>
+    <div class="note" id="note"></div>
+    <div class="key" id="key"></div>
+    <div class="empty" id="empty">No claims match these filters.</div>
+    <div class="tools"><button id="fit">fit</button> <button id="relayout">re-arrange</button></div>
+  </div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<div style="max-width: 90ch; margin-top: 14px">
+  <p><b>Method.</b> A local model (Qwen 3.5 9B, temperature 0, frozen prompt) lists the cause → effect claims each article states explicitly, with a word-for-word quote, and a second pass records the speaker. Denied links are skipped. Each cause is matched to the nearest category anchor by cosine similarity (<i>qwen3-embedding:8b</i>). It is assigned if cos ≥ θ and beats the runner-up by 0.02, and is "other" otherwise. An effect counts as the Hongkong strike by the same rule, matched against three strike anchors as well as the category anchors. No category is assigned by hand.</p>
+  <p><b>Notation.</b> n = number of claims. B, C, O = British (the paper, British officials, other British), Chinese (including the Canton government and Strike Committee), other or unknown. Scope: <i>broad</i> = effect placed in Hongkong or Canton or unplaced; <i>strict</i> = Hongkong or Canton named.</p>
+  <p class="small"><b>Limits.</b> Speakers and categories are machine-assigned and not yet checked against a hand-coded sample. Counts are small, so read them as presence or absence. Many claims match no category and are "other" (hidden until ticked). Some matches are wrong, so read the quotes before citing a number. Months after July 1925 cover only pages already OCRed. <span id="built"></span></p>
+</div>
+
+<script id="graph-data" type="application/json">__GRAPH_JSON__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+<script>
+const G = JSON.parse(document.getElementById("graph-data").textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const month = m => new Date(m + "-01T00:00:00").toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+const day = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+// names, definitions and anchors come from anchors.json (CATEGORIES in graph_6cat.py); codes and shapes are set here
+const CATS = G.anchors.categories;
+const CAT = { ...Object.fromEntries(Object.entries(CATS).map(([k, v]) => [k, v.name])), other: "other" };
+const CAT_CODE = { anti_foreign: "AF", working_conditions: "WC", shootings: "SH", canton_support: "CS", communist_agitators: "CA",
+  intimidation: "IN", other: "–" };
+const CAT_SHAPE = { anti_foreign: "hexagon", working_conditions: "pentagon", shootings: "star", canton_support: "diamond",
+  communist_agitators: "triangle", intimidation: "octagon", other: "ellipse" };
+const catLabel = k => k === "other" ? "other" : `${CAT_CODE[k]} · ${CAT[k]}`;
+const catNode = (k, n) => node(k, `${catLabel(k)}\nn = ${n}`, CAT_SHAPE[k], 22 + 7 * Math.sqrt(n),
+  k === "other" ? "#eee" : "#ccc", { bs: k === "other" ? "dashed" : "solid" });
+const CODE = { BRITISH: "B", CHINESE: "C", OTHER: "O" };
+const TYPE = { PAPER: "the paper", BRITISH_OFFICIAL: "British official", BRITISH_OTHER: "British, other", CHINESE: "Chinese",
+  CANTON_GOVT: "Canton govt / Strike Cttee", OTHER_FOREIGN: "other foreign", UNKNOWN: "unknown", MISSING: "no speaker record" };
+
+const claims = G.claims;
+const months = [...new Set(claims.map(c => c.date.slice(0, 7)))].sort();
+for (const id of ["m-from", "m-to"]) $(id).innerHTML = months.map(m => `<option value="${m}">${month(m)}</option>`).join("");
+$("m-to").value = months.at(-1);
+$("intro").textContent = `Causal claims printed in the China Mail, ${month(months[0])} – ${month(months.at(-1))}, whose effect is the Hongkong strike. Each claim is coded by who made it, and its cause is matched to one of six categories: anti-foreign sentiment, working conditions, shootings, Canton support, Communist agitators and intimidation. Click a category for its definition.`;
+$("built").textContent = `Graph built ${G.meta.built}.`;
+
+// ---------- filters ----------
+const F = () => {
+  const th = $("th").value, strict = $("scope").value === "strict";
+  return { th, scope: $("scope").value, inScope: c => c[`in_scope_${strict ? "strict_" : ""}${th}`], cause: c => c[`cause_concept_${th}`] };
+};
+function filtered() {
+  const v = $("voice").value, lo = $("m-from").value, hi = $("m-to").value, letters = $("letters").checked;
+  return claims.filter(c => (v === "ALL" || c.voice_group === v) && c.date.slice(0, 7) >= lo && c.date.slice(0, 7) <= hi && (letters || !c.is_letter));
+}
+const tally = list => { const t = { BRITISH: 0, CHINESE: 0, OTHER: 0 }; list.forEach(c => t[c.voice_group]++); return t; };
+const codes = list => { const t = tally(list); return Object.keys(t).filter(k => t[k]).map(k => `${CODE[k]} ${t[k]}`).join(", "); };
+
+// ---------- graph ----------
+const cy = cytoscape({ container: $("cy"), minZoom: 0.15, maxZoom: 3, wheelSensitivity: 0.25, style: [
+  { selector: "node", style: {
+    "shape": "data(shape)", "width": "data(size)", "height": "data(size)", "background-color": "data(fill)",
+    "border-width": "data(bw)", "border-color": "#000", "border-style": "data(bs)",
+    "label": "data(label)", "font-family": "Helvetica, Arial, sans-serif", "font-style": "italic", "font-size": "data(fs)",
+    "text-valign": "bottom", "text-margin-y": 3, "text-wrap": "wrap", "text-max-width": 130,
+    "text-background-color": "#fff", "text-background-opacity": 0.8, "text-background-padding": 1 } },
+  { selector: "edge", style: {
+    "width": "data(w)", "line-color": "#333", "target-arrow-color": "#333", "target-arrow-shape": "data(arrow)", "arrow-scale": 0.8,
+    "curve-style": "bezier", "line-style": "data(ls)", "line-dash-pattern": [5, 3],
+    "label": "data(label)", "font-family": "Helvetica, Arial, sans-serif", "font-size": 9, "text-wrap": "wrap",
+    "text-background-color": "#fff", "text-background-opacity": 1, "text-background-padding": 1 } },
+  { selector: ":selected", style: { "border-width": 3, "line-color": "#000", "target-arrow-color": "#000" } },
+  { selector: ".faded", style: { "opacity": 0.15 } },
+] });
+let layout = {}, edgeClaims = {};
+const node = (id, label, shape, size, fill, extra = {}) =>
+  ({ group: "nodes", data: { id, label, shape, size, fill, bw: 1, bs: "solid", fs: 11, ...extra } });
+const edge = (id, s, t, list, label, extra = {}) => {
+  edgeClaims[id] = list;
+  return { group: "edges", data: { id, source: s, target: t, label, w: Math.min(0.8 + 0.9 * Math.sqrt(list.length), 6), ls: "solid", arrow: "triangle", ...extra } };
+};
+
+// cause categories → the Hongkong strike
+function view(cs, f) {
+  const sc = cs.filter(f.inScope), showOther = $("a-other").checked;
+  const els = [node("STRIKE", `Hongkong strike\nn = ${sc.length}`, "rectangle", 54, "#fff", { bw: 2, fs: 12 })];
+  for (const k of Object.keys(CAT)) {
+    if (k === "other" && !showOther) continue;
+    const list = sc.filter(c => f.cause(c) === k);
+    els.push(catNode(k, list.length));
+    if (list.length) els.push(edge("e:" + k, k, "STRIKE", list, codes(list)));
+  }
+  layout = { name: "concentric", concentric: n => n.id() === "STRIKE" ? 2 : 1, levelWidth: () => 1, minNodeSpacing: 190, padding: 40 };
+  return { els, note: `N = ${sc.length} claims about the strike, ${sc.filter(c => f.cause(c) === "other").length} of them "other"${showOther ? "" : " (hidden)"}`,
+    key: shapeKey([["rect", "Hongkong strike"]]) + catKey() + `<br><span style="margin-left:10px">n = claims; on arrows, B, C, O = claims by voice</span>` };
+}
+
+// ---------- legend glyphs ----------
+function shapeKey(items) {
+  const g = { rect: '<rect x="1" y="1" width="10" height="10" fill="#fff" stroke="#000" stroke-width="1.5"/>' };
+  return items.map(([s, label]) => keyItem(g[s], label)).join("");
+}
+const keyItem = (svg, label) => `<span style="white-space:nowrap"><svg width="12" height="12">${svg}</svg>${esc(label)}</span> `;
+// one glyph per category shape, drawn as a polygon on a 12 x 12 grid (points as x,y pairs around the centre 6,6)
+function polygon(shape) {
+  const ring = (n, r, rot = -90) => Array.from({ length: n }, (_, i) => {
+    const a = (rot + 360 * i / n) * Math.PI / 180; return `${(6 + r * Math.cos(a)).toFixed(1)},${(6 + r * Math.sin(a)).toFixed(1)}`; });
+  const star = Array.from({ length: 10 }, (_, i) => { const a = (-90 + 36 * i) * Math.PI / 180, r = i % 2 ? 2.4 : 5.8;
+    return `${(6 + r * Math.cos(a)).toFixed(1)},${(6 + r * Math.sin(a)).toFixed(1)}`; });
+  const pts = { triangle: ring(3, 6), diamond: ring(4, 5.8), pentagon: ring(5, 5.8), hexagon: ring(6, 5.8, 0), octagon: ring(8, 5.8, 22.5), star }[shape];
+  return pts ? `<polygon points="${pts.join(" ")}" fill="#ccc" stroke="#000"/>` : '<circle cx="6" cy="6" r="5" fill="#eee" stroke="#000" stroke-dasharray="2 1.5"/>';
+}
+const catKey = () => Object.keys(CAT).map(k => keyItem(polygon(CAT_SHAPE[k]), catLabel(k))).join("");
+
+// ---------- panel ----------
+const panel = $("panel");
+function quote(c) {
+  const k = F().cause(c), cos = k !== "other" && c["sim_" + k] != null ? `, cos = ${c["sim_" + k].toFixed(2)}` : "";
+  return `<div class="q"><blockquote>“${esc(c.quote)}”</blockquote>
+    <div class="m"><b style="color:#000">${esc(c.speaker || "(no speaker)")}</b> [${CODE[c.voice_group]}: ${esc(TYPE[c.speaker_type] || c.speaker_type)}] · ${day(c.date)} · ${esc(c.headline)}${c.is_letter ? " · letter" : ""}</div>
+    <div class="m">${esc(c.cause_description)} → ${esc(c.effect_description)}</div>
+    <div class="m">cause = ${esc(catLabel(k))}${cos} · effect place = ${esc(c.effect_place || "—")} · ${esc(c.page)}</div></div>`;
+}
+const voiceTable = list => { const t = tally(list);
+  return `<table><tr><th></th><th>B</th><th>C</th><th>O</th><th>n</th></tr><tr><td>claims</td><td>${t.BRITISH}</td><td>${t.CHINESE}</td><td>${t.OTHER}</td><td>${list.length}</td></tr></table>`; };
+const define = k => CATS[k] ? `<p>${esc(CATS[k].definition)}</p>` : k === "other" ? "<p>The cause matched none of the six categories closely enough.</p>" : "";
+const first = s => s.split("\n")[0];
+
+function showEdge(e) {
+  const list = [...edgeClaims[e.id()]].sort((a, b) => a.date.localeCompare(b.date));
+  panel.innerHTML = `<h2>${esc(first(e.source().data("label")))} → ${esc(first(e.target().data("label")))}</h2>
+    <div class="m">n = ${list.length}</div>${define(e.source().id())}${voiceTable(list)}${list.map(quote).join("")}`;
+}
+function showNode(n) {
+  const d = n.data();
+  const links = (dir, title) => {
+    const es = (dir === "in" ? n.incomers("edge") : n.outgoers("edge")).sort((a, b) => edgeClaims[b.id()].length - edgeClaims[a.id()].length);
+    return es.length ? `<div class="sect">${title}</div><ul class="l">${es.map(e => `<li><button data-e="${esc(e.id())}">n = ${edgeClaims[e.id()].length} &nbsp;${esc(first((dir === "in" ? e.source() : e.target()).data("label")))}</button></li>`).join("")}</ul>` : "";
+  };
+  const anchors = d.id === "STRIKE" ? G.anchors.strike : CATS[d.id]?.anchors;
+  panel.innerHTML = `<h2>${esc(first(d.label))}</h2>${define(d.id)}` + voiceTable(n.connectedEdges().map(e => edgeClaims[e.id()]).flat()) +
+    (anchors ? `<div class="sect">Anchor sentences</div><ul class="m">${anchors.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : "") +
+    links("in", "Caused by") + links("out", "Leads to");
+  panel.querySelectorAll("[data-e]").forEach(b => b.onclick = () => select(cy.getElementById(b.dataset.e)));
+}
+function select(ele) {
+  cy.elements().unselect().removeClass("faded");
+  ele.select();
+  cy.elements().not(ele.isNode() ? ele.closedNeighborhood() : ele.union(ele.connectedNodes())).addClass("faded");
+  ele.isNode() ? showNode(ele) : showEdge(ele);
+}
+cy.on("tap", "node, edge", e => select(e.target));
+cy.on("tap", e => { if (e.target === cy) cy.elements().unselect().removeClass("faded"); });
+
+// ---------- render ----------
+const fit = () => { cy.fit(undefined, 40); if (cy.zoom() > 1) { cy.zoom(1); cy.center(); } };
+const run = () => { cy.layout(layout).run(); fit(); };
+function render() {
+  const f = F(), cs = filtered();
+  edgeClaims = {};
+  const out = view(cs, f);
+  cy.elements().remove(); cy.add(out.els); run();
+  $("empty").style.display = cy.edges().length ? "none" : "grid";
+  $("note").innerHTML = `<b>Causes → strike</b><br>` +
+    `${out.note}<br>θ = 0.${f.th}, scope = ${f.scope}, voice = ${$("voice").value.toLowerCase()}<br>t = ${month($("m-from").value)} – ${month($("m-to").value)}`;
+  $("key").innerHTML = out.key;
+  const sc = cs.filter(f.inScope);
+  panel.innerHTML = `<h2>Causes of the strike, by voice</h2><div class="m">N = ${sc.length} claims about the strike (of ${cs.length} matching the filters)</div>
+    <table><tr><th>cause</th><th>B</th><th>C</th><th>O</th></tr>${Object.keys(CAT).map(k => {
+      const t = tally(sc.filter(c => f.cause(c) === k)); return `<tr><td><svg width="12" height="12" style="vertical-align:-2px;margin-right:4px">${polygon(CAT_SHAPE[k])}</svg>${esc(catLabel(k))}</td><td>${t.BRITISH}</td><td>${t.CHINESE}</td><td>${t.OTHER}</td></tr>`; }).join("")}</table>
+    <div class="sect">Definitions</div>${Object.keys(CATS).map(k => `<p><b>${esc(CAT[k])}.</b> ${esc(CATS[k].definition)}</p>`).join("")}`;
+}
+document.querySelectorAll(".bar select, .bar input").forEach(el => el.onchange = render);
+$("fit").onclick = fit; $("relayout").onclick = run;
+render();
+</script>
+</body>
+</html>

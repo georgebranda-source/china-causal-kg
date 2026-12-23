@@ -1,0 +1,100 @@
+{
+ "model": "qwen3-embedding:8b",
+ "version": "6cat-v2",
+ "instruction_claim": "Given a causal claim from a 1925 Hongkong newspaper, retrieve the sentence that states the same outcome and the same reason.",
+ "instruction_effect": "Represent the outcome described in a 1925 Hongkong newspaper, so that texts about the same kind of outcome are close.",
+ "scope_cut": {
+  "60": 1.3,
+  "65": 1.6,
+  "70": 1.9
+ },
+ "category_min": 0.64,
+ "category_margin": 0.01,
+ "strike": [
+  "Chinese workers in Hongkong go on strike.",
+  "Workers leave Hongkong for Canton.",
+  "Servants and employees in Hongkong leave their work.",
+  "The boycott of Hongkong and of British trade.",
+  "The strike and boycott continue.",
+  "The present trouble in Hongkong.",
+  "Strikers are prevented from returning to Hongkong.",
+  "A union decides to call a general strike in Hongkong.",
+  "Ferry and steamer crews stop work.",
+  "Canton stops trade with Hongkong."
+ ],
+ "contrast": [
+  "The strike ended because of negotiations or lack of funds.",
+  "Strikers returned to Hongkong because work was offered.",
+  "The strike caused heavy losses to trade.",
+  "Ships did not sail because of the strike.",
+  "Newspaper delivery is uncertain because of the strike.",
+  "New workers replaced the strikers in Hongkong.",
+  "A strike in Shanghai was caused by students and agitators.",
+  "A strike of British seamen was caused by a wage cut.",
+  "A strike in Britain, Australia, France or India over wages.",
+  "Strikers were killed or arrested after a clash.",
+  "Pickets seized cargo at Canton.",
+  "Disturbances in China were caused by civil war.",
+  "A man was sentenced to hard labour for an offence.",
+  "Workers stopped work because of the strike.",
+  "The strikes in Hongkong caused a difficult situation.",
+  "Rents are high because of building costs."
+ ],
+ "categories": {
+  "anti_foreign": {
+   "name": "Anti-foreign sentiment",
+   "definition": "Nationalist anger, resentment of foreign privilege and unequal treaties, discrimination, or sympathy with compatriots in Shanghai. Includes the wage disparity between Chinese and foreign workers.",
+   "anchors": [
+    "The Hongkong strike was caused by Chinese patriotic anger against foreigners.",
+    "Hongkong was boycotted out of resentment of foreign privilege and unequal treaties.",
+    "Hongkong workers struck because Chinese are discriminated against and paid less than foreigners."
+   ]
+  },
+  "working_conditions": {
+   "name": "Working conditions",
+   "definition": "Lack of labour laws, low wages and long hours, or the cost of living.",
+   "anchors": [
+    "The Hongkong strike was caused by bad labour conditions, low wages and long hours.",
+    "Hongkong workers struck because of high rents and the cost of living."
+   ]
+  },
+  "shootings": {
+   "name": "Shootings",
+   "definition": "The shootings at Shaji (Canton) and in Shanghai.",
+   "anchors": [
+    "The Hongkong strike and boycott were caused by the shooting of Chinese in Shanghai on May 30.",
+    "The Hongkong strike and boycott were caused by the shooting at Shakee and Shameen on June 23.",
+    "A union called a general strike in Hongkong because of the deaths in Shanghai."
+   ]
+  },
+  "canton_support": {
+   "name": "Canton support",
+   "definition": "The Canton authorities ordering the strike or sustaining it with pay, food, housing, transport and pickets.",
+   "anchors": [
+    "Hongkong workers struck on orders from Canton.",
+    "The boycott of Hongkong continues because the Canton Government supports it.",
+    "The strike and boycott continue because the Canton Government does not suppress the pickets.",
+    "Strike pickets at Canton enforce the boycott and stop strikers returning to Hongkong.",
+    "Canton is responsible for the trouble in Hongkong and is trying to ruin the Colony.",
+    "Trade between Hongkong and Canton is stopped by order of the Canton authorities."
+   ]
+  },
+  "communist_agitators": {
+   "name": "Communist agitators",
+   "definition": "Bolshevik or Communist agitators, or Soviet agents and propaganda.",
+   "anchors": [
+    "The Hongkong strike was instigated by Bolshevik agitators and Communist intrigue.",
+    "The boycott of Hongkong is the work of Soviet Russian influence and the Reds."
+   ]
+  },
+  "intimidation": {
+   "name": "Intimidation",
+   "definition": "Workers being forced out by threats, coercion or secret societies.",
+   "anchors": [
+    "Workers in Hongkong left their work because they were intimidated and threatened.",
+    "The strike and boycott continue only because people are terrorised.",
+    "Crews left their ships because of intimidation by the Seamen's Union."
+   ]
+  }
+ }
+}

@@ -1114,3 +1114,31 @@ Limits: claims come only from pages selected by strike score, so shares measure 
   - (2) `tasklist` prints in the OEM codepage (0xff thousands separator), which crashed decoding under `-X utf8`. Now decoded as `oem`.
   - Consequence: the first ~2 min of `baseline_seed2` (a few Qwen train articles) ran on the old server. Its settings were the same per §5s (flash attention, q8_0 KV), and num_ctx is set per request.
 - Machine: 31 GB RAM (~23 GB free), RTX 5080 16 GB, a desktop with sleep already off on AC. Windows Update active hours are 14:00–03:00 and the update pause expired on 2026-11-23, so the user should pause updates for the duration of the run.
+
+## 5v. Six-category strike graph, causes → strike layer only (2026-12-22)
+
+- **What:** the 1,578 v2 claims re-sorted into six cause categories, following `plan_graph_6cat.txt`. No new OCR, extraction or speaker pass, and no event layer.
+  - Script `v2/graph_6cat.py` (standalone; about 4.5 min), template `v2/viewer_template_6cat.html`, output `v2/out/graph_6cat/`. `v2/out/graph` and the older scripts are untouched.
+- **User decisions:** Chinese/foreign wage disparity goes under Anti-foreign sentiment; the set of strike claims is recalculated, not frozen at 73.
+- **Method changes against §v2 graph:** grouping only. Workplace discrimination and wage disparity anchors move from Working conditions to Anti-foreign sentiment; "Strikers are Red" is dropped. Anchor wording, model, threshold (0.65) and margin (0.02) are unchanged.
+- **Result (0.65, broad scope, 73 claims; unvalidated):** Anti-foreign 5, Working conditions 1, Shootings 1, Canton support 11, Communist agitators 3, Intimidation 7, other 45.
+  - Against the baseline: no claim entered or left the scope. One changed category (`97d5f9c1dad4612d`, Working conditions → Anti-foreign). Similarities on the unchanged anchor groups reproduce to 3 decimals.
+  - Scope size at 0.60 / 0.65 / 0.70: broad 127 / 73 / 44, strict 67 / 37 / 22.
+- **Precision problem (agent's reading of the quotes, not a formal hand-coding):**
+  - Anti-foreign: 0 of 5 look right. The one that moved in has the cause "agitators"; the others are a first strike at a mineral water factory, Chinese voluntary service, a British seamen's strike, and "the Strike in Hongkong" itself.
+  - Working conditions: 0 of 1 (a Mozambique Company strike).
+  - Canton support: about 5 of 11 fit the definition. Errors include the Shanghai authorities' attitude, launch-men defecting, and Canton troop movements.
+  - Likely reason: causes that are themselves strikes or labour events sit close to anchors that mention workers, whatever their motive. The counts should not be cited before hand-coding.
+- **Checks:** category counts plus "other" equal the scope total. In headless Edge, every arrow's quote count matched its claim count across eight filter settings, with no script errors.
+
+## 5w. Anchor method v2 for the six-category graph (2026-12-22)
+
+- **Why:** §5v's labels were mostly wrong in three categories. The user asked for the anchor-based method to be made to work.
+- **Change:** the whole claim (effect, cause, place, quote) is matched to anchors that state outcome and cause together, instead of matching the cause alone. Scope is a combined score with contrast anchors (other strikes, consequences, endings) and a wider place filter. No category is assigned by hand; category definitions are unchanged, anchor sentences are new.
+- **Evaluation** (`v2/anchor_eval/README.md`), against Claude's own coding, not the user's:
+  - Tuning period (May 1925–Apr 1926): labels right 30 of 38 scored (was 13 of 28); real causes found 30 of 39 (was 13). F1 0.78 fitted, 0.69 with cross-validated thresholds, 0.39 originally.
+  - Held-out May–Nov 1926: 7 of 15 right, 7 of 17 found; F1 0.44 against 0.22.
+- **Result** (`v2/out/graph_6cat_v2/`, default matching, broad scope, 44 claims): Canton support 18, Intimidation 14, Communist agitators 8, Shootings 1, Anti-foreign 1, Working conditions 0, other 2.
+  - Right / wrong / ambiguous by Claude's reading: Canton support 13/3/2, Intimidation 11/2/1, Communist agitators 5/3/0, Shootings 1/0/0, Anti-foreign 0/0/1.
+  - Claude's reading found only one Working conditions claim (28 July 1925, bad labour conditions in the Far East); it falls just under the default cut-off and shows under loose matching.
+- **Still to do:** the user codes `review.csv` (80 claims that either the method or Claude's reading puts in scope).

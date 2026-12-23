@@ -1,0 +1,68 @@
+{
+ "model": "qwen3-embedding:8b",
+ "instruction": "Represent this event from a 1925 Hongkong newspaper so that descriptions of the same event are close, and different events are far apart, even if they share a topic.",
+ "threshold": 0.65,
+ "margin": 0.02,
+ "version": "6cat",
+ "strike": [
+  "Chinese workers in Hongkong go on strike, a general strike.",
+  "Workers leave Hongkong for Canton, an exodus of labour.",
+  "A boycott of British trade and shipping, a boycott."
+ ],
+ "categories": {
+  "anti_foreign": {
+   "name": "Anti-foreign sentiment",
+   "definition": "Nationalist anger, resentment of foreign privilege and unequal treaties, discrimination, or sympathy with compatriots in Shanghai. Includes the wage disparity between Chinese and foreign workers.",
+   "anchors": [
+    "Chinese patriotic anger at the shooting of students in Shanghai, a nationalist protest.",
+    "Chinese resentment of foreign privilege and unequal treaties, an anti-foreign movement.",
+    "Workers strike in sympathy with their compatriots in Shanghai, a patriotic protest.",
+    "Chinese employees suffer discrimination and ill-treatment by foreign employers, a workplace grievance.",
+    "Chinese workers are paid far less than foreigners for the same work, a racial wage disparity."
+   ]
+  },
+  "working_conditions": {
+   "name": "Working conditions",
+   "definition": "Lack of labour laws, low wages and long hours, or the cost of living.",
+   "anchors": [
+    "Workers demand labour laws to protect them from exploitation, a labour reform demand.",
+    "Workers seek higher wages and shorter working hours, an economic grievance.",
+    "Workers cannot afford rising rents and the price of rice, a cost-of-living grievance."
+   ]
+  },
+  "shootings": {
+   "name": "Shootings",
+   "definition": "The shootings at Shaji (Canton) and in Shanghai.",
+   "anchors": [
+    "The shooting of Chinese demonstrators at Shakee in Canton, a massacre.",
+    "Police fire on Chinese students in Shanghai, a shooting."
+   ]
+  },
+  "canton_support": {
+   "name": "Canton support",
+   "definition": "The Canton authorities ordering the strike or sustaining it with pay, food, housing, transport and pickets.",
+   "anchors": [
+    "The Canton Government orders and directs the strike, a political intervention.",
+    "Canton authorities pay, feed and house strikers who leave Hongkong, strike support.",
+    "Canton provides transport for workers leaving Hongkong, an organised evacuation.",
+    "Canton pickets prevent strikers returning to Hongkong, picket enforcement."
+   ]
+  },
+  "communist_agitators": {
+   "name": "Communist agitators",
+   "definition": "Bolshevik or Communist agitators, or Soviet agents and propaganda.",
+   "anchors": [
+    "Bolshevik agitators instigate the strike, a Communist conspiracy.",
+    "Soviet agents and Communist propaganda stir up labour unrest, a Bolshevik plot."
+   ]
+  },
+  "intimidation": {
+   "name": "Intimidation",
+   "definition": "Workers being forced out by threats, coercion or secret societies.",
+   "anchors": [
+    "Workers are forced to strike by threats and intimidation, coercion.",
+    "Secret societies compel workers to stop work by threats, intimidation."
+   ]
+  }
+ }
+}

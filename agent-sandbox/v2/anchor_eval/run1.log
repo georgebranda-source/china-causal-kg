@@ -1,0 +1,27 @@
+0 current method                   (0.65, 0.02, 0.65, 0.02)
+   dev  P 0.46 R 0.33 F1 0.39 (13/28 of 39) scope 25/73 of 48
+   test P 0.20 R 0.24 F1 0.22 (4/20 of 17) scope 8/68 of 22
+1 current, thresholds tuned        (np.float64(0.65), 0, np.float64(0.65), 0)
+   dev  P 0.49 R 0.44 F1 0.46 (17/35 of 39) scope 27/77 of 48
+   test P 0.20 R 0.29 F1 0.24 (5/25 of 17) scope 9/75 of 22
+2 +contrast anchors, event instr   (np.float64(0.65), 0.05, np.float64(0.7), 0)
+   dev  P 0.71 R 0.51 F1 0.60 (20/28 of 39) scope 29/98 of 48
+   test P 0.25 R 0.29 F1 0.27 (5/20 of 17) scope 10/77 of 22
+3 +reason/outcome instructions     (np.float64(0.7), 0, np.float64(0.75), 0)
+   dev  P 0.62 R 0.51 F1 0.56 (20/32 of 39) scope 36/131 of 48
+   test P 0.41 R 0.41 F1 0.41 (7/17 of 17) scope 13/109 of 22
+4 as 3, raw cause/effect text      (np.float64(0.7), 0, np.float64(0.75), 0.02)
+   dev  P 0.56 R 0.49 F1 0.52 (19/34 of 39) scope 35/167 of 48
+   test P 0.29 R 0.24 F1 0.26 (4/14 of 17) scope 15/151 of 22
+5 whole claim, symmetric           (np.float64(0.72), 0.02)
+   dev  P 0.58 R 0.56 F1 0.57 (22/38 of 39) scope 25/40 of 48
+   test P 0.27 R 0.35 F1 0.31 (6/22 of 17) scope 8/23 of 22
+6 whole claim, asymmetric          (np.float64(0.68), 0.01)
+   dev  P 0.49 R 0.56 F1 0.52 (22/45 of 39) scope 26/48 of 48
+   test P 0.21 R 0.41 F1 0.28 (7/33 of 17) scope 9/34 of 22
+7 whole claim+quote, symmetric     (np.float64(0.68), 0.01)
+   dev  P 0.49 R 0.56 F1 0.52 (22/45 of 39) scope 24/46 of 48
+   test P 0.15 R 0.35 F1 0.21 (6/40 of 17) scope 10/41 of 22
+8 whole claim+quote, asymmetric    (np.float64(0.7), 0.01)
+   dev  P 0.59 R 0.44 F1 0.50 (17/29 of 39) scope 18/31 of 48
+   test P 0.35 R 0.41 F1 0.38 (7/20 of 17) scope 9/20 of 22
