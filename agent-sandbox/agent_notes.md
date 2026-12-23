@@ -1142,3 +1142,13 @@ Limits: claims come only from pages selected by strike score, so shares measure 
   - Right / wrong / ambiguous by Claude's reading: Canton support 13/3/2, Intimidation 11/2/1, Communist agitators 5/3/0, Shootings 1/0/0, Anti-foreign 0/0/1.
   - Claude's reading found only one Working conditions claim (28 July 1925, bad labour conditions in the Far East); it falls just under the default cut-off and shows under loose matching.
 - **Still to do:** the user codes `review.csv` (80 claims that either the method or Claude's reading puts in scope).
+
+## 5x. Simple version of the six-category graph (2026-12-22)
+
+- **Why:** the user found the §5w method too complex. Alternatives were scored in `v2/anchor_eval/run5.py` against the same labels (Claude's coding).
+  - Original method with only contrast anchors added: 9 of 9 labels right but only 9 of 39 causes found; later 1926: 3 of 5, 3 of 17 found.
+  - Rewording the anchors as well: 17 of 42 right.
+  - One whole-claim match, one cut-off (0.72): 27 of 37 right, 27 of 39 found, F1 0.71 (also 0.71 with cross-validated cut-off); later 1926: 6 of 22.
+- **Chosen:** the last one, built in `strike_causes_graph_simple/` (`build.py` holds all anchors and settings). No combined score, no separate cause and effect steps, no margin rule, no "other".
+- **Result (41 claims):** Canton support 22, Intimidation 13, Communist agitators 4, Shootings 1, Working conditions 1 (wrong: a rent claim), Anti-foreign 0. By Claude's reading 27 right, 10 wrong, 4 ambiguous.
+- The later-1926 labels have now been looked at several times, so they are no longer a clean test.
