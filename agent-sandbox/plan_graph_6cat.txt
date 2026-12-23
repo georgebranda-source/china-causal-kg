@@ -1,0 +1,102 @@
+# Plan: six-category strike graph (causes -> Hongkong strike layer only)
+
+Status: written 2026-12-22, agreed with the user, not started. To be run on another computer.
+
+## Goal
+Re-sort the existing 1,578 claims in agent-sandbox/v2 into six cause categories and build a new
+viewer with only the "causes -> strike" layer. No new OCR, extraction or speaker pass.
+The current graph (v2/out/graph) and the existing v2 scripts stay unchanged.
+
+## Decisions made by the user
+- Wage disparity between Chinese and foreign workers goes under Anti-Foreign Sentiment.
+- The set of strike claims is recalculated, not frozen at the current 73.
+
+## Setup on the other computer
+- Get the repo and this file. This file is uncommitted, so commit and push it or copy it over.
+- The inputs are already in git, in agent-sandbox/v2/out/:
+  normalised.jsonl, speakers.jsonl, articles_selected.jsonl
+- Python with numpy. scikit-learn is not needed, because the event layer is dropped.
+- Ollama running at localhost:11434, with the embedding model: ollama pull qwen3-embedding:8b
+- Internet access when opening the viewer (it loads Cytoscape from cdnjs).
+
+## Steps
+1. Write v2/graph_6cat.py as a standalone script, reusing the logic of v2/graph.py.
+   - Do not import common.py or graph.py: their paths predate the move to v2/, and importing
+     them creates stray folders. Set paths relative to the script (v2/out).
+   - Keep the same model, embedding instruction, input format and normalisation.
+   - Keep the rule: nearest category if similarity >= 0.65 and >= 0.02 above the next, else
+     "other". Report 0.60 and 0.70 too, and both broad and strict scope.
+   - Keep the three STRIKE anchors and the voice groups. Skip event clustering.
+2. Embed all descriptions (about 3,078) and the anchors, then recalculate scope and categories.
+3. Write to v2/out/graph_6cat/: claims.csv, concept_edges.csv, anchors.json, graph.json, counts.md.
+4. Make v2/viewer_template_6cat.html from viewer_template.html.
+   - Remove tabs B (event chains) and C (speakers x causes), with their controls and notes.
+   - Keep the click-through quotes and the voice, date, threshold, scope, letters and "other" filters.
+   - Use the new names, codes and shapes, and show the definitions below in the side panel.
+   - Update the intro, method and limits text, which mention the old categories and layers.
+5. Build v2/out/graph_6cat/viewer.html.
+6. Check it (see below) and report the new counts next to the old ones.
+
+## Categories: definition, then anchor sentences
+Anchors are what claims are matched against. Wording is unchanged from anchors v2 in graph.py.
+
+ANTI-FOREIGN SENTIMENT
+Nationalist anger, resentment of foreign privilege and unequal treaties, discrimination, or
+sympathy with compatriots in Shanghai.
+- "Chinese patriotic anger at the shooting of students in Shanghai, a nationalist protest."
+- "Chinese resentment of foreign privilege and unequal treaties, an anti-foreign movement."
+- "Workers strike in sympathy with their compatriots in Shanghai, a patriotic protest."
+- "Chinese employees suffer discrimination and ill-treatment by foreign employers, a workplace grievance."  (moved from Working conditions)
+- "Chinese workers are paid far less than foreigners for the same work, a racial wage disparity."  (moved from Working conditions)
+
+WORKING CONDITIONS
+Lack of labour laws, low wages and long hours, or the cost of living.
+- "Workers demand labour laws to protect them from exploitation, a labour reform demand."
+- "Workers seek higher wages and shorter working hours, an economic grievance."
+- "Workers cannot afford rising rents and the price of rice, a cost-of-living grievance."
+
+SHOOTINGS
+The shootings at Shaji (Canton) and in Shanghai.
+Keep "Shakee" in the anchor, since that is the newspaper's spelling; the viewer label says Shaji.
+- "The shooting of Chinese demonstrators at Shakee in Canton, a massacre."
+- "Police fire on Chinese students in Shanghai, a shooting."
+
+CANTON SUPPORT
+The Canton authorities ordering the strike or sustaining it with pay, food, housing, transport and pickets.
+- "The Canton Government orders and directs the strike, a political intervention."
+- "Canton authorities pay, feed and house strikers who leave Hongkong, strike support."
+- "Canton provides transport for workers leaving Hongkong, an organised evacuation."
+- "Canton pickets prevent strikers returning to Hongkong, picket enforcement."
+
+COMMUNIST AGITATORS
+Bolshevik or Communist agitators, or Soviet agents and propaganda.
+- "Bolshevik agitators instigate the strike, a Communist conspiracy."
+- "Soviet agents and Communist propaganda stir up labour unrest, a Bolshevik plot."
+
+INTIMIDATION
+Workers being forced out by threats, coercion or secret societies.
+- "Workers are forced to strike by threats and intimidation, coercion."
+- "Secret societies compel workers to stop work by threats, intimidation."
+
+Dropped: "Strikers are Red" (1b), which had 0 claims at the default settings.
+
+## Baseline to compare against (v2/out/graph, threshold 0.65, broad scope, 73 claims)
+Red agitators 3, Strikers are Red 0, Canton support 11, Shootings 1, Patriotism 4,
+Working conditions 2, Intimidation 7, other 45.
+The total may differ from 73: effects are matched against the cause anchors as well as the strike
+anchors, so regrouping or dropping anchors can change which claims count as strike claims.
+
+## Checks
+- 1,578 claims read, and category counts plus "other" add up to the total in scope.
+- List every claim that entered or left the scope, or changed category, against the baseline.
+- The viewer opens, its default counts match counts.md, and clicking an arrow shows its quotes.
+- v2/out/graph and the existing scripts show no changes in git.
+
+## Known limits
+- Existing matching errors will probably remain. "A strike of British seamen occurs" is now under
+  Patriotism, and a strike at the Mozambique Company is under Working conditions.
+- Counts are small, so the user should hand-check the in-scope claims before citing any numbers.
+
+## Time
+About 10 minutes for Claude Code, mostly embedding. The full graph.py run took about 4.5 minutes on
+the original computer; a machine with a weaker GPU will be slower. Model download is extra.
